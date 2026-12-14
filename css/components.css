@@ -1,0 +1,103 @@
+/* =====================================================================
+   Components: cards, fields, switches, custom dropdown, design strip,
+   rich-text toolbar/editor and the download dialog
+   ===================================================================== */
+
+/* ---- Cards, fields, switches, custom dropdown ---- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sh)}
+.ch{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.ch .ic{width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--brand2);display:grid;place-items:center;flex:none}
+.ch h2{margin:0;font-size:16px;font-weight:800;flex:1}
+.lbl{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:10px 0 5px}
+.in{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:9px 13px;font-size:16px;transition:border-color .15s,box-shadow .15s}
+.in:focus{outline:none;border-color:var(--brand2);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand2) 18%,transparent)}
+textarea.in{min-height:64px;resize:vertical;line-height:1.6}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-weight:700;font-size:14px;cursor:pointer;border-top:1px dashed var(--line)}
+.sw:first-of-type{border-top:0}
+.sw input{appearance:none;width:44px;height:26px;border-radius:20px;background:light-dark(#CBD5CF,#33443A);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:inset-inline-start .2s}
+.sw input:checked{background:var(--brand2)}
+.sw input:checked::after{inset-inline-start:21px}
+.lnk{border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;min-height:34px;padding:0 12px;border-radius:10px}
+.lnk:hover{border-color:var(--acc);color:var(--acc)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0;line-height:1.7}
+/* custom dropdown */
+.dd{position:relative}
+.dd select{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.ddb{width:100%;min-height:46px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:8px 13px;cursor:pointer;text-align:start;font-size:16px}
+.ddb span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ddb svg{transition:transform .2s;color:var(--mute)}
+.dd.open .ddb{border-color:var(--brand2);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand2) 18%,transparent)}
+.dd.open .ddb svg{transform:rotate(180deg)}
+.ddl{position:absolute;z-index:60;inset-inline:0;top:calc(100% + 6px);background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(10,30,20,.22);padding:6px;max-height:320px;overflow:auto;display:none;margin:0;list-style:none}
+.dd.open .ddl{display:block}
+.dd.up .ddl{top:auto;bottom:calc(100% + 6px)}
+.ddl li{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 10px;border-radius:10px;cursor:pointer;font-size:15px}
+.ddl li .sw0{width:26px;height:36px;border-radius:4px;flex:none;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
+.ddl li .ck{margin-inline-start:auto;width:18px;height:18px;color:var(--brand2);visibility:hidden}
+.ddl li[aria-selected=true]{background:var(--soft);font-weight:800}
+.ddl li[aria-selected=true] .ck{visibility:visible}
+.ddl li.act{outline:2px solid color-mix(in srgb,var(--brand2) 45%,transparent)}
+.ddl li small{color:var(--mute);font-size:12px;margin-inline-start:6px}
+
+/* ---- Design strip (horizontal scroller) ---- */
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin}
+.th{flex:none;width:108px;scroll-snap-align:start;border:2px solid transparent;border-radius:12px;background:transparent;padding:5px;cursor:pointer;text-align:center;position:relative}
+.th img{width:100%;aspect-ratio:210/297;object-fit:cover;border-radius:6px;display:block;box-shadow:0 1px 5px rgba(0,0,0,.18);background:#fff}
+.th span{display:block;font-size:12px;font-weight:700;margin-top:5px;line-height:1.3}
+.th.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.th.on::after{content:"✓";position:absolute;top:10px;inset-inline-end:10px;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.nav{display:flex;gap:6px}
+.nav button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--field);cursor:pointer;display:grid;place-items:center}
+
+/* ---- Rich-text toolbar & editor ---- */
+.tb{display:flex;flex-wrap:wrap;gap:3px;padding:6px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--field)}
+.tb button{min-width:36px;height:36px;border-radius:9px;border:1px solid transparent;background:transparent;cursor:pointer;font-weight:800;font-size:14px;padding:0 8px;display:grid;place-items:center}
+.tb button:hover{border-color:var(--line);background:var(--panel)}
+.tb .sep{width:1px;background:var(--line);margin:5px 3px}
+.tb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.ed{min-height:280px;max-height:58vh;overflow:auto;border:1px solid var(--line);border-radius:0 0 12px 12px;padding:14px 16px;background:light-dark(#fff,#0E1612);font-size:16px;line-height:1.85;outline:none}
+.ed:focus{border-color:var(--brand2)}
+.ed p{margin:0 0 8px}
+.ed table{width:100%;border-collapse:collapse;margin:6px 0 10px}
+.ed td,.ed th{border:1px solid var(--line);padding:4px 8px;min-width:30px}
+.ed th{background:var(--soft)}
+.ed:empty::before{content:attr(data-ph);color:var(--mute)}
+
+/* ---- Download dialog ---- */
+.dlg{position:fixed;inset:0;z-index:70;background:rgba(5,15,10,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px}
+.dlg.open{display:flex}
+.box{background:var(--panel);border-radius:20px;max-width:600px;width:100%;padding:22px;max-height:94vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.box h3{margin:0 0 4px;font-size:21px}
+.box .sub{margin:0 0 16px;color:var(--mute);font-size:14px}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.opt{border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;background:var(--field);text-align:start;display:flex;gap:10px;align-items:center}
+.opt.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 6%,var(--panel))}
+.opt b{display:block;font-size:15px}
+.opt small{color:var(--mute);font-size:12.5px}
+.opt .bdg{font:800 11px Montserrat;color:#fff;border-radius:7px;padding:5px 7px;flex:none}
+.opts.sz .opt{flex-direction:column;align-items:stretch;gap:2px}
+.opts.sz .opt b{font-family:Montserrat,Cairo}
+.sec{margin-top:16px}
+.sec>.lbl{margin-top:0}
+.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:14px;display:none}
+.bar div{height:100%;width:0;background:var(--acc);transition:width .2s}
+#msg{font-size:14px;font-weight:700;margin-top:10px;min-height:22px}
+.x{float:inline-end;border:0;background:var(--field);border-radius:10px;font-size:22px;cursor:pointer;width:40px;height:40px;margin:-6px}
+
+/* ---- Stable layout before JavaScript (no layout shift) ---- */
+select.dds{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:8px 13px;font-size:16px}
+.strip{min-height:206px}
+.ed{height:clamp(280px,46vh,520px)}
+.th img{height:auto}
+
+/* ---- Mobile: download dialog becomes a bottom sheet ---- */
+@media(max-width:700px){
+  .dlg{align-items:flex-end;padding:0}
+  .box{border-radius:24px 24px 0 0;max-height:92vh;padding:12px 18px calc(18px + env(safe-area-inset-bottom));animation:sheetUp .22s ease-out}
+  .box::before{content:"";display:block;width:42px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+  .opts{gap:8px}
+  #dlGo{width:100%;min-height:52px;font-size:16px}
+}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}

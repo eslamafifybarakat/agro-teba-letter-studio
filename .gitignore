@@ -1,0 +1,10 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# temporary files from tools/letterheads/build.py
+tools/letterheads/_*.html
+__pycache__/
+node_modules/
+dist/

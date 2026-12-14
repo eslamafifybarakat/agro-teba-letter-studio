@@ -1,0 +1,33 @@
+/* =====================================================================
+   Design tokens & self-hosted fonts
+   ---------------------------------------------------------------------
+   Every colour, radius and shadow used by the app lives here.
+   Fonts are shipped inside /assets/fonts (SIL Open Font License) so the
+   app works offline and html2canvas always finds them when exporting.
+   ===================================================================== */
+
+/* ---- Cairo variable font (weights 200–1000), Arabic + Latin subsets: 2 files instead of 10 ---- */
+@font-face{font-family:Cairo;font-weight:200 1000;font-display:swap;src:url(../assets/fonts/cairo-arabic-var.woff2) format("woff2-variations"),url(../assets/fonts/cairo-arabic-var.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Cairo;font-weight:200 1000;font-display:swap;src:url(../assets/fonts/cairo-latin-var.woff2) format("woff2-variations"),url(../assets/fonts/cairo-latin-var.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2190-21FF,U+20AC,U+2122}
+/* ---- Montserrat (variable) ---- */
+@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(../assets/fonts/montserrat-latin-var.woff2) format("woff2")}
+
+/* ---- Colour tokens (light / dark) ---- */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#EDF1EE,#0B110E);      /* page background        */
+  --desk:light-dark(#DFE6E1,#111A15);    /* preview "desk"         */
+  --panel:light-dark(#FFFFFF,#141E19);   /* cards & dialogs        */
+  --ink:light-dark(#13211A,#E4ECE7);     /* main text              */
+  --mute:light-dark(#5E7067,#93A89C);    /* secondary text         */
+  --line:light-dark(#E1E7E3,#243229);    /* borders                */
+  --field:light-dark(#F6F8F7,#0F1814);   /* input background       */
+  --soft:light-dark(#EAF3EC,#18291F);    /* subtle brand tint      */
+  --brand:#0E3B23;                       /* Agro Teba deep green   */
+  --brand2:light-dark(#0E5A33,#3DBB6A);  /* interactive green      */
+  --acc:#F26522;                         /* accent orange (borders, highlights) */
+  --cta:#C84B11;                         /* orange for white-text buttons (AA contrast 4.7:1) */
+  --sh:0 1px 2px rgba(16,40,28,.06),0 8px 24px rgba(16,40,28,.06);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}

@@ -1,0 +1,4 @@
+{
+  "_comment": "Public address of the site (with trailing slash). Change it with: python tools/seo/set_site_url.py https://your-domain/",
+  "url": "https://agro-teba-letter-studio.vercel.app/"
+}

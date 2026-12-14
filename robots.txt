@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agro-teba-letter-studio.vercel.app/sitemap.xml

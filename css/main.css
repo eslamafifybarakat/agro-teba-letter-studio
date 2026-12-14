@@ -1,0 +1,15 @@
+/* =====================================================================
+   main.css — the only stylesheet linked from index.html.
+   It pulls in the other files in this order:
+     1. tokens.css      colours, shadows, fonts (@font-face)
+     2. base.css        reset, body text, focus ring, icons
+     3. layout.css      top bar, workspace grid, preview, footer
+     4. components.css  cards, fields, switches, dropdowns, editor, dialog
+     5. letter.css      the printed letter (millimetre geometry)
+   The production build (npm run build) merges and inlines all of them.
+   ===================================================================== */
+@import url("tokens.css");
+@import url("base.css");
+@import url("layout.css");
+@import url("components.css");
+@import url("letter.css");

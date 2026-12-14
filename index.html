@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<!--
+  Agro Teba Letter Studio
+  Official-letter builder for Agro Teba International: pick a letterhead,
+  write the letter, preview the pages live and export PDF or Word.
+  Structure: see README.md and docs/ARCHITECTURE.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- ===== Primary SEO ===== -->
+  <title>منشئ خطابات أجرو طيبة | Agro Teba Letter Studio</title>
+  <meta name="description" content="اكتب خطابات أجرو طيبة انترناشيونال الرسمية على ورق الشركة، وشوف الصفحات قدامك، ونزلها PDF أو Word بمقاس A4 أو Letter.">
+  <meta name="keywords" content="أجرو طيبة, Agro Teba, خطابات رسمية, ورق رسمي, letterhead, official letter, PDF, Word">
+  <meta name="author" content="Agro Teba International">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://agro-teba-letter-studio.vercel.app/">
+  <link rel="alternate" hreflang="ar" href="https://agro-teba-letter-studio.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://agro-teba-letter-studio.vercel.app/">
+  <link rel="alternate" hreflang="x-default" href="https://agro-teba-letter-studio.vercel.app/">
+  <meta name="theme-color" content="#0E3B23">
+  <meta name="color-scheme" content="light dark">
+  <meta name="application-name" content="Agro Teba Letters">
+  <meta name="apple-mobile-web-app-title" content="Agro Teba Letters">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- ===== Open Graph: WhatsApp, Facebook, LinkedIn, Telegram, Slack, Discord, iMessage… ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Agro Teba International">
+  <meta property="og:title" content="منشئ خطابات أجرو طيبة | Agro Teba Letter Studio">
+  <meta property="og:description" content="اكتب خطابات أجرو طيبة انترناشيونال الرسمية على ورق الشركة، وشوف الصفحات قدامك، ونزلها PDF أو Word بمقاس A4 أو Letter.">
+  <meta property="og:url" content="https://agro-teba-letter-studio.vercel.app/">
+  <meta property="og:image" content="https://agro-teba-letter-studio.vercel.app/assets/social/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://agro-teba-letter-studio.vercel.app/assets/social/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="شعار أجرو طيبة انترناشيونال وصفحة خطاب على ورق الشركة">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <!-- ===== Twitter / X ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="منشئ خطابات أجرو طيبة | Agro Teba Letter Studio">
+  <meta name="twitter:description" content="Write Agro Teba International official letters on company letterhead, preview the pages live and download PDF or Word in A4 or Letter.">
+  <meta name="twitter:image" content="https://agro-teba-letter-studio.vercel.app/assets/social/og-image.jpg">
+  <meta name="twitter:image:alt" content="Agro Teba International logo and a letter on company letterhead">
+  <link rel="image_src" href="https://agro-teba-letter-studio.vercel.app/assets/social/og-image.jpg">
+
+  <!-- ===== Icons & install ===== -->
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- ===== Structured data (Google rich results) ===== -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://agro-teba-letter-studio.vercel.app/#app", "name": "منشئ خطابات أجرو طيبة", "alternateName": "Agro Teba Letter Studio", "url": "https://agro-teba-letter-studio.vercel.app/", "description": "Write Agro Teba International official letters on company letterhead, preview the pages live and download PDF or Word in A4 or Letter.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["ar", "en"], "image": "https://agro-teba-letter-studio.vercel.app/assets/social/og-image.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "publisher": {"@id": "https://agro-teba-letter-studio.vercel.app/#org"}}, {"@type": "Organization", "@id": "https://agro-teba-letter-studio.vercel.app/#org", "name": "Agro Teba International", "alternateName": "أجرو طيبة انترناشيونال للتنمية الزراعية والصناعية", "url": "https://agrotebaint.com/", "logo": "https://agro-teba-letter-studio.vercel.app/assets/logos/monogram.png", "email": "info@agroteba.com", "telephone": "+20 48 334 7040", "address": {"@type": "PostalAddress", "streetAddress": "Seventh Industrial Zone, Plot 231", "addressLocality": "Sadat City", "addressRegion": "Monufia", "addressCountry": "EG"}}]}</script>
+
+  <!-- ===== Performance: fonts and the first page image load first ===== -->
+  <link rel="preload" href="assets/fonts/cairo-arabic-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/letterheads/d11_A4_view.webp" as="image" fetchpriority="high">
+
+  <!-- ===== Styles: css/main.css imports every other stylesheet ===== -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<!-- ===== Icon sprite (inline SVG symbols used with <use href="#…">) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></symbol>
+<symbol id="i-lay" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16M8 16h8"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="i-txt" viewBox="0 0 24 24"><path d="M5 5h14M5 10h14M5 15h9M5 20h6"/></symbol>
+<symbol id="i-end" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M9 17h6"/></symbol>
+<symbol id="i-sig" viewBox="0 0 24 24"><path d="M3 17c3 0 4-9 7-9s1 9 4 9 3-4 5-4M3 21h18"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="i-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+</defs></svg>
+
+<!-- ===== Top bar: brand, paper size, interface language, download ===== -->
+<header class="top"><div class="topin">
+  <div class="brand"><img src="assets/logos/monogram-white.svg" alt="Agro Teba"><h1><span data-t="appTitle">منشئ خطابات أجرو طيبة</span><small>AGRO TEBA International · Letter Studio</small></h1></div>
+  <div class="tact">
+    <div class="seg" id="sizeSeg" role="radiogroup" aria-label="Page size"><button type="button" data-s="A4" class="on">A4</button><button type="button" data-s="Letter">Letter</button></div>
+    <button class="ghost" id="langBtn" type="button" data-ta="langA" aria-label="تغيير لغة الواجهة إلى الإنجليزية"><svg class="i"><use href="#i-globe"/></svg><span id="langTxt">English</span></button>
+    <button class="cta" id="openExport" type="button" data-ta="download" aria-label="تنزيل"><svg class="i"><use href="#i-dl"/></svg><span data-t="download">تنزيل</span></button>
+  </div>
+</div></header>
+<!-- ===== Mobile tabs: switch between editing and preview ===== -->
+<nav class="tabs" id="tabs" aria-label="App navigation">
+  <button type="button" data-v="edit" class="on" aria-current="page"><svg class="i"><use href="#i-pen"/></svg><span data-t="tabEdit">تحرير</span></button>
+  <button type="button" data-v="preview"><svg class="i"><use href="#i-eye"/></svg><span data-t="tabPreview">معاينة</span><em class="pgc" id="navPages" aria-hidden="true"></em></button>
+  <button type="button" data-act="download" class="navdl"><svg class="i"><use href="#i-dl"/></svg><span data-t="download">تنزيل</span></button>
+</nav>
+
+<!-- ===== Workspace: side panel (controls) + preview ===== -->
+<main class="app" id="app" data-v="edit">
+<section class="side">
+
+  <!-- Card: letterhead picker -->
+
+  <div class="card">
+    <div class="ch"><span class="ic"><svg class="i"><use href="#i-lay"/></svg></span><h2 data-t="design">شكل الورقة</h2>
+      <span class="nav"><button type="button" id="prevD" data-ta="prevA" aria-label="التصميم السابق"><svg class="i"><use href="#i-r"/></svg></button><button type="button" id="nextD" data-ta="nextA" aria-label="التصميم التالي"><svg class="i"><use href="#i-l"/></svg></button></span></div>
+    <div class="strip" id="strip"></div>
+    <select id="designSel" class="dds" aria-label="Design"></select>
+  </div>
+
+  <!-- Card: letter details (template, language, ref/date/subject, heading) -->
+  <div class="card">
+    <div class="ch"><span class="ic"><svg class="i"><use href="#i-info"/></svg></span><h2 data-t="details">بيانات الخطاب</h2></div>
+    <label class="lbl" data-t="startFrom">ابدأ من نموذج</label>
+    <select id="tplSel" aria-label="ابدأ من نموذج" class="dds"></select>
+    <div class="row">
+      <div><label class="lbl" data-t="letterLang">لغة الخطاب</label><select id="letterLang" aria-label="لغة الخطاب" class="dds"><option value="ar">العربية</option><option value="en">English</option></select></div>
+      <div><label class="lbl" data-t="digits">شكل الأرقام</label><select id="digits" aria-label="شكل الأرقام" data-field="digits" class="dds"><option value="ar">١٢٣ عربية</option><option value="en">123 Latin</option></select></div>
+    </div>
+    <label class="sw" style="margin-top:6px"><span data-t="refOn">إظهار رقم الصادر</span><input type="checkbox" id="refOn" data-field="refOn"></label>
+    <div id="refBox" data-show-if="refOn"><label class="lbl" for="refNo" data-t="refNo">رقم الصادر</label><input id="refNo" data-field="refNo" class="in" autocomplete="off"></div>
+    <label class="sw"><span data-t="dateOn">إظهار التاريخ</span><input type="checkbox" id="dateOn" data-field="dateOn" checked></label>
+    <div id="dateBox" data-show-if="dateOn"><label class="lbl" for="date" data-t="date">التاريخ</label>
+    <input id="date" data-field="date" type="date" class="in"></div>
+    <label class="sw" style="margin-top:6px"><span data-t="subjectOn">إظهار الموضوع</span><input type="checkbox" id="subjectOn" data-field="subjectOn" checked></label>
+    <div id="subjectBox" data-show-if="subjectOn"><label class="lbl" for="subject" data-t="subject">الموضوع</label>
+    <input id="subject" data-field="subject" class="in" autocomplete="off"></div>
+    <label class="lbl" for="heading" data-t="heading">العنوان الرئيسي (تحت الموضوع)</label>
+    <input id="heading" data-field="heading" class="in" autocomplete="off">
+    <label class="sw" style="margin-top:6px"><span data-t="headingCenter">توسيط العنوان الرئيسي</span><input type="checkbox" id="hc" data-field="headingCenter"></label>
+    <label class="sw"><span data-t="greeting">إظهار «تحية طيبة وبعد»</span><input type="checkbox" id="greetOn" data-field="greetOn" checked></label>
+  </div>
+
+  <!-- Card: rich-text body editor -->
+  <div class="card">
+    <div class="ch"><span class="ic"><svg class="i"><use href="#i-txt"/></svg></span><h2 data-t="body">نص الخطاب</h2></div>
+    <div class="tb" id="tb" role="toolbar" aria-label="Formatting">
+      <button type="button" data-c="bold" title="Bold"><b>B</b></button>
+      <button type="button" data-c="underline" title="Underline"><u>U</u></button>
+      <button type="button" data-c="italic" title="Italic"><i style="font-family:serif">I</i></button>
+      <span class="sep"></span>
+      <button type="button" data-c="justifyRight" title="Align right"><svg viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M6 18h14"/></svg></button>
+      <button type="button" data-c="justifyCenter" title="Center"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M5 18h14"/></svg></button>
+      <button type="button" data-c="justifyFull" title="Justify"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <button type="button" data-c="justifyLeft" title="Align left"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h14"/></svg></button>
+      <span class="sep"></span>
+      <button type="button" data-c="insertUnorderedList" title="Bullets"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button>
+      <button type="button" data-c="insertOrderedList" title="Numbering"><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 4.5h1.5V9M4 14.5h2.5L4 19h2.6"/></svg></button>
+      <span class="sep"></span>
+      <button type="button" id="tblBtn" data-t="table">جدول</button>
+      <button type="button" id="rowBtn" data-t="addRow">+ صف</button>
+      <button type="button" id="colBtn" data-t="addCol">+ عمود</button>
+      <button type="button" id="delRowBtn" data-t="delRow">− صف</button>
+      <span class="sep"></span>
+      <button type="button" data-c="undo" title="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+      <button type="button" data-c="redo" title="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+      <button type="button" data-c="removeFormat" data-t="clear">مسح التنسيق</button>
+    </div>
+    <div class="ed" id="ed" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="نص الخطاب · Letter body"></div>
+    <div class="row">
+      <div><label class="lbl" data-t="fontSize">حجم الخط</label><select id="fs" aria-label="حجم الخط" data-field="fontSize" data-type="number" class="dds"><option value="10">10 pt</option><option value="10.5">10.5 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="13">13 pt</option></select></div>
+      <div><label class="lbl" data-t="lineH">تباعد الأسطر</label><select id="lh" aria-label="تباعد الأسطر" data-field="lineHeight" data-type="number" class="dds"><option value="1.5">1.5</option><option value="1.65">1.65</option><option value="1.8">1.8</option><option value="2">2.0</option></select></div>
+    </div>
+    <p class="note" data-t="tip">الصق النص من Word أو أي مكان وهيتحفظ ترتيب الفقرات والقوائم والجداول. Enter لفقرة جديدة، وShift+Enter لسطر جديد داخل نفس الفقرة. لو المحتوى طويل، الصفحات بتتقسم لوحدها ويتكتب «يتبع».</p>
+  </div>
+
+  <!-- Card: closing line -->
+  <div class="card">
+    <div class="ch"><span class="ic"><svg class="i"><use href="#i-end"/></svg></span><h2 data-t="closing">الختام</h2><button type="button" class="lnk" id="resetClosing" data-t="reset">استرجاع</button></div>
+    <label class="sw"><span data-t="showClosing">إظهار نص الختام</span><input type="checkbox" id="closeOn" data-field="closeOn" checked></label>
+    <textarea id="closing" data-field="closing" class="in" rows="2" data-ta="closingA" aria-label="نص الختام"></textarea>
+  </div>
+
+  <!-- Card: signatures and stamp space -->
+  <div class="card">
+    <div class="ch"><span class="ic"><svg class="i"><use href="#i-sig"/></svg></span><h2 data-t="signature">الإمضاء</h2><button type="button" class="lnk" id="resetSig" data-t="reset">استرجاع</button></div>
+    <label class="sw"><span data-t="showSig">إظهار الإمضاء</span><input type="checkbox" id="sigOn" data-field="sigOn" checked></label>
+    <label class="lbl" for="sigTitle" data-t="sigTitle">المسمى الوظيفي</label>
+    <input id="sigTitle" data-field="sigTitle" class="in">
+    <label class="lbl" for="sigName" data-t="sigName">الاسم</label>
+    <input id="sigName" data-field="sigName" class="in">
+    <div class="row">
+      <div><label class="lbl" data-t="sigSpace">مساحة الإمضاء</label>
+      <select id="sigSpace" aria-label="مساحة الإمضاء" data-field="sigSpace" data-type="number" class="dds"><option value="8" data-t="sp8">صغيرة · 0.8 سم</option><option value="12" data-t="sp12">متوسطة · 1.2 سم</option><option value="16" data-t="sp16">كبيرة · 1.6 سم</option></select></div>
+      <div><label class="lbl" data-t="stampSpace">مساحة الختم (تحت الإمضاء)</label>
+      <select id="stampSpace" aria-label="مساحة الختم" data-field="stampSpace" data-type="number" class="dds"><option value="0" data-t="st0">بدون</option><option value="18" data-t="st18">1.8 سم</option><option value="26" data-t="st26">2.6 سم</option></select></div>
+    </div>
+    <label class="sw" style="margin-top:6px"><span data-t="sigLine">سطر التوقيع المنقط</span><input type="checkbox" id="sigLine" data-field="sigLine" checked></label>
+    <label class="sw"><span data-t="stampGuide">دائرة مكان الختم (في المعاينة فقط، لما يكون فيه مساحة ختم)</span><input type="checkbox" id="stampGuide" data-field="stampGuide"></label>
+    <div style="border-top:1px solid var(--line);margin-top:10px;padding-top:6px">
+      <label class="sw"><span data-t="sig2On">إمضاء تاني (على الجهة المقابلة)</span><input type="checkbox" id="sig2On" data-field="sig2On"></label>
+      <div id="sig2Box" data-show-if="sig2On">
+        <label class="lbl" for="sig2Title" data-t="sigTitle">المسمى الوظيفي</label>
+        <input id="sig2Title" data-field="sig2Title" class="in">
+        <label class="lbl" for="sig2Name" data-t="sigName">الاسم</label>
+        <input id="sig2Name" data-field="sig2Name" class="in">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Preview: pages are rendered here by src/ui/preview.js -->
+<section class="pv" aria-label="Preview">
+  <div class="pvbar"><span class="chip"><span data-t="preview">المعاينة</span> · <b id="pgCount"></b></span><span class="chip" id="dName"></span></div>
+  <div class="pages" id="pages">
+    <!-- Pre-rendered first page: shown before JavaScript runs (fast first paint, crawlable); replaced by the live preview -->
+    <div class="pw ssr"><img src="assets/letterheads/d11_A4_view.webp" width="992" height="1403" fetchpriority="high" decoding="async" alt="صفحة خطاب على ورق أجرو طيبة الرسمي · Agro Teba letterhead page"></div>
+  </div>
+</section>
+</main>
+<!-- Off-screen helpers: #meas measures text for pagination, #stage renders pages for PDF -->
+<div id="meas"></div><div id="stage"></div>
+
+<!-- ===== Download dialog: file type, paper size (cm), options ===== -->
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <div class="box">
+    <button class="x" type="button" id="closeDlg" aria-label="Close">×</button>
+    <h3 id="dlgT" data-t="dlTitle">تنزيل الخطاب</h3>
+    <p class="sub" data-t="dlSub">اختار نوع الملف والمقاس، وبعدين اضغط تنزيل.</p>
+    <div class="lbl" data-t="fileType">نوع الملف</div>
+    <div class="opts" id="typeOpts" role="radiogroup">
+      <button type="button" class="opt on" data-v="pdf"><span class="bdg" style="background:#D93025">PDF</span><span><b data-t="pdfT">PDF للطباعة والإرسال</b><small data-t="pdfS">نسخة نهائية ثابتة الشكل</small></span></button>
+      <button type="button" class="opt" data-v="docx"><span class="bdg" style="background:#2B579A">DOCX</span><span><b data-t="wordT">Word قابل للتعديل</b><small data-t="wordS">النص يفضل قابل للكتابة</small></span></button>
+    </div>
+    <div class="sec"><div class="lbl" data-t="size">مقاس الورقة</div>
+      <div class="opts sz" id="sizeOpts" role="radiogroup">
+        <button type="button" class="opt on" data-v="A4"><b>A4</b><small data-t="a4cm">21 × 29.7 سم</small></button>
+        <button type="button" class="opt" data-v="Letter"><b>Letter</b><small data-t="ltcm">21.59 × 27.94 سم</small></button>
+      </div></div>
+    <div class="sec" id="pdfOpts"><label class="lbl" data-t="quality">الجودة</label>
+      <select id="pdfQ" aria-label="الجودة" class="dds"><option value="200" data-t="qStd">قياسية · 200 DPI · حجم أصغر</option><option value="300" selected data-t="qHigh">عالية للطباعة · 300 DPI</option></select></div>
+    <div class="sec" id="docOpts" hidden><label class="lbl" data-t="docBg">خلفية الورقة</label>
+      <select id="docBg" aria-label="خلفية الورقة" class="dds"><option value="all" data-t="bgAll">التصميم في كل الصفحات</option><option value="none" data-t="bgNone">بدون خلفية · للطباعة على ورق مطبوع</option></select>
+      <p class="note" data-t="wordNote">ملف Word بيستخدم خط Cairo المجاني من Google Fonts، ثبته على جهازك عشان الشكل يطابق المعاينة.</p></div>
+    <button class="cta" type="button" id="dlGo" style="width:100%;margin-top:18px"><svg class="i"><use href="#i-dl"/></svg><span id="dlGoTxt">تنزيل PDF</span></button>
+    <div class="bar" id="bar"><div></div></div>
+    <div id="msg" role="status"></div>
+  </div>
+</div>
+
+<!-- ===== Site footer: static, crawlable description of the app and the company ===== -->
+<footer class="site-foot">
+  <div class="fin">
+    <picture><source srcset="assets/logos/logo-horizontal-white.svg" media="(prefers-color-scheme: dark)"><img src="assets/logos/logo-horizontal.svg" alt="Agro Teba International" width="222" height="52" loading="lazy"></picture>
+    <div>
+      <h2>منشئ خطابات أجرو طيبة انترناشيونال</h2>
+      <p>أداة مجانية لكتابة الخطابات الرسمية على ورق الشركة: ١٣ شكل ورقة، مقاس A4 وLetter، تقسيم صفحات تلقائي، إمضاء ومكان ختم، وتنزيل PDF أو Word قابل للتعديل.</p>
+      <p lang="en" dir="ltr">Free tool to write Agro Teba International official letters on company letterhead: 13 designs, A4 &amp; Letter, automatic pagination, signature and stamp space, PDF and editable Word export.</p>
+    </div>
+    <ul>
+      <li><a href="https://agrotebaint.com/" rel="noopener">agrotebaint.com</a></li>
+      <li><span dir="ltr">info@agroteba.com</span></li>
+      <li><span dir="ltr">+20 48 334 7040</span></li>
+    </ul>
+  </div>
+  <small>© Agro Teba International · أجرو طيبة انترناشيونال للتنمية الزراعية والصناعية</small>
+</footer>
+<noscript><p class="nojs">الموقع محتاج JavaScript عشان يشتغل · This app needs JavaScript.</p></noscript>
+
+<!-- ===== App: js/main.js imports every other module (ES modules) ===== -->
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
