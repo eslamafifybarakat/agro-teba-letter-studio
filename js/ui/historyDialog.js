@@ -56,11 +56,21 @@ function remove() {
   });
 }
 
-/** Called after a file was really handed to the person. */
+/** @param {boolean} saved  true right after a download: says so and marks the new file */
+function show(saved) {
+  render();
+  $('#hSaved').hidden = !saved;
+  if (saved) $('#hList li')?.classList.add('new');
+  dialog().classList.add('open');
+  $('.box', dialog()).scrollTop = 0;
+}
+
+/** Called after a file was really handed to the person: keeps it and moves on to the history. */
 export function recordDownload({ letter, type, name }) {
   const at = Date.now();
   saveHistory(addEntry(loadHistory(), { id: `${at}-${Math.random().toString(36).slice(2, 8)}`, at, type, name, letter }));
-  render();
+  show(true);
+  $('#hHome').focus({ preventScroll: true });
 }
 
 /** Refresh labels after an interface language change. */
@@ -73,8 +83,9 @@ export function refreshHistoryTexts(uiText) {
 /** @param {(letter: object) => void} open  puts a saved letter into the form */
 export function bindHistory({ open }) {
   const box = dialog(), close = () => box.classList.remove('open'), cancel = () => confirmBox().classList.remove('open');
-  $$('[data-history]').forEach(b => b.addEventListener('click', () => { render(); box.classList.add('open'); }));
+  $$('[data-history]').forEach(b => b.addEventListener('click', () => show(false)));
   $('#closeHist').addEventListener('click', close);
+  $('#hHome').addEventListener('click', () => { close(); $('#tabs [data-v=edit]').click(); });
   box.addEventListener('click', e => {
     if (e.target === box) return close();
     const id = e.target.closest('li')?.dataset.id;

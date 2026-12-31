@@ -48,7 +48,8 @@ export function refreshExportTexts(uiText) {
 }
 
 async function run(renderPreview) {
-  const keep = store.letter.size;
+  const button = $('#dlGo'), keep = store.letter.size;
+  button.disabled = true;                                  // one tap, one file
   if (paper !== keep) store.letter = { ...store.letter, size: paper };   // export at the chosen size
   try {
     say(text.working); progress(0.02);
@@ -70,11 +71,13 @@ async function run(renderPreview) {
     progress(1);
     const name = buildFileName(BRAND.filePrefix, letter.subject, letter.date, ext);
     const result = await saveFile(name, blob);
-    if (result === 'saved') recordDownload({ letter, type: ext, name });
-    say(result === 'declined' ? text.declined : text.saved);
+    if (result === 'declined') { say(text.declined); return; }
+    dialog().classList.remove('open');
+    recordDownload({ letter, type: ext, name });           // continues on the history
   } catch (e) {
     say(`${text.fail} ${e.message || e}`);
   } finally {
+    button.disabled = false;
     if (store.letter.size !== keep) { store.letter = { ...store.letter, size: keep }; renderPreview(); }
   }
 }
