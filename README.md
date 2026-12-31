@@ -7,7 +7,7 @@
 
 **اختار شكل الورقة ← اكتب الخطاب ← نزّله PDF أو Word**
 
-### 🔗 [agro-teba-letter-studio.vercel.app](https://agro-teba-letter-studio.vercel.app/)
+### 🔗 [letter.agrotebaint.com](https://letter.agrotebaint.com/)
 
 ![HTML](https://img.shields.io/badge/HTML-1-E34F26) ![CSS](https://img.shields.io/badge/CSS-6_files-1572B6) ![JavaScript](https://img.shields.io/badge/JS-ES_Modules-F7DF1E) ![Lighthouse](https://img.shields.io/badge/Lighthouse-100_desktop-0E3B23) ![Vercel](https://img.shields.io/badge/Vercel-live-000000?logo=vercel)
 
@@ -78,6 +78,11 @@ npm start
 - أي تعديل يتعمله `push` على فرع `main` ← Vercel يبني الموقع (`npm run build`) وينشره لوحده خلال دقيقة.
 - كل إعدادات النشر موجودة في ملف [`vercel.json`](vercel.json): أمر البناء، فولدر `dist/`، والكاش.
 - مجاني بالكامل على خطة Vercel Hobby.
+
+### Hostinger: letter.agrotebaint.com
+
+1. `tools/release/release.sh` بيبني الموقع ويرفعه على فرع `hostinger`.
+2. على السيرفر: `~/deploy/agro-deploy.sh letter` بيسحب الفرع بعد نسخة احتياطية.
 
 ### أي استضافة تانية
 
