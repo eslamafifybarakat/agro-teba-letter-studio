@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<!--
+  Agro Teba Letter Studio
+  Official-letter builder for Agro Teba International: pick a letterhead,
+  write the letter, preview the pages live and export PDF or Word.
+  Structure: see README.md and docs/ARCHITECTURE.md
+-->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- ===== Primary SEO ===== -->
+  <title>منشئ خطابات أجرو طيبة | Agro Teba Letter Studio</title>
+  <meta name="description" content="اكتب خطابات أجرو طيبة انترناشيونال الرسمية على ورق الشركة، وشوف الصفحات قدامك، ونزلها PDF أو Word بمقاس A4 أو Letter.">
+  <meta name="keywords" content="أجرو طيبة, Agro Teba, خطابات رسمية, ورق رسمي, letterhead, official letter, PDF, Word">
+  <meta name="author" content="Agro Teba International">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://letter.agrotebaint.com/">
+  <link rel="alternate" hreflang="ar" href="https://letter.agrotebaint.com/">
+  <link rel="alternate" hreflang="en" href="https://letter.agrotebaint.com/">
+  <link rel="alternate" hreflang="x-default" href="https://letter.agrotebaint.com/">
+  <meta name="theme-color" content="#0E3B23">
+  <meta name="color-scheme" content="light dark">
+  <meta name="application-name" content="Agro Teba Letters">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Agro Teba Letters">
+  <meta name="format-detection" content="telephone=no">
+  <!-- ===== Open Graph: WhatsApp, Facebook, LinkedIn, Telegram, Slack, Discord, iMessage… ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Agro Teba International">
+  <meta property="og:title" content="منشئ خطابات أجرو طيبة | Agro Teba Letter Studio">
+  <meta property="og:description" content="اكتب خطابات أجرو طيبة انترناشيونال الرسمية على ورق الشركة، وشوف الصفحات قدامك، ونزلها PDF أو Word بمقاس A4 أو Letter.">
+  <meta property="og:url" content="https://letter.agrotebaint.com/">
+  <meta property="og:image" content="https://letter.agrotebaint.com/assets/social/og-image.jpg">
+  <meta property="og:image:secure_url" content="https://letter.agrotebaint.com/assets/social/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="شعار أجرو طيبة انترناشيونال وصفحة خطاب على ورق الشركة">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:locale:alternate" content="en_US">
+  <!-- ===== Twitter / X ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="منشئ خطابات أجرو طيبة | Agro Teba Letter Studio">
+  <meta name="twitter:description" content="Write Agro Teba International official letters on company letterhead, preview the pages live and download PDF or Word in A4 or Letter.">
+  <meta name="twitter:image" content="https://letter.agrotebaint.com/assets/social/og-image.jpg">
+  <meta name="twitter:image:alt" content="Agro Teba International logo and a letter on company letterhead">
+  <link rel="image_src" href="https://letter.agrotebaint.com/assets/social/og-image.jpg">
+  <!-- ===== Icons & install ===== -->
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <!-- ===== Structured data (Google rich results) ===== -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://letter.agrotebaint.com/#app", "name": "منشئ خطابات أجرو طيبة", "alternateName": "Agro Teba Letter Studio", "url": "https://letter.agrotebaint.com/", "description": "Write Agro Teba International official letters on company letterhead, preview the pages live and download PDF or Word in A4 or Letter.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["ar", "en"], "image": "https://letter.agrotebaint.com/assets/social/og-image.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "publisher": {"@id": "https://letter.agrotebaint.com/#org"}}, {"@type": "Organization", "@id": "https://letter.agrotebaint.com/#org", "name": "Agro Teba International", "alternateName": "أجرو طيبة انترناشيونال للتنمية الزراعية والصناعية", "url": "https://agrotebaint.com/", "logo": "https://letter.agrotebaint.com/assets/logos/monogram.png", "email": "info@agrotebaint.com", "telephone": "+20 48 334 7040", "address": {"@type": "PostalAddress", "streetAddress": "Seventh Industrial Zone, Plot 231", "addressLocality": "Sadat City", "addressRegion": "Monufia", "addressCountry": "EG"}}]}</script>
+  <!-- ===== Performance: fonts and the first page image load first ===== -->
+  <link rel="preload" href="assets/fonts/cairo-arabic-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/letterheads/d11_A4_view.webp?v=2" as="image" fetchpriority="high">
+  <style>@font-face{font-family:Cairo;font-weight:200 1000;font-display:swap;src:url(assets/fonts/cairo-arabic-var.woff2) format("woff2-variations"),url(assets/fonts/cairo-arabic-var.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}@font-face{font-family:Cairo;font-weight:200 1000;font-display:swap;src:url(assets/fonts/cairo-latin-var.woff2) format("woff2-variations"),url(assets/fonts/cairo-latin-var.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2190-21FF,U+20AC,U+2122}@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(assets/fonts/montserrat-latin-var.woff2) format("woff2")}:root{color-scheme:light dark;--letter-font:Cairo,"Noto Sans",Roboto,"Segoe UI","PingFang SC","Hiragino Sans","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Kohinoor Devanagari","Noto Sans Devanagari","Nirmala UI",sans-serif;--bg:light-dark(#EDF1EE,#0B110E);--desk:light-dark(#DFE6E1,#111A15);--panel:light-dark(#FFFFFF,#141E19);--ink:light-dark(#13211A,#E4ECE7);--mute:light-dark(#5E7067,#93A89C);--line:light-dark(#E1E7E3,#243229);--field:light-dark(#F6F8F7,#0F1814);--soft:light-dark(#EAF3EC,#18291F);--brand:#0E3B23;--brand2:light-dark(#0E5A33,#3DBB6A);--acc:#F26522;--cta:#C84B11;--sh:0 1px 2px rgba(16,40,28,.06),0 8px 24px rgba(16,40,28,.06)}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Cairo,Montserrat,system-ui,sans-serif;overflow-x:clip}button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 70%,transparent);outline-offset:2px}svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}.top{position:sticky;top:0;z-index:30;background:var(--brand);color:#fff;box-shadow:0 2px 12px #0000002e}.topin{max-width:1560px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px;flex:1 1 240px}.brand svg{width:46px;height:33px;fill:#fff;flex:none}.brand h1{margin:0;font-size:19px;font-weight:800;line-height:1.15}.brand h1 small{display:block;font:600 11.5px Montserrat,sans-serif;letter-spacing:.4px;opacity:.7}.tact{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.seg{display:flex;background:#ffffff1a;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:3px}.seg button{min-height:38px;border:0;border-radius:9px;background:transparent;color:#fff;font:700 14px Montserrat,Cairo,sans-serif;padding:0 14px;cursor:pointer}.seg button.on{background:#fff;color:var(--brand)}.ghost{min-height:44px;display:inline-flex;align-items:center;gap:8px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:transparent;color:#fff;padding:0 14px;font-weight:700;cursor:pointer}.cta{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;border:0;background:var(--cta);color:#fff;padding:0 20px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px #c84b1159}.cta:hover{filter:brightness(1.06)}.tabs{display:none}.cta span,.ghost span{white-space:nowrap}@media (max-width:560px){.brand h1{font-size:16px}.ghost span{display:none}}@media (max-width:1000px){html{-webkit-tap-highlight-color:transparent}body{padding-bottom:calc(74px + env(safe-area-inset-bottom));overscroll-behavior-y:none}.top{padding-top:env(safe-area-inset-top);box-shadow:0 1px #ffffff0f,0 6px 18px #00000029}.topin{padding:8px 14px;gap:10px;flex-wrap:nowrap}.brand{flex:1 1 auto;gap:9px}.brand img{width:38px;height:27px}.brand h1{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.brand h1 small{font-size:10px}.tact{flex-wrap:nowrap;gap:6px}.seg button{min-height:34px;padding:0 10px;font-size:13px}.ghost{min-height:40px;padding:0 10px}.top .cta,.top .hbtn{display:none}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;position:fixed;inset:auto 0 0;z-index:60;padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid var(--line);box-shadow:0 -6px 24px #00000014}.tabs button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border:0;border-radius:16px;background:transparent;color:var(--mute);font-size:12.5px;font-weight:800;cursor:pointer;transition:color .15s,background .15s}.tabs button svg.i{width:23px;height:23px;transition:transform .15s}.tabs button.on{color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,transparent)}.tabs button.on svg.i{transform:translateY(-1px) scale(1.06)}.tabs button:active{transform:scale(.96)}.tabs .navdl{color:#fff;background:var(--cta);box-shadow:0 6px 16px #c84b1159}.tabs .pgc{position:absolute;top:6px;inset-inline-end:calc(50% - 26px);min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:#fff;font:800 11px/18px Montserrat,sans-serif;font-style:normal;text-align:center;padding:0 4px}.tabs .pgc:empty{display:none}.card{border-radius:20px;border-color:transparent;box-shadow:0 1px 2px #0000000a,0 6px 20px #0000000d}.side{gap:12px}.app[data-v=preview]{padding:8px 6px}.pv{background:transparent;padding:0;min-height:0}.pvbar{margin:4px 8px 10px}.pages{gap:14px;padding:2px 0 12px}.site-foot{display:none}}.app{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:18px;padding:18px;max-width:1560px;margin:auto;align-items:start}@media (max-width:1000px){.app{grid-template-columns:minmax(0,1fr);padding:12px}.app[data-v=edit] .pv,.app[data-v=preview] .side{display:none}}.side{display:flex;flex-direction:column;gap:14px}.pv{position:sticky;top:76px;background:var(--desk);border-radius:18px;padding:14px;min-height:70vh}@media (max-width:1000px){.pv{position:static;padding:10px}}.pvbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 12px;font-size:14px;font-weight:700;color:var(--mute);flex-wrap:wrap}.pvbar b{color:var(--ink)}.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:30px;padding:4px 12px;font-size:13px}.pages{display:flex;flex-direction:column;align-items:center;gap:20px;direction:ltr;max-height:calc(100vh - 160px);overflow:auto;padding:4px 4px 20px}@media (max-width:1000px){.pages{max-height:none}}.pw{position:relative;box-shadow:0 2px 4px #00000014,0 12px 32px #00000029;background:#fff;overflow:hidden;flex:none}.sheet{position:absolute;top:0;left:0;transform-origin:0 0;background:#fff;overflow:hidden}.sheet>img{position:absolute;inset:0;width:100%;height:100%;display:block}.brand img{width:46px;height:33px;flex:none;display:block}.pw.ssr{width:min(100% - 12px,860px);height:auto;aspect-ratio:210/297}.pw.ssr img{width:100%;height:100%;display:block}.site-foot{background:var(--panel);border-top:1px solid var(--line);margin-top:24px;padding:28px 18px 22px;color:var(--mute);font-size:14px}.site-foot .fin{max-width:1560px;margin:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:start}.site-foot img{width:222px;height:auto}.site-foot h2{margin:0 0 6px;font-size:16px;color:var(--ink)}.site-foot p{margin:0 0 6px;line-height:1.75}.site-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.site-foot a{color:var(--brand2);font-weight:700}.site-foot small{display:block;max-width:1560px;margin:18px auto 0;font-size:12.5px}@media (max-width:860px){.site-foot .fin{grid-template-columns:minmax(0,1fr)}}.nojs{margin:12px;padding:14px;border-radius:12px;background:#fff4e5;color:#6b3a00;font-weight:700;text-align:center}.pw>img{position:absolute;inset:0;width:100%;height:100%;display:block}.side>.card:nth-child(n+5),.site-foot{content-visibility:auto;contain-intrinsic-size:auto 520px}@media (max-width:430px){.brand h1 small{display:none}.brand h1{font-size:15px}}.lchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 4px 12px}.lchips::-webkit-scrollbar{display:none}.lchips.wrap{flex-wrap:wrap;padding:0}.lchips button{flex:none;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink);font:700 15px var(--letter-font);cursor:pointer}.lchips .on{background:var(--brand2);border-color:var(--brand2);color:light-dark(#fff,#0B110E)}.pvbar .seg{background:var(--panel);border-color:var(--line)}.pvbar .seg button{color:var(--ink);min-height:36px}.pvbar .seg button.on{background:var(--brand2);color:light-dark(#fff,#0B110E)}.ghost .chev{width:14px;height:14px}.steps,.stepnav,#langShort{display:none}body:has(.dlg.open){overflow:hidden}@media (max-width:1000px){button,.tabs,.steps,.pvbar{-webkit-user-select:none;user-select:none;touch-action:manipulation}.topin{min-height:58px}.brand h1{font-size:17px;font-weight:800}.top .ghost{min-height:42px;border-radius:21px;padding:0 12px;border-color:#ffffff4d}.top .ghost #langShort{display:inline;font-size:15px}.top .ghost #langTxt{display:none}.app{padding:0 12px 12px;gap:12px}.steps{display:flex;gap:2px;position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:20;margin:0 -12px;padding:10px 12px;overflow-x:auto;scrollbar-width:none;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.steps::-webkit-scrollbar{display:none}.steps button{flex:1 0 auto;min-height:42px;padding:0 11px;border:0;border-radius:21px;background:transparent;color:var(--mute);font-weight:800;font-size:14.5px;cursor:pointer}.steps .on{background:var(--brand);color:#fff}.side>.card{display:none;content-visibility:visible}.side>.card.cur{display:block;animation:screenIn .22s ease-out}.stepnav{display:flex;gap:10px;padding:4px 0 8px}.stepnav button{flex:1;min-height:52px;font-size:16px;border-radius:16px}.stepnav [hidden]{display:none}.side .card{padding:18px 16px}.steps button,.lchips button,.hact,.cta{transition:transform .1s}.steps button:active,.lchips button:active,.hact:active,.cta:active{transform:scale(.97)}.side .tb{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.side .tb::-webkit-scrollbar{display:none}.side .tb button{flex:none;min-width:42px;height:42px;white-space:nowrap}.side .tb .sep{flex:none}.side .ed{height:clamp(240px,44dvh,480px)}.side .strip{margin-inline:-16px;padding-inline:16px}.side .th{width:128px}.app[data-v=preview]{padding-top:10px}.pvbar .chip#dName{display:none}}@keyframes screenIn{0%{transform:translateY(10px);opacity:.3}to{transform:none;opacity:1}}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sh)}.ch{display:flex;align-items:center;gap:10px;margin:0 0 12px}.ch .ic{width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--brand2);display:grid;place-items:center;flex:none}.ch h2{margin:0;font-size:16px;font-weight:800;flex:1}.lbl{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:10px 0 5px}.in{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:9px 13px;font-size:16px;transition:border-color .15s,box-shadow .15s}.in:focus{outline:none;border-color:var(--brand2);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand2) 18%,transparent)}textarea.in{min-height:64px;resize:vertical;line-height:1.6}.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-weight:700;font-size:14px;cursor:pointer;border-top:1px dashed var(--line)}.sw:first-of-type{border-top:0}.sw input{appearance:none;width:44px;height:26px;border-radius:20px;background:light-dark(#CBD5CF,#33443A);position:relative;cursor:pointer;flex:none;margin:0;transition:background .2s}.sw input:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #00000040;transition:inset-inline-start .2s}.sw input:checked{background:var(--brand2)}.sw input:checked:after{inset-inline-start:21px}.lnk{border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:700;font-size:13px;cursor:pointer;min-height:34px;padding:0 12px;border-radius:10px}.lnk:hover{border-color:var(--acc);color:var(--acc)}.note{font-size:13px;color:var(--mute);margin:10px 0 0;line-height:1.7}.dd{position:relative}.dd select{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}.ddb{width:100%;min-height:46px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:8px 13px;cursor:pointer;text-align:start;font-size:16px}.ddb span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ddb svg{transition:transform .2s;color:var(--mute)}.dd.open .ddb{border-color:var(--brand2);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand2) 18%,transparent)}.dd.open .ddb svg{transform:rotate(180deg)}.ddl{position:absolute;z-index:60;inset-inline:0;top:calc(100% + 6px);background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px #0a1e1438;padding:6px;max-height:320px;overflow:auto;display:none;margin:0;list-style:none}.dd.open .ddl{display:block}.dd.up .ddl{top:auto;bottom:calc(100% + 6px)}.ddl li{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 10px;border-radius:10px;cursor:pointer;font-size:15px}.ddl li .sw0{width:26px;height:36px;border-radius:4px;flex:none;object-fit:cover;box-shadow:0 0 0 1px var(--line)}.ddl li .ck{margin-inline-start:auto;width:18px;height:18px;color:var(--brand2);visibility:hidden}.ddl li[aria-selected=true]{background:var(--soft);font-weight:800}.ddl li[aria-selected=true] .ck{visibility:visible}.ddl li.act{outline:2px solid color-mix(in srgb,var(--brand2) 45%,transparent)}.ddl li small{color:var(--mute);font-size:12px;margin-inline-start:6px}.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin}.th{flex:none;width:108px;scroll-snap-align:start;border:2px solid transparent;border-radius:12px;background:transparent;padding:5px;cursor:pointer;text-align:center;position:relative}.th img{width:100%;aspect-ratio:210/297;object-fit:cover;border-radius:6px;display:block;box-shadow:0 1px 5px #0000002e;background:#fff}.th span{display:block;font-size:12px;font-weight:700;margin-top:5px;line-height:1.3}.th.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 7%,transparent)}.th.on:after{content:"\2713";position:absolute;top:10px;inset-inline-end:10px;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}.nav{display:flex;gap:6px}.nav button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--field);cursor:pointer;display:grid;place-items:center}.tb{display:flex;flex-wrap:wrap;gap:3px;padding:6px;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--field)}.tb button{min-width:36px;height:36px;border-radius:9px;border:1px solid transparent;background:transparent;cursor:pointer;font-weight:800;font-size:14px;padding:0 8px;display:grid;place-items:center}.tb button:hover{border-color:var(--line);background:var(--panel)}.tb .sep{width:1px;background:var(--line);margin:5px 3px}.tb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.ed{min-height:280px;max-height:58vh;overflow:auto;border:1px solid var(--line);border-radius:0 0 12px 12px;padding:14px 16px;background:light-dark(#fff,#0E1612);font-size:16px;line-height:1.85;outline:none}.ed:focus{border-color:var(--brand2)}.ed p{margin:0 0 8px}.ed table{width:100%;border-collapse:collapse;margin:6px 0 10px}.ed td,.ed th{border:1px solid var(--line);padding:4px 8px;min-width:30px}.ed th{background:var(--soft)}.ed:empty:before{content:attr(data-ph);color:var(--mute)}.dlg{position:fixed;inset:0;z-index:70;background:#050f0a8c;backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px}.dlg.open{display:flex}.box{background:var(--panel);border-radius:20px;max-width:600px;width:100%;padding:22px;max-height:94vh;overflow:auto;box-shadow:0 30px 80px #00000059}.box h3{margin:0 0 4px;font-size:21px}.box .sub{margin:0 0 16px;color:var(--mute);font-size:14px}.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.opt{border:2px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;background:var(--field);text-align:start;display:flex;gap:10px;align-items:center}.opt.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 6%,var(--panel))}.opt b{display:block;font-size:15px}.opt small{color:var(--mute);font-size:12.5px}.opt .bdg{font:800 11px Montserrat;color:#fff;border-radius:7px;padding:5px 7px;flex:none}.opts.sz .opt{flex-direction:column;align-items:stretch;gap:2px}.opts.sz .opt b{font-family:Montserrat,Cairo}.sec{margin-top:16px}.sec>.lbl{margin-top:0}.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:14px;display:none}.bar div{height:100%;width:0;background:var(--acc);transition:width .2s}#msg{font-size:14px;font-weight:700;margin-top:10px;min-height:22px}.x{float:inline-end;border:0;background:var(--field);border-radius:10px;font-size:22px;cursor:pointer;width:40px;height:40px;margin:-6px}.qcard{background:var(--brand);border-color:var(--brand);color:#fff}.qcard h2{margin:0;font-size:19px;font-weight:800}.qcard p{margin:4px 0 14px;font-size:14px;line-height:1.7;color:#dce9e1}.qcard .cta{width:100%}.qbox{max-width:720px;padding-bottom:0}.qs{padding:14px 0;border-top:1px solid var(--line)}.qh{display:block;margin:0 0 8px;font-size:16px;font-weight:800;color:var(--ink)}.qs label{display:block}.qs label[hidden],.qs [hidden]{display:none}.qbtns{display:flex;gap:8px;margin-top:8px}.qbtns .lnk{min-height:44px}.qok{margin:8px 0 0;font-weight:700;font-size:14px;color:var(--brand2)}.qok:empty,.qs .note:empty,.qneed:empty,.qlt:empty{display:none}.qi{padding:12px;margin-bottom:10px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}.qih{display:flex;align-items:center;gap:8px}.qih b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand2);color:light-dark(#fff,#0B110E);display:grid;place-items:center;font-size:14px}.qx{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:20px;cursor:pointer}.q3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:8px}.q3 select.in{padding-inline:8px}.qlt{margin:8px 0 0;font-weight:700;font-size:14px}#qAdd{min-height:44px}.qchips{display:flex;flex-wrap:wrap;gap:8px}.qchips button{min-height:44px;padding:0 16px;border:1.5px solid var(--brand2);border-radius:22px;background:transparent;color:var(--brand2);font-weight:700;font-size:15px;cursor:pointer}.qchips .on{background:var(--brand2);color:light-dark(#fff,#0B110E)}.qport{margin-top:12px;padding:4px 12px 14px;border:2px solid var(--brand2);border-radius:14px}.qfoot{position:sticky;bottom:0;margin:0 -22px;padding:12px 22px 16px;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -8px 20px #0a1e1414}.qsum div{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:1.8}.qsum .qt{font-size:18px;font-weight:800}.qneed{margin:4px 0 0;font-size:14px;font-weight:700;color:light-dark(#A33A08,#FFA477)}.qfoot .cta{width:100%;margin-top:10px}.qfoot .cta:disabled{opacity:.55;cursor:not-allowed}.qwa{display:grid;place-items:center;min-height:46px;margin-top:8px;border:1.5px solid var(--brand2);border-radius:12px;color:var(--brand2);font-weight:700;font-size:15px;text-align:center;text-decoration:none}.qwa[hidden]{display:none}.hacts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.hact{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--brand2);border-radius:12px;background:transparent;color:var(--brand2);font-weight:800;font-size:15px;cursor:pointer}.hact.fill{background:var(--brand2);color:light-dark(#fff,#0B110E)}.hacts[hidden],.ebar[hidden],.ebar [hidden]{display:none}.ebar{max-width:1524px;margin:12px 12px 0;padding:12px 14px;display:flex;flex-wrap:wrap;gap:4px 10px;border:1.5px solid var(--brand2);border-radius:16px;background:var(--soft)}@media (min-width:1561px){.ebar{margin-inline:auto}}.ebtxt{flex:1;min-width:0}.ebtxt small,.ebtxt span{display:block;font-size:13px;color:var(--mute);line-height:1.6}.ebtxt b{display:block;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ebx{flex:none;width:40px;height:40px;border:0;background:transparent;font-size:22px;cursor:pointer}.ebar .hacts{flex:1 0 100%;max-width:520px;margin-top:6px}.hact.danger{background:#b3261e;border-color:#b3261e;color:#fff}.hsaved{display:flex;align-items:center;gap:8px;margin:0 0 14px;margin-inline-end:46px;padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--brand2);font-weight:800;font-size:15px}.hsaved[hidden]{display:none}.hhome{position:sticky;bottom:0;width:100%;min-height:50px;margin-top:14px;font-size:16px}.hlist .new{background:var(--soft)}#dlGo:disabled{opacity:.6;cursor:wait}.hempty{margin:18px 0;text-align:center;color:var(--mute);line-height:1.8}.hlist{list-style:none;margin:0;padding:0}.hlist li{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line)}.hopen{flex:1;min-width:0;min-height:64px;display:flex;align-items:center;gap:12px;border:0;background:transparent;padding:8px 0;cursor:pointer;text-align:start}.hopen .bdg{flex:none;width:46px;padding:6px 0;border-radius:7px;font:800 11px Montserrat;text-align:center;color:#fff}.hopen .pdf{background:#c5221f}.hopen .save{background:#0e5a33;font-family:Cairo}.hopen .docx{background:#2b579a}.hname{min-width:0}.hname b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.5}.hname small{font-size:13px;color:var(--mute)}.hdel{flex:none;width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:light-dark(#B3261E,#FF9C94);cursor:pointer}.hclear{width:100%;min-height:46px;margin-top:14px;border:1.5px solid currentColor;border-radius:12px;background:transparent;color:light-dark(#B3261E,#FF9C94);font-weight:800;font-size:15px;cursor:pointer}.hclear[hidden],.hempty[hidden]{display:none}.cdlg{z-index:80}.cdlg .box{max-width:420px}.undo{position:fixed;z-index:90;inset-inline:12px;bottom:20px;max-width:520px;margin-inline:auto;display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:14px;background:#13211a;color:#fff;overflow:hidden;box-shadow:0 12px 36px #00000059}.undo[hidden]{display:none}.undo span{flex:1;font-size:14px;font-weight:700;line-height:1.5}.undo button{min-height:44px;padding:0 12px;border:0;background:transparent;color:#ffb38a;font-weight:800;font-size:15px;cursor:pointer}.undo .uclose{padding:0;width:40px;font-size:22px;color:#fff}.uline{position:absolute;inset-inline:0;bottom:0;height:3px;background:var(--acc)}@keyframes uline{to{width:0}}@media (max-width:1000px){.undo{bottom:calc(84px + env(safe-area-inset-bottom))}}.dlg.open~.undo{bottom:calc(12px + env(safe-area-inset-bottom))}.dlg.open:has(~.undo:not([hidden])) .box{padding-bottom:calc(88px + env(safe-area-inset-bottom))}.dlg.open:has(~.undo:not([hidden])) .hhome{bottom:calc(80px + env(safe-area-inset-bottom))}.cdlg.open~.undo{top:calc(14px + env(safe-area-inset-top));bottom:auto}.box.small{max-width:420px}.bdlg{z-index:85}.llist{display:grid;gap:4px;margin-top:12px}.llist button{min-height:54px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;border:0;border-radius:14px;background:transparent;color:var(--ink);font:700 17px var(--letter-font);cursor:pointer;text-align:start}.llist .on{background:var(--soft);color:var(--brand2)}.llist .on:after{content:"\2713";font-size:20px}#bdlg .bar{margin:16px 0}#bdlg .bar[hidden]{display:none!important}#bdlg .qneed{margin:0 0 14px;line-height:1.7}#bdlg .hacts{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}#bdlg [hidden]{display:none}select.dds{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:8px 13px;font-size:16px}.strip{min-height:206px}.ed{height:clamp(280px,46vh,520px)}.th img{height:auto}@media (max-width:700px){.dlg{align-items:flex-end;padding:0}.box{border-radius:24px 24px 0 0;max-height:92vh;padding:12px 18px calc(18px + env(safe-area-inset-bottom));animation:sheetUp .22s ease-out}.box:before{content:"";display:block;width:42px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}.opts{gap:8px}.qbox{padding-bottom:0}.qfoot{margin:0 -18px;padding:10px 18px calc(12px + env(safe-area-inset-bottom))}#dlGo{width:100%;min-height:52px;font-size:16px}}@keyframes sheetUp{0%{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}.tl{position:absolute;inset:0;font-family:var(--letter-font);color:#1c2620;font-kerning:normal}.tl .f{position:absolute;width:112mm}.tl .f .r{display:flex;align-items:baseline;gap:2.2mm;margin-bottom:2.4mm}.tl .f b{font-size:10.5pt;font-weight:700;white-space:nowrap}.tl .f span{flex:1;border-bottom:.3mm dotted;padding:0 1.5mm .5mm;font-size:10.5pt;font-weight:600;line-height:1.55;white-space:nowrap;overflow:hidden;color:#1c2620}.bd{position:absolute;left:14mm;right:14mm;text-align:justify;text-justify:inter-word;display:flow-root;hyphens:auto;orphans:2;widows:2}.bd p{margin:0 0 .55em}.bd .to{font-weight:700;margin-bottom:.7em;font-size:1.04em}.bd .gr{font-weight:600;margin-bottom:.45em}.bd .cl{text-align:center;font-weight:600;margin-top:1em}.bd ul,.bd ol{margin:0 0 .6em;padding-inline-start:7mm}.bd li{position:relative;margin-bottom:.15em;padding-inline-start:1mm;list-style:none}.bd .mk{position:absolute;inset-inline-start:-5mm;min-width:4mm;font-weight:700}.bd table{width:100%;border-collapse:collapse;margin:.35em 0 .9em;font-size:.92em;line-height:1.5}.bd th{color:#fff;font-weight:700;padding:1.6mm 2.2mm;text-align:start}.bd td{border-bottom:.25mm solid #DCE3DE;padding:1.4mm 2.2mm;text-align:start;vertical-align:top}.bd tr:nth-child(odd) td{background:#0e3b2309}.sig{position:absolute;left:14mm;width:80mm;text-align:center}.sig .t{font-size:11pt;font-weight:800;line-height:1.4}.sig .n{font-size:10.5pt;font-weight:700;margin-top:.8mm;line-height:1.4}.sig .sp{height:24mm;position:relative}.sig .sp i{position:absolute;border-radius:50%;border:.3mm dashed #9AA7A0}.sig .l{margin:0 auto;width:54mm;border-bottom:.35mm dotted}.cont{position:absolute;font-size:8.8pt;font-weight:700;display:flex;align-items:center;gap:2mm}.pgn{position:absolute;font-size:8.5pt;font-weight:700;opacity:.75}#meas{position:absolute;visibility:hidden;left:0;top:-40000px}#stage{position:absolute;left:0;top:-80000px}
+</style>
+</head>
+<body>
+<!-- ===== Icon sprite (inline SVG symbols used with <use href="#…">) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></symbol>
+<symbol id="i-lay" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16M8 16h8"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="i-txt" viewBox="0 0 24 24"><path d="M5 5h14M5 10h14M5 15h9M5 20h6"/></symbol>
+<symbol id="i-end" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M9 17h6"/></symbol>
+<symbol id="i-sig" viewBox="0 0 24 24"><path d="M3 17c3 0 4-9 7-9s1 9 4 9 3-4 5-4M3 21h18"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+<symbol id="i-l" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+<symbol id="i-r" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-hist" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3.5 2"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V3m0 0L7 8m5-5 5 5M4 19h16"/></symbol>
+<symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
+</defs></svg>
+<!-- ===== Top bar: brand, paper size, interface language, download ===== -->
+<header class="top"><div class="topin">
+  <div class="brand"><img src="assets/logos/monogram-white.svg" alt="Agro Teba"><h1><span data-t="appTitle">منشئ خطابات أجرو طيبة</span><small>AGRO TEBA International · Letter Studio</small></h1></div>
+  <div class="tact">
+    <button class="ghost" id="langBtn" type="button" data-ta="langA" aria-label="لغة الموقع" aria-haspopup="dialog"><svg class="i"><use href="#i-globe"/></svg><span id="langTxt">العربية</span><span id="langShort">ع</span><svg class="i chev"><use href="#i-chev"/></svg></button>
+    <button class="ghost hbtn" type="button" data-history data-ta="hist" aria-label="السجل"><svg class="i"><use href="#i-hist"/></svg><span data-t="hist">السجل</span></button>
+    <button class="cta" id="openExport" type="button" data-ta="download" aria-label="تنزيل"><svg class="i"><use href="#i-dl"/></svg><span data-t="download">تنزيل</span></button>
+  </div>
+</div></header>
+<!-- ===== Mobile tabs: switch between editing and preview ===== -->
+<nav class="tabs" id="tabs" aria-label="App navigation">
+  <button type="button" data-v="edit" class="on" aria-current="page"><svg class="i"><use href="#i-pen"/></svg><span data-t="tabEdit">تحرير</span></button>
+  <button type="button" data-v="preview"><svg class="i"><use href="#i-eye"/></svg><span data-t="tabPreview">معاينة</span><em class="pgc" id="navPages" aria-hidden="true"></em></button>
+  <button type="button" data-act="history" data-history><svg class="i"><use href="#i-hist"/></svg><span data-t="hist">السجل</span><em class="pgc" data-hcount aria-hidden="true"></em></button>
+  <button type="button" data-act="download" class="navdl"><svg class="i"><use href="#i-dl"/></svg><span data-t="download">تنزيل</span></button>
+</nav>
+<!-- ===== Workspace: side panel (controls) + preview ===== -->
+<!-- Shown while a letter from the history is being edited (js/ui/editing.js) -->
+<div class="ebar" id="editBar" hidden>
+  <div class="ebtxt"><small data-t="ebTitle">بتعدل على ملف من السجل</small><b id="ebName"></b><span id="ebHint" data-t="ebHint">عدل براحتك، وبعدها تختار تحفظ على القديم ولا كجديد.</span></div>
+  <button type="button" class="ebx" id="ebClose" data-ta="close" aria-label="اقفل">×</button>
+  <div class="hacts" id="ebActs" hidden><button type="button" class="hact" id="ebOld" data-t="ebOld">احفظ على القديم</button><button type="button" class="hact fill" id="ebNew" data-t="ebNew">احفظ كجديد</button></div>
+</div>
+<main class="app" id="app" data-v="edit">
+<section class="side">
+  <!-- Phone only: one part of the form at a time (js/ui/steps.js) -->
+  <nav class="steps" id="steps" aria-label="Steps"><button type="button" data-go="1" data-t="st1" class=on>الرئيسية</button><button type="button" data-go="2" data-t="st2">الورقة</button><button type="button" data-go="3" data-t="st3">البيانات</button><button type="button" data-go="4" data-t="st4">النص</button><button type="button" data-go="5" data-t="st5">الإمضاء</button></nav>
+  <!-- Card: price quotation from a WhatsApp request -->
+  <div class="card qcard cur" data-step="1">
+    <h2 data-t="qTitle">عرض سعر من واتساب</h2>
+    <p data-t="qCard">الصق رسالة العميل من واتساب، واكتب الأسعار، والعرض يطلع جاهز على ورق الشركة.</p>
+    <button type="button" class="cta" id="openQuote"><svg class="i"><use href="#i-txt"/></svg><span data-t="qOpen">الصق طلب واتساب</span></button>
+  </div>
+  <!-- Card: reopen an earlier letter from its PDF or from the history -->
+  <div class="card cur" data-step="1">
+    <div class="ch"><span class="ic"><svg class="i"><use href="#i-hist"/></svg></span><h2 data-t="upTitle">كمّل على خطاب قديم</h2></div>
+    <p class="note" style="margin:0 0 12px" data-t="upCard">ارفع أي PDF، قديم أو جديد، أو افتحه من السجل، والخانات تتملي لوحدها وتعدل عليها.</p>
+    <div class="hacts"><button type="button" class="hact" id="upBtn"><svg class="i"><use href="#i-up"/></svg><span data-t="upBtn">ارفع PDF</span></button>
+      <button type="button" class="hact" data-history><svg class="i"><use href="#i-hist"/></svg><span data-t="hist">السجل</span></button></div>
+    <input type="file" id="upFile" accept="application/pdf,.pdf" hidden>
+  </div>
+  <!-- Card: letterhead picker -->
+  <div class="card" data-step="2">
+    <div class="ch"><span class="ic"><svg class="i"><use href="#i-lay"/></svg></span><h2 data-t="design">شكل الورقة</h2>
+      <span class="nav"><button type="button" id="prevD" data-ta="prevA" aria-label="التصميم السابق"><svg class="i"><use href="#i-r"/></svg></button><button type="button" id="nextD" data-ta="nextA" aria-label="التصميم التالي"><svg class="i"><use href="#i-l"/></svg></button></span></div>
+    <div class="strip" id="strip"><button type="button" class="th" data-d="d01"><img src="assets/thumbs/d01.webp?v=2" alt="" width="265" height="375"><span>1. Heritage</span></button><button type="button" class="th" data-d="d02"><img src="assets/thumbs/d02.webp?v=2" alt="" width="265" height="375"><span>2. Orange Line</span></button><button type="button" class="th" data-d="d03"><img src="assets/thumbs/d03.webp?v=2" alt="" width="265" height="375"><span>3. Bold Split</span></button><button type="button" class="th" data-d="d04"><img src="assets/thumbs/d04.webp?v=2" alt="" width="265" height="375"><span>4. Forest Fields</span></button><button type="button" class="th" data-d="d05"><img src="assets/thumbs/d05.webp?v=2" alt="" width="265" height="375" loading="lazy"><span>5. Gold Wave</span></button><button type="button" class="th" data-d="d06"><img src="assets/thumbs/d06.webp?v=2" alt="" width="265" height="375" loading="lazy"><span>6. Royal Seal</span></button><button type="button" class="th" data-d="d07"><img src="assets/thumbs/d07.webp?v=2" alt="" width="265" height="375" loading="lazy"><span>7. Modern Leaves</span></button><button type="button" class="th" data-d="d08"><img src="assets/thumbs/d08.webp?v=2" alt="" width="265" height="375" loading="lazy"><span>8. Hexa Diagonal</span></button><button type="button" class="th" data-d="d09"><img src="assets/thumbs/d09.webp?v=2" alt="" width="265" height="375" loading="lazy"><span>9. Black Elegance</span></button><button type="button" class="th" data-d="d10"><img src="assets/thumbs/d10.webp?v=2" alt="" width="265" height="375" loading="lazy"><span>10. Graphite Guilloche</span></button><button type="button" class="th on" data-d="d11"><img src="assets/thumbs/d11.webp?v=2" alt="" width="265" height="375" loading="lazy"><span>11. Gold Layers</span></button><button type="button" class="th" data-d="blank"><img src="assets/thumbs/blank.webp?v=2" alt="" width="265" height="375" loading="lazy"><span>12. ورقة بيضاء</span></button><button type="button" class="th" data-d="blankwm"><img src="assets/thumbs/blankwm.webp?v=2" alt="" width="265" height="375" loading="lazy"><span>13. ورقة بيضاء بعلامة مائية</span></button></div>
+    <select id="designSel" class="dds" aria-label="Design"><option value="d01">1. Heritage</option><option value="d02">2. Orange Line</option><option value="d03">3. Bold Split</option><option value="d04">4. Forest Fields</option><option value="d05">5. Gold Wave</option><option value="d06">6. Royal Seal</option><option value="d07">7. Modern Leaves</option><option value="d08">8. Hexa Diagonal</option><option value="d09">9. Black Elegance</option><option value="d10">10. Graphite Guilloche</option><option value="d11" selected>11. Gold Layers</option><option value="blank">12. ورقة بيضاء</option><option value="blankwm">13. ورقة بيضاء بعلامة مائية</option></select>
+  </div>
+  <!-- Card: letter details (template, language, ref/date/subject, heading) -->
+  <div class="card" data-step="3">
+    <div class="ch"><span class="ic"><svg class="i"><use href="#i-info"/></svg></span><h2 data-t="details">بيانات الخطاب</h2></div>
+    <label class="lbl" data-t="startFrom">ابدأ من نموذج</label>
+    <select id="tplSel" aria-label="ابدأ من نموذج" class="dds"><option value="">اختر نموذجًا…</option><option value="blank">خطاب فارغ</option><option value="ar:0">1. طلب عرض أسعار لخامات تعبئة</option><option value="ar:1">2. تأكيد أمر توريد</option><option value="ar:2">3. شهادة لمن يهمه الأمر</option><option value="ar:3">4. طلب تسجيل منتج سماد جديد</option><option value="ar:4">5. اعتماد موزع معتمد</option><option value="ar:5">6. طلب تجديد الترخيص الصناعي</option><option value="ar:6">7. إخطار بتحديث قائمة الأسعار</option><option value="ar:7">8. تعميم إداري</option><option value="ar:8">9. شكر وتقدير</option><option value="ar:9">10. طلب حجز جناح بمعرض</option><option value="ar:10">11. طلب زيادة حد التسهيلات الائتمانية</option><option value="en:0">EN · Request for quotation</option></select>
+    <div class="row">
+      <div><label class="lbl" data-t="letterLang">لغة الخطاب</label><select id="letterLang" aria-label="لغة الخطاب" class="dds"><option value="ar">العربية</option><option value="en">English</option><option value="zh">中文</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="hi">हिन्दी</option></select></div>
+      <div><label class="lbl" data-t="digits">شكل الأرقام</label><select id="digits" aria-label="شكل الأرقام" data-field="digits" class="dds"><option value="ar">١٢٣ عربية</option><option value="en">123 Latin</option></select></div>
+    </div>
+    <label class="sw" style="margin-top:6px"><span data-t="refOn">إظهار رقم الصادر</span><input type="checkbox" id="refOn" data-field="refOn"></label>
+    <div id="refBox" data-show-if="refOn"><label class="lbl" for="refNo" data-t="refNo">رقم الصادر</label><input id="refNo" data-field="refNo" class="in" autocomplete="off"></div>
+    <label class="sw"><span data-t="dateOn">إظهار التاريخ</span><input type="checkbox" id="dateOn" data-field="dateOn" checked></label>
+    <div id="dateBox" data-show-if="dateOn"><label class="lbl" for="date" data-t="date">التاريخ</label>
+    <input id="date" data-field="date" type="date" class="in"></div>
+    <label class="sw" style="margin-top:6px"><span data-t="subjectOn">إظهار الموضوع</span><input type="checkbox" id="subjectOn" data-field="subjectOn" checked></label>
+    <div id="subjectBox" data-show-if="subjectOn"><label class="lbl" for="subject" data-t="subject">الموضوع</label>
+    <input id="subject" data-field="subject" class="in" autocomplete="off"></div>
+    <label class="lbl" for="heading" data-t="heading">العنوان الرئيسي (تحت الموضوع)</label>
+    <input id="heading" data-field="heading" class="in" autocomplete="off">
+    <label class="sw" style="margin-top:6px"><span data-t="headingCenter">توسيط العنوان الرئيسي</span><input type="checkbox" id="hc" data-field="headingCenter"></label>
+    <label class="sw"><span data-t="greeting">إظهار «تحية طيبة وبعد»</span><input type="checkbox" id="greetOn" data-field="greetOn" checked></label>
+  </div>
+  <!-- Card: rich-text body editor -->
+  <div class="card" data-step="4">
+    <div class="ch"><span class="ic"><svg class="i"><use href="#i-txt"/></svg></span><h2 data-t="body">نص الخطاب</h2></div>
+    <div class="tb" id="tb" role="toolbar" aria-label="Formatting">
+      <button type="button" data-c="bold" title="Bold"><b>B</b></button>
+      <button type="button" data-c="underline" title="Underline"><u>U</u></button>
+      <button type="button" data-c="italic" title="Italic"><i style="font-family:serif">I</i></button>
+      <span class="sep"></span>
+      <button type="button" data-c="justifyRight" title="Align right"><svg viewBox="0 0 24 24"><path d="M4 6h16M10 12h10M6 18h14"/></svg></button>
+      <button type="button" data-c="justifyCenter" title="Center"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M5 18h14"/></svg></button>
+      <button type="button" data-c="justifyFull" title="Justify"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <button type="button" data-c="justifyLeft" title="Align left"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h14"/></svg></button>
+      <span class="sep"></span>
+      <button type="button" data-c="insertUnorderedList" title="Bullets"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button>
+      <button type="button" data-c="insertOrderedList" title="Numbering"><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 4.5h1.5V9M4 14.5h2.5L4 19h2.6"/></svg></button>
+      <span class="sep"></span>
+      <button type="button" id="tblBtn" data-t="table">جدول</button>
+      <button type="button" id="rowBtn" data-t="addRow">+ صف</button>
+      <button type="button" id="colBtn" data-t="addCol">+ عمود</button>
+      <button type="button" id="delRowBtn" data-t="delRow">− صف</button>
+      <span class="sep"></span>
+      <button type="button" data-c="undo" title="Undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+      <button type="button" data-c="redo" title="Redo"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+      <button type="button" data-c="removeFormat" data-t="clear">مسح التنسيق</button>
+    </div>
+    <div class="ed" id="ed" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="نص الخطاب · Letter body"></div>
+    <div class="row">
+      <div><label class="lbl" data-t="fontSize">حجم الخط</label><select id="fs" aria-label="حجم الخط" data-field="fontSize" data-type="number" class="dds"><option value="10">10 pt</option><option value="10.5">10.5 pt</option><option value="11">11 pt</option><option value="12">12 pt</option><option value="13">13 pt</option></select></div>
+      <div><label class="lbl" data-t="lineH">تباعد الأسطر</label><select id="lh" aria-label="تباعد الأسطر" data-field="lineHeight" data-type="number" class="dds"><option value="1.5">1.5</option><option value="1.65">1.65</option><option value="1.8">1.8</option><option value="2">2.0</option></select></div>
+    </div>
+    <p class="note" data-t="tip">الصق النص من Word أو أي مكان وهيتحفظ ترتيب الفقرات والقوائم والجداول. Enter لفقرة جديدة، وShift+Enter لسطر جديد داخل نفس الفقرة. لو المحتوى طويل، الصفحات بتتقسم لوحدها ويتكتب «يتبع».</p>
+  </div>
+  <!-- Card: closing line -->
+  <div class="card" data-step="5">
+    <div class="ch"><span class="ic"><svg class="i"><use href="#i-end"/></svg></span><h2 data-t="closing">الختام</h2><button type="button" class="lnk" id="resetClosing" data-t="reset">استرجاع</button></div>
+    <label class="sw"><span data-t="showClosing">إظهار نص الختام</span><input type="checkbox" id="closeOn" data-field="closeOn" checked></label>
+    <textarea id="closing" data-field="closing" class="in" rows="2" data-ta="closingA" aria-label="نص الختام"></textarea>
+  </div>
+  <!-- Card: signatures and stamp space -->
+  <div class="card" data-step="5">
+    <div class="ch"><span class="ic"><svg class="i"><use href="#i-sig"/></svg></span><h2 data-t="signature">الإمضاء</h2><button type="button" class="lnk" id="resetSig" data-t="reset">استرجاع</button></div>
+    <label class="sw"><span data-t="showSig">إظهار الإمضاء</span><input type="checkbox" id="sigOn" data-field="sigOn" checked></label>
+    <label class="lbl" for="sigTitle" data-t="sigTitle">المسمى الوظيفي</label>
+    <input id="sigTitle" data-field="sigTitle" class="in">
+    <label class="lbl" for="sigName" data-t="sigName">الاسم</label>
+    <input id="sigName" data-field="sigName" class="in">
+    <div class="row">
+      <div><label class="lbl" data-t="sigSpace">مساحة الإمضاء</label>
+      <select id="sigSpace" aria-label="مساحة الإمضاء" data-field="sigSpace" data-type="number" class="dds"><option value="8" data-t="sp8">صغيرة · 0.8 سم</option><option value="12" data-t="sp12">متوسطة · 1.2 سم</option><option value="16" data-t="sp16">كبيرة · 1.6 سم</option></select></div>
+      <div><label class="lbl" data-t="stampSpace">مساحة الختم (تحت الإمضاء)</label>
+      <select id="stampSpace" aria-label="مساحة الختم" data-field="stampSpace" data-type="number" class="dds"><option value="0" data-t="st0">بدون</option><option value="18" data-t="st18">1.8 سم</option><option value="26" data-t="st26">2.6 سم</option></select></div>
+    </div>
+    <label class="sw" style="margin-top:6px"><span data-t="sigLine">سطر التوقيع المنقط</span><input type="checkbox" id="sigLine" data-field="sigLine" checked></label>
+    <label class="sw"><span data-t="stampGuide">دائرة مكان الختم (في المعاينة فقط، لما يكون فيه مساحة ختم)</span><input type="checkbox" id="stampGuide" data-field="stampGuide"></label>
+    <div style="border-top:1px solid var(--line);margin-top:10px;padding-top:6px">
+      <label class="sw"><span data-t="sig2On">إمضاء تاني (على الجهة المقابلة)</span><input type="checkbox" id="sig2On" data-field="sig2On"></label>
+      <div id="sig2Box" data-show-if="sig2On">
+        <label class="lbl" for="sig2Title" data-t="sigTitle">المسمى الوظيفي</label>
+        <input id="sig2Title" data-field="sig2Title" class="in">
+        <label class="lbl" for="sig2Name" data-t="sigName">الاسم</label>
+        <input id="sig2Name" data-field="sig2Name" class="in">
+      </div>
+    </div>
+  </div>
+  <div class="stepnav"><button type="button" class="hact" id="stepBack" data-t="back" hidden>السابق</button><button type="button" class="cta" id="stepNext" data-t="next">التالي</button></div>
+</section>
+<!-- Preview: pages are rendered here by src/ui/preview.js -->
+<section class="pv" aria-label="Preview">
+  <div class="pvbar"><span class="chip"><span data-t="preview">المعاينة</span> · <b id="pgCount"></b></span><span class="chip" id="dName"></span><div class="seg" id="sizeSeg" role="radiogroup" aria-label="Page size"><button type="button" data-s="A4" class="on">A4</button><button type="button" data-s="Letter">Letter</button></div></div>
+  <div class="lchips" id="pvLangs" role="group" data-ta="langT" aria-label="اختار اللغة"></div>
+  <div class="pages" id="pages">
+    <!-- Pre-rendered first page: shown before JavaScript runs (fast first paint, crawlable); replaced by the live preview -->
+    <div class="pw ssr"><img src="assets/letterheads/d11_A4_view.webp?v=2" width="992" height="1403" fetchpriority="high" decoding="async" alt="صفحة خطاب على ورق أجرو طيبة الرسمي · Agro Teba letterhead page"></div>
+  </div>
+</section>
+</main>
+<!-- Off-screen helpers: #meas measures text for pagination, #stage renders pages for PDF -->
+<div id="meas"></div><div id="stage"></div>
+<!-- ===== Download dialog: file type, paper size (cm), options ===== -->
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <div class="box">
+    <button class="x" type="button" id="closeDlg" aria-label="Close">×</button>
+    <h3 id="dlgT" data-t="dlTitle">تنزيل الخطاب</h3>
+    <p class="sub" data-t="dlSub">اختار اللغة ونوع الملف والمقاس، وبعدين اضغط تنزيل.</p>
+    <div class="lbl" data-t="outLang">لغة الملف (تقدر تختار أكتر من لغة)</div>
+    <div class="lchips wrap" id="outLangs" role="group" data-ta="outLang"></div>
+    <p class="note" style="margin:8px 0 14px" data-t="outNote"></p>
+    <div class="lbl" data-t="fileType">نوع الملف</div>
+    <div class="opts" id="typeOpts" role="radiogroup">
+      <button type="button" class="opt on" data-v="pdf"><span class="bdg" style="background:#D93025">PDF</span><span><b data-t="pdfT">PDF للطباعة والإرسال</b><small data-t="pdfS">نسخة نهائية ثابتة الشكل</small></span></button>
+      <button type="button" class="opt" data-v="docx"><span class="bdg" style="background:#2B579A">DOCX</span><span><b data-t="wordT">Word قابل للتعديل</b><small data-t="wordS">النص يفضل قابل للكتابة</small></span></button>
+    </div>
+    <div class="sec"><div class="lbl" data-t="size">مقاس الورقة</div>
+      <div class="opts sz" id="sizeOpts" role="radiogroup">
+        <button type="button" class="opt on" data-v="A4"><b>A4</b><small data-t="a4cm">21 × 29.7 سم</small></button>
+        <button type="button" class="opt" data-v="Letter"><b>Letter</b><small data-t="ltcm">21.59 × 27.94 سم</small></button>
+      </div></div>
+    <div class="sec" id="pdfOpts"><label class="lbl" data-t="quality">الجودة</label>
+      <select id="pdfQ" aria-label="الجودة" class="dds"><option value="200" data-t="qStd">قياسية · 200 DPI · حجم أصغر</option><option value="300" selected data-t="qHigh">عالية للطباعة · 300 DPI</option></select></div>
+    <div class="sec" id="docOpts" hidden><label class="lbl" data-t="docBg">خلفية الورقة</label>
+      <select id="docBg" aria-label="خلفية الورقة" class="dds"><option value="all" data-t="bgAll">التصميم في كل الصفحات</option><option value="none" data-t="bgNone">بدون خلفية · للطباعة على ورق مطبوع</option></select>
+      <p class="note" data-t="wordNote">ملف Word بيستخدم خط Cairo المجاني من Google Fonts، ثبته على جهازك عشان الشكل يطابق المعاينة.</p></div>
+    <div class="sec" id="keepBox" hidden><div class="lbl" data-t="keepT">الحفظ في السجل</div>
+      <div class="opts sz" id="keepOpts" role="radiogroup">
+        <button type="button" class="opt on" data-v="new"><b data-t="keepNew">احفظ كجديد</b><small data-t="keepNewS">القديم يفضل زي ما هو</small></button>
+        <button type="button" class="opt" data-v="old"><b data-t="keepOld">بدل القديم</b><small data-t="keepOldS">التعديل ياخد مكانه</small></button>
+      </div></div>
+    <button class="cta" type="button" id="dlGo" style="width:100%;margin-top:18px"><svg class="i"><use href="#i-dl"/></svg><span id="dlGoTxt">تنزيل PDF</span></button>
+    <div class="bar" id="bar"><div></div></div>
+    <div id="msg" role="status"></div>
+  </div>
+</div>
+<!-- ===== Quotation dialog: paste a request, prices, delivery, terms ===== -->
+<div class="dlg" id="qdlg" role="dialog" aria-modal="true" aria-labelledby="qT">
+  <div class="box qbox">
+    <button class="x" type="button" id="closeQuote" aria-label="Close">×</button>
+    <h3 id="qT" data-t="qTitle">عرض سعر من واتساب</h3>
+    <section class="qs">
+      <label for="qPaste" class="qh" data-t="qPaste">1. الصق طلب واتساب</label>
+      <textarea id="qPaste" class="in" rows="4" data-tp="qPastePh" placeholder="انسخ رسالة العميل من واتساب والصقها هنا"></textarea>
+      <div class="qbtns"><button type="button" class="lnk" id="qReadBtn" data-t="qReadBtn">اقرا الطلب</button><button type="button" class="lnk" id="qNew" data-t="qNew">عرض جديد فاضي</button></div>
+      <p class="qok" id="qRead" role="status"></p>
+      <p class="note" id="qNotes"></p>
+    </section>
+    <section class="qs">
+      <h4 class="qh" data-t="qCustomer">2. العميل</h4>
+      <label><span class="lbl" data-t="qCustName">اسم العميل أو الشركة</span><input class="in" data-q="customer" autocomplete="off"></label>
+      <label><span class="lbl" data-t="qPhone">رقم الواتساب (بكود الدولة لو بره مصر)</span><input class="in" data-q="phone" inputmode="tel" dir="ltr" autocomplete="off"></label>
+      <div class="row">
+        <label><span class="lbl" data-t="qLang">لغة العرض</span><select class="in" data-q="lang"><option value="ar">العربية</option><option value="en">English</option><option value="zh">中文</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="hi">हिन्दी</option></select></label>
+        <label><span class="lbl" data-t="qCurrency">العملة</span><select class="in" data-q="currency"><option value="EGP" data-t="qEGP">جنيه مصري</option><option value="USD" data-t="qUSD">دولار</option><option value="EUR" data-t="qEUR">يورو</option></select></label>
+      </div>
+    </section>
+    <section class="qs">
+      <h4 class="qh" data-t="qItemsT">3. المنتجات والأسعار</h4>
+      <div id="qItems"></div>
+      <button type="button" class="lnk" id="qAdd" data-t="qAdd">+ منتج</button>
+    </section>
+    <section class="qs">
+      <h4 class="qh" id="qDelT" data-t="qDelivery">4. التسليم (اختياري)</h4>
+      <div class="qchips" id="qDelivery" role="group" aria-labelledby="qDelT">
+        <button type="button" data-v="" data-t="qNone">بدون</button>
+        <button type="button" data-v="factory" data-t="qFactory">أرض المصنع</button>
+        <button type="button" data-v="port" data-t="qPort">تصدير من ميناء</button>
+      </div>
+      <div class="qport" data-q-if="delivery=port" hidden>
+        <label><span class="lbl" data-t="qPortName">اسم الميناء</span><input class="in" data-q="port" list="qPorts" autocomplete="off"></label><datalist id="qPorts"></datalist>
+        <div class="row">
+          <label><span class="lbl" data-t="qPortCost">تكلفة الميناء</span><input class="in" data-q="portCost" inputmode="decimal" autocomplete="off"></label>
+          <label><span class="lbl" data-t="qBasis">محسوبة</span><select class="in" data-q="portBasis"><option value="ton" data-t="qPerTon">لكل طن</option><option value="total" data-t="qLump">مبلغ إجمالي</option></select></label>
+        </div>
+        <label data-q-if="portBasis=ton"><span class="lbl" data-t="qTons">إجمالي الأطنان (بيتحسب لوحده، واكتبه لو مختلف)</span><input class="in" id="qTons" data-q="tons" inputmode="decimal" autocomplete="off"></label>
+        <label><span class="lbl" data-t="qDest">بلد الوصول</span><input class="in" data-q="destination" autocomplete="off"></label>
+      </div>
+    </section>
+    <section class="qs">
+      <h4 class="qh" data-t="qTerms">5. الشروط (اختياري)</h4>
+      <label><span class="lbl" data-t="qTransport">مصاريف النقل</span><input class="in" data-q="transport" inputmode="decimal" autocomplete="off"></label>
+      <div class="row">
+        <label><span class="lbl" data-t="qVatT">الضريبة</span><select class="in" data-q="vat"><option value="" data-t="qVat0">ما تتذكرش</option><option value="included" data-t="qVatIn">الأسعار شاملة</option><option value="excluded" data-t="qVatEx">الأسعار غير شاملة</option><option value="add" data-t="qVatAdd">تتضاف بنسبة</option></select></label>
+        <label data-q-if="vat=add"><span class="lbl" data-t="qVatRate">النسبة %</span><input class="in" data-q="vatRate" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <label><span class="lbl" data-t="qSupply">مدة التوريد</span><input class="in" data-q="supply" list="q-supply" autocomplete="off"></label><datalist id="q-supply"></datalist>
+      <label><span class="lbl" data-t="qPayment">طريقة الدفع</span><input class="in" data-q="payment" list="q-payment" autocomplete="off"></label><datalist id="q-payment"></datalist>
+      <label><span class="lbl" data-t="qValidity">صلاحية العرض</span><input class="in" data-q="validity" list="q-validity" autocomplete="off"></label><datalist id="q-validity"></datalist>
+    </section>
+    <div class="qfoot">
+      <div id="qSum" class="qsum"></div>
+      <p id="qMissing" class="qneed" role="status"></p>
+      <button class="cta" type="button" id="qMake"><svg class="i"><use href="#i-ok"/></svg><span data-t="qMake">اعمل العرض على ورق الشركة</span></button>
+      <a class="qwa" id="qChat" target="_blank" rel="noopener" data-t="qChat" hidden>ابعت للعميل على واتساب، وبعدها ارفق الملف</a>
+    </div>
+  </div>
+</div>
+<!-- ===== Download history, delete confirmation and undo bar ===== -->
+<div class="dlg" id="hdlg" role="dialog" aria-modal="true" aria-labelledby="hT">
+  <div class="box">
+    <button class="x" type="button" id="closeHist" data-ta="close" aria-label="اقفل">×</button>
+    <p class="hsaved" id="hSaved" role="status" hidden><svg class="i"><use href="#i-ok"/></svg><span id="hSavedTxt"></span></p>
+    <h3 id="hT" data-t="hTitle">سجل التنزيلات</h3>
+    <p class="sub" data-t="hSub">كل ملف نزلته من الجهاز ده. اضغط على أي ملف عشان ترجعه وتعدل عليه.</p>
+    <p class="hempty" id="hEmpty" data-t="hEmpty">لسه مفيش ملفات. أول ما تنزل PDF أو Word هيظهر هنا.</p>
+    <ul class="hlist" id="hList"></ul>
+    <button type="button" class="cta hhome" id="hHome" data-t="hHome">ارجع للرئيسية</button>
+    <button type="button" class="hclear" id="hClear" data-t="hClear" hidden>حذف الكل</button>
+  </div>
+</div>
+<div class="dlg cdlg" id="cdlg" role="alertdialog" aria-modal="true" aria-labelledby="cT" aria-describedby="cSub">
+  <div class="box">
+    <h3 id="cT"></h3>
+    <p class="sub" id="cSub"></p>
+    <div class="hacts"><button type="button" class="hact danger" id="cYes"></button><button type="button" class="hact" id="cNo" data-t="hNo">لا، سيبه</button></div>
+  </div>
+</div>
+<!-- ===== Site language, and the waiting sheet for translation and PDF reading ===== -->
+<div class="dlg" id="ldlg" role="dialog" aria-modal="true" aria-labelledby="lT"><div class="box small">
+  <button class="x" type="button" id="closeLang" data-ta="close" aria-label="اقفل">×</button>
+  <h3 id="lT" data-t="langT">اختار اللغة</h3><div class="llist" id="langList"></div></div></div>
+<div class="dlg bdlg" id="bdlg" role="alertdialog" aria-modal="true" aria-labelledby="busyT"><div class="box small">
+  <h3 id="busyT"></h3><div class="bar" style="display:block"><div id="busyBar"></div></div><p class="qneed" id="busyMsg" role="status"></p>
+  <div class="hacts"><button type="button" class="hact fill" id="busyRetry" hidden></button><button type="button" class="hact" id="busyCancel"></button></div></div></div>
+<div class="undo" id="undoBar" role="status" hidden>
+  <span id="undoMsg"></span>
+  <button type="button" id="undoGo" data-t="undo">تراجع</button>
+  <button type="button" class="uclose" id="undoClose" data-ta="close" aria-label="اقفل">×</button>
+  <i class="uline"></i>
+</div>
+<!-- ===== Site footer: static, crawlable description of the app and the company ===== -->
+<footer class="site-foot">
+  <div class="fin">
+    <picture><source srcset="assets/logos/logo-horizontal-white.svg" media="(prefers-color-scheme: dark)"><img src="assets/logos/logo-horizontal.svg" alt="Agro Teba International" width="222" height="52" loading="lazy"></picture>
+    <div>
+      <h2>منشئ خطابات أجرو طيبة انترناشيونال</h2>
+      <p>أداة مجانية لكتابة الخطابات الرسمية على ورق الشركة: ١٣ شكل ورقة، مقاس A4 وLetter، تقسيم صفحات تلقائي، إمضاء ومكان ختم، وتنزيل PDF أو Word قابل للتعديل.</p>
+      <p lang="en" dir="ltr">Free tool to write Agro Teba International official letters on company letterhead: 13 designs, A4 &amp; Letter, automatic pagination, signature and stamp space, PDF and editable Word export.</p>
+    </div>
+    <ul>
+      <li><a href="https://agrotebaint.com/" rel="noopener">agrotebaint.com</a></li>
+      <li><span dir="ltr">info@agrotebaint.com</span></li>
+      <li><span dir="ltr">+20 48 334 7040</span></li>
+    </ul>
+  </div>
+  <small>© Agro Teba International · أجرو طيبة انترناشيونال للتنمية الزراعية والصناعية</small>
+</footer>
+<noscript><p class="nojs">الموقع محتاج JavaScript عشان يشتغل · This app needs JavaScript.</p></noscript>
+<!-- ===== App: js/main.js imports every other module (ES modules) ===== -->
+<script type="application/json" id="data-designs">{"_comment":"Letterhead catalog. top = mm from page top where the date/subject block starts; ft = mm from page bottom where the footer artwork begins (measured from the artwork); lc = label/accent colour; dc = dotted-rule colour.","designs":[{"code":"d01","name":"Heritage","top":46,"lc":"#173F2B","dc":"#B9C2BC","ft":{"A4":45.5,"Letter":45.5}},{"code":"d02","name":"Orange Line","top":46,"lc":"#173F2B","dc":"#B9C2BC","ft":{"A4":41.7,"Letter":41.5}},{"code":"d03","name":"Bold Split","top":46,"lc":"#173F2B","dc":"#B9C2BC","ft":{"A4":37.7,"Letter":37.7}},{"code":"d04","name":"Forest Fields","top":42,"lc":"#0E3B23","dc":"#B9C2BC","ft":{"A4":42.5,"Letter":42.5}},{"code":"d05","name":"Gold Wave","top":47,"lc":"#11341C","dc":"#B9C2BC","ft":{"A4":49.3,"Letter":49.3}},{"code":"d06","name":"Royal Seal","top":50,"lc":"#0E3B23","dc":"#B9C2BC","ft":{"A4":41.7,"Letter":41.5}},{"code":"d07","name":"Modern Leaves","top":44,"lc":"#0E3B23","dc":"#B9C2BC","ft":{"A4":44.2,"Letter":44}},{"code":"d08","name":"Hexa Diagonal","top":44,"lc":"#0E3B23","dc":"#B9C2BC","ft":{"A4":37,"Letter":36.6}},{"code":"d09","name":"Black Elegance","top":42,"lc":"#121414","dc":"#B9BEBE","ft":{"A4":41.5,"Letter":41.1}},{"code":"d10","name":"Graphite Guilloche","top":43,"lc":"#263035","dc":"#AEB6B8","ft":{"A4":41,"Letter":41.1}},{"code":"d11","name":"Gold Layers","top":50,"lc":"#0A4527","dc":"#CDB675","ft":{"A4":59,"Letter":59.1}},{"code":"blank","name":"Plain White","top":42,"lc":"#1A1A1A","dc":"#9A9A9A","ft":{"A4":15,"Letter":15}},{"code":"blankwm","name":"Plain + watermark","top":42,"lc":"#1A1A1A","dc":"#9A9A9A","ft":{"A4":15,"Letter":15}}]}</script>
+<script type="application/json" id="data-templates">{"ar":[{"subject":"طلب عرض أسعار لخامات تعبئة","heading":"السادة / شركة ........................................ للعبوات البلاستيكية","hc":false,"greet":true,"closing":true,"body":"\u003cp>بالإشارة إلى خطة الإنتاج للربع الأول من عام ٢٠٢٧، نرجو التكرم بموافاتنا بأفضل عرض أسعار للأصناف الموضحة بالجدول التالي، على أن يشمل العرض مدة التوريد وشروط الدفع وصلاحية العرض:\u003c/p>\u003ctable class=\"tb\">\u003ctr>\u003cth>م\u003c/th>\u003cth>الصنف\u003c/th>\u003cth>الكمية\u003c/th>\u003c/tr>\u003ctr>\u003ctd>١\u003c/td>\u003ctd>جراكن بلاستيك ٢٠ لتر\u003c/td>\u003ctd>٥٬٠٠٠ جركن\u003c/td>\u003c/tr>\u003ctr>\u003ctd>٢\u003c/td>\u003ctd>عبوات ١ لتر بغطاء محكم\u003c/td>\u003ctd>٢٠٬٠٠٠ عبوة\u003c/td>\u003c/tr>\u003ctr>\u003ctd>٣\u003c/td>\u003ctd>أجولة منسوجة ٥٠ كجم مبطنة\u003c/td>\u003ctd>١٠٬٠٠٠ جوال\u003c/td>\u003c/tr>\u003c/table>\u003cp>برجاء إرسال العرض في موعد أقصاه ١٥ / ١٢ / ٢٠٢٦ على البريد الإلكتروني للشركة، مع إرفاق عينة من كل صنف.\u003c/p>"},{"subject":"تأكيد أمر توريد","heading":"السادة / ........................................ للتجارة والتوزيع","hc":false,"greet":true,"closing":true,"body":"\u003cp>نتشرف بإفادتكم بأنه تمت الموافقة على أمر التوريد الخاص بكم والمتضمن كمية (٢٠) طن من سماد اليوريا ٤٦٪ (UREA N46%)، وسيتم التسليم بمخازنكم خلال سبعة أيام عمل من تاريخه.\u003c/p>\u003cp>برجاء التنسيق مع إدارة المبيعات لتحديد موعد الاستلام.\u003c/p>"},{"subject":"شهادة لمن يهمه الأمر","heading":"إلى من يهمه الأمر","hc":true,"greet":false,"closing":false,"body":"\u003cp>تشهد شركة أجرو طيبة انترناشيونال للتنمية الزراعية والصناعية بأن السيد / ........................................ يعمل لديها بوظيفة (مهندس زراعي) بإدارة الدعم الفني، وذلك اعتبارًا من ........................ وحتى تاريخه، ولا يزال على رأس العمل.\u003c/p>\u003cp>وقد أُعطيت له هذه الشهادة بناءً على طلبه لتقديمها إلى الجهات المختصة، دون أدنى مسئولية على الشركة.\u003c/p>"},{"subject":"طلب تسجيل منتج سماد جديد","heading":"السيد الأستاذ الدكتور / رئيس الإدارة المختصة بتسجيل الأسمدة","hc":false,"greet":true,"closing":true,"body":"\u003cp>تتشرف شركة أجرو طيبة انترناشيونال للتنمية الزراعية والصناعية، ومقرها مدينة السادات – المحور الصناعي السابع – قطعة ٢٣١، بالتقدم إلى سيادتكم بطلب تسجيل المنتج التالي بيانه، وذلك وفقًا للقواعد والاشتراطات المنظمة لتسجيل وتداول الأسمدة ومحسنات التربة:\u003c/p>\u003cul>\u003cli>الاسم التجاري: Nitro Tech Solub 21 (سماد ذائب بالكامل في الماء).\u003c/li>\u003cli>الشكل: بودرة بلورية – العبوة: ٢٥ كجم.\u003c/li>\u003cli>جهة الإنتاج: مصنع الشركة بمدينة السادات.\u003c/li>\u003c/ul>\u003cp>وقد أرفقنا بالطلب كافة المستندات المطلوبة، وتشمل: السجل التجاري، والبطاقة الضريبية، وشهادة التحليل المعملي، وبطاقة البيان المقترحة، ونتائج التجارب الحقلية المعتمدة.\u003c/p>\u003cp>نرجو من سيادتكم التكرم بالنظر في الطلب واتخاذ اللازم نحو التسجيل، مع استعدادنا التام لتقديم أي بيانات أو عينات إضافية تطلبها الإدارة.\u003c/p>"},{"subject":"اعتماد موزع معتمد","heading":"السادة / مؤسسة ........................................ للتوريدات الزراعية","hc":false,"greet":true,"closing":true,"body":"\u003cp>يسعدنا إبلاغكم بأنه قد تم اعتماد مؤسستكم موزعًا معتمدًا لمنتجات شركة أجرو طيبة انترناشيونال بنطاق محافظة ........................، وذلك لمدة عام يبدأ من ٠١ / ٠١ / ٢٠٢٧، ويُجدَّد بموافقة الطرفين.\u003c/p>\u003cp>ويشمل الاعتماد منتجات الأسمدة الذائبة والمحببة وخط منتجات SCORP، وفقًا لقائمة الأسعار وسياسة الخصومات المعتمدة لدى الشركة، والتي سيتم موافاتكم بها من إدارة المبيعات.\u003c/p>\u003cp>نتطلع إلى تعاون مثمر يحقق النجاح للطرفين ويخدم المزارع المصري.\u003c/p>"},{"subject":"طلب تجديد الترخيص الصناعي","heading":"السيد المهندس / رئيس الجهة المختصة بالتراخيص الصناعية","hc":false,"greet":true,"closing":true,"body":"\u003cp>نتشرف بالتقدم إلى سيادتكم بطلب تجديد الترخيص الصناعي الخاص بمصنع الشركة الكائن بمدينة السادات – المحور الصناعي السابع – قطعة ٢٣١، خلف توكيل تويوتا، والمختص بإنتاج وتعبئة الأسمدة والمخصبات الزراعية.\u003c/p>\u003cp>وننوه إلى أن المصنع قد استكمل خلال العام الجاري أعمال تطوير خطوط التعبئة الآلية، ورفع كفاءة منظومة الأمن الصناعي والحماية المدنية، فضلًا عن تحديث نظم المعالجة البيئية بما يتوافق مع الاشتراطات الصادرة من الجهات المعنية.\u003c/p>\u003cp>مرفق مع هذا الطلب: صورة الترخيص الحالي، وشهادة الحماية المدنية سارية، وموافقة جهاز شئون البيئة، وصورة عقد تخصيص الأرض، وبيان بالطاقة الإنتاجية والعمالة.\u003c/p>\u003cp>برجاء التكرم بالموافقة على تجديد الترخيص لمدة جديدة، وتحديد موعد للمعاينة إذا لزم الأمر.\u003c/p>"},{"subject":"إخطار بتحديث قائمة الأسعار","heading":"السادة / عملاء الشركة الكرام","hc":false,"greet":true,"closing":true,"body":"\u003cp>نحيطكم علمًا بأنه سيتم العمل بقائمة الأسعار الجديدة لمنتجات الشركة اعتبارًا من ٠١ / ٠١ / ٢٠٢٧، وذلك نتيجة لتغير أسعار الخامات وتكاليف النقل.\u003c/p>\u003cp>وتؤكد الشركة التزامها بتنفيذ جميع الطلبات المؤكدة قبل هذا التاريخ بالأسعار السارية وقت التعاقد، كما يسعد إدارة المبيعات الرد على استفساراتكم وتزويدكم بالقائمة المحدثة.\u003c/p>"},{"subject":"تعميم إداري","heading":"السادة / مديري الإدارات والعاملين بالشركة","hc":false,"greet":true,"closing":false,"body":"\u003cp>يُعمم على جميع العاملين الالتزام بمواعيد العمل الرسمية من الساعة ٩:٠٠ صباحًا حتى ٥:٠٠ مساءً، والتوقيع بنظام البصمة عند الحضور والانصراف، مع ارتداء مهمات الوقاية الشخصية داخل صالات الإنتاج والمخازن.\u003c/p>\u003cp>ويُعمل بهذا التعميم من تاريخه.\u003c/p>"},{"subject":"شكر وتقدير","heading":"السادة / ........................................ للتنمية الزراعية","hc":false,"greet":true,"closing":true,"body":"\u003cp>يطيب لنا أن نتقدم إليكم بخالص الشكر والتقدير على حسن تعاونكم وثقتكم في منتجات شركة أجرو طيبة انترناشيونال طوال عام ٢٠٢٦، والذي كان له أكبر الأثر في نجاح موسم الزراعة الشتوية.\u003c/p>\u003cp>ونتطلع إلى استمرار هذه الشراكة المثمرة خلال العام الجديد.\u003c/p>"},{"subject":"طلب حجز جناح بمعرض","heading":"السادة / إدارة معرض ........................................ الزراعي الدولي","hc":false,"greet":true,"closing":true,"body":"\u003cp>ترغب شركة أجرو طيبة انترناشيونال في المشاركة بالدورة القادمة من المعرض، ونرجو التكرم بحجز جناح بمساحة (٣٦) مترًا مربعًا بالقاعة المخصصة للأسمدة ومستلزمات الإنتاج الزراعي.\u003c/p>\u003cp>كما نرجو موافاتنا بنموذج التعاقد، وجدول الرسوم، ومواعيد التجهيز والاستلام، وبيانات المسئول عن التنسيق.\u003c/p>"},{"subject":"طلب زيادة حد التسهيلات الائتمانية","heading":"السادة / بنك ........................................ – فرع ........................","hc":false,"greet":true,"closing":true,"body":"\u003cp>بالإشارة إلى التسهيلات الائتمانية الممنوحة للشركة لدى بنككم الموقر، نتشرف بالتقدم بطلب زيادة حد التسهيلات قصيرة الأجل، وذلك لتمويل شراء الخامات اللازمة لتنفيذ التعاقدات الجديدة خلال موسم ٢٠٢٧.\u003c/p>\u003cp>وقد شهد العام الجاري نموًا ملحوظًا في حجم مبيعات الشركة وعدد الموزعين المعتمدين، مع التزام الشركة الكامل بسداد كافة المستحقات في مواعيدها.\u003c/p>\u003cp>مرفق طيه: القوائم المالية المعتمدة لآخر عامين، وبيان بالتعاقدات القائمة، والتدفقات النقدية المتوقعة، وصورة السجل التجاري والبطاقة الضريبية.\u003c/p>\u003cp>نأمل في دراسة الطلب والموافقة عليه، مع استعدادنا لتقديم أي مستندات أو ضمانات إضافية يطلبها البنك.\u003c/p>"}],"en":[{"subject":"Request for quotation","heading":"To: ........................................ Packaging Co.","hc":false,"greet":true,"closing":true,"body":"\u003cp>With reference to our production plan for Q1 2027, kindly send us your best quotation for the items below, including delivery time, payment terms and validity:\u003c/p>\u003ctable>\u003ctr>\u003cth>No.\u003c/th>\u003cth>Item\u003c/th>\u003cth>Quantity\u003c/th>\u003c/tr>\u003ctr>\u003ctd>1\u003c/td>\u003ctd>20 L plastic jerrycans\u003c/td>\u003ctd>5,000\u003c/td>\u003c/tr>\u003ctr>\u003ctd>2\u003c/td>\u003ctd>1 L bottles with sealed caps\u003c/td>\u003ctd>20,000\u003c/td>\u003c/tr>\u003ctr>\u003ctd>3\u003c/td>\u003ctd>50 kg woven lined bags\u003c/td>\u003ctd>10,000\u003c/td>\u003c/tr>\u003c/table>\u003cp>Please send your offer no later than 15 December 2026 to our e-mail, with a sample of each item.\u003c/p>"}]}</script>
+<script type="module" src="app.d278b480e1.js"></script>
+</body>
+</html>

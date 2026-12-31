@@ -1,0 +1,148 @@
+{
+ "_comment": "Letterhead catalog. top = mm from page top where the date/subject block starts; ft = mm from page bottom where the footer artwork begins (measured from the artwork); lc = label/accent colour; dc = dotted-rule colour.",
+ "designs": [
+  {
+   "code": "d01",
+   "name": "Heritage",
+   "top": 46,
+   "lc": "#173F2B",
+   "dc": "#B9C2BC",
+   "ft": {
+    "A4": 45.5,
+    "Letter": 45.5
+   }
+  },
+  {
+   "code": "d02",
+   "name": "Orange Line",
+   "top": 46,
+   "lc": "#173F2B",
+   "dc": "#B9C2BC",
+   "ft": {
+    "A4": 41.7,
+    "Letter": 41.5
+   }
+  },
+  {
+   "code": "d03",
+   "name": "Bold Split",
+   "top": 46,
+   "lc": "#173F2B",
+   "dc": "#B9C2BC",
+   "ft": {
+    "A4": 37.7,
+    "Letter": 37.7
+   }
+  },
+  {
+   "code": "d04",
+   "name": "Forest Fields",
+   "top": 42,
+   "lc": "#0E3B23",
+   "dc": "#B9C2BC",
+   "ft": {
+    "A4": 42.5,
+    "Letter": 42.5
+   }
+  },
+  {
+   "code": "d05",
+   "name": "Gold Wave",
+   "top": 47,
+   "lc": "#11341C",
+   "dc": "#B9C2BC",
+   "ft": {
+    "A4": 49.3,
+    "Letter": 49.3
+   }
+  },
+  {
+   "code": "d06",
+   "name": "Royal Seal",
+   "top": 50,
+   "lc": "#0E3B23",
+   "dc": "#B9C2BC",
+   "ft": {
+    "A4": 41.7,
+    "Letter": 41.5
+   }
+  },
+  {
+   "code": "d07",
+   "name": "Modern Leaves",
+   "top": 44,
+   "lc": "#0E3B23",
+   "dc": "#B9C2BC",
+   "ft": {
+    "A4": 44.2,
+    "Letter": 44.0
+   }
+  },
+  {
+   "code": "d08",
+   "name": "Hexa Diagonal",
+   "top": 44,
+   "lc": "#0E3B23",
+   "dc": "#B9C2BC",
+   "ft": {
+    "A4": 37.0,
+    "Letter": 36.6
+   }
+  },
+  {
+   "code": "d09",
+   "name": "Black Elegance",
+   "top": 42,
+   "lc": "#121414",
+   "dc": "#B9BEBE",
+   "ft": {
+    "A4": 41.5,
+    "Letter": 41.1
+   }
+  },
+  {
+   "code": "d10",
+   "name": "Graphite Guilloche",
+   "top": 43,
+   "lc": "#263035",
+   "dc": "#AEB6B8",
+   "ft": {
+    "A4": 41.0,
+    "Letter": 41.1
+   }
+  },
+  {
+   "code": "d11",
+   "name": "Gold Layers",
+   "top": 50,
+   "lc": "#0A4527",
+   "dc": "#CDB675",
+   "ft": {
+    "A4": 59.0,
+    "Letter": 59.1
+   }
+  },
+  {
+   "code": "blank",
+   "name": "Plain White",
+   "top": 42,
+   "lc": "#1A1A1A",
+   "dc": "#9A9A9A",
+   "ft": {
+    "A4": 15,
+    "Letter": 15
+   }
+  },
+  {
+   "code": "blankwm",
+   "name": "Plain + watermark",
+   "top": 42,
+   "lc": "#1A1A1A",
+   "dc": "#9A9A9A",
+   "ft": {
+    "A4": 15,
+    "Letter": 15
+   }
+  }
+ ]
+}

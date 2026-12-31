@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://letter.agrotebaint.com/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://letter.agrotebaint.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://letter.agrotebaint.com/"/>
+    <image:image><image:loc>https://letter.agrotebaint.com/assets/social/og-image.jpg</image:loc></image:image>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
