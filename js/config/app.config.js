@@ -15,13 +15,16 @@ export const PAPER_SIZES = Object.freeze({
 /** Side margin of the letter text, in mm (matches the letterhead artwork). */
 export const SIDE_MARGIN_MM = 14;
 
+/** Raise it whenever the letterheads change: browsers keep the images for a month. */
+const ARTWORK = 2;
+
 /** Where the static data and artwork live (relative to index.html). */
 export const PATHS = Object.freeze({
   designs:   'data/designs.json',
   templates: 'data/templates.json',
   /** Letterhead background: "view" = 120-dpi WebP for the screen, "hd" = 300-dpi JPEG for PDF/Word export. */
-  letterhead: (code, size, variant) => `assets/letterheads/${code}_${size}_${variant}.${variant === 'hd' ? 'jpg' : 'webp'}`,
-  thumb: code => `assets/thumbs/${code}.webp`,
+  letterhead: (code, size, variant) => `assets/letterheads/${code}_${size}_${variant}.${variant === 'hd' ? 'jpg' : 'webp'}?v=${ARTWORK}`,
+  thumb: code => `assets/thumbs/${code}.webp?v=${ARTWORK}`,
 });
 
 /** localStorage key for the draft kept in this browser. Bump the suffix on breaking changes. */

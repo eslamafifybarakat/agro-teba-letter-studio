@@ -84,7 +84,7 @@ def footer(t):
     c1 = it('pin', 'المقر الرئيسي', ['فيلا ١٤، شارع أحمد عرابي،', 'التجمع الخامس، مصر']) + \
          it('pin', 'المصنع', ['مدينة السادات، المحور الصناعي السابع', 'قطعة ٢٣١، خلف توكيل تويوتا'])
     c2 = it('phone', 'اتصل بنا', ['+20 15 0100 0291', '+20 15 0100 0421'], True) + it('tel', 'هاتف', ['+20 48 334 7040'], True)
-    c3 = it('wa', 'واتساب', ['+20 10 1067 1900', '+20 12 2432 0710'], True) + it('mail', 'البريد الإلكتروني', ['info@agroteba.com'], True)
+    c3 = it('wa', 'واتساب', ['+20 10 1067 1900', '+20 12 2432 0710'], True) + it('mail', 'البريد الإلكتروني', ['info@agrotebaint.com'], True)
     c4 = it('web', 'الموقع الإلكتروني', ['agrotebaint.com'], True) + it('clock', 'ساعات العمل', [f'{LTR("9:00")} ص – {LTR("5:00")} م'])
     q = f'<div class="qr"><div class="qrb" style="background:{t["qrbg"]}">{QR[t["qr"]]}</div><div class="ql" style="color:{t.get("ql", t["lc"])}">امسح لزيارة الموقع</div></div>'
     return f'''<div class="cols" style="--lc:{t["lc"]};--vc:{t["vc"]};--sep:{t["sep"]}"><div class="c c1">{c1}</div><div class="c c2">{c2}</div><div class="c c3">{c3}</div><div class="c c4">{c4}</div>{q}</div>'''
@@ -212,7 +212,7 @@ def d1():
     {wm((52 + H - 52) / 2)}{fields(46, OG, '#B9C2BC')}
     <div class="abs" style="left:14mm;right:14mm;bottom:16mm;height:29.5mm;padding-top:4mm;border-top:.45mm solid {OG}">{footer(ft)}</div>
     <div class="abs" style="left:0;bottom:3mm;width:{W}mm;height:11.5mm">
-      <div style="position:absolute;left:0;top:1.2mm;width:{W*0.47:.2f}mm;height:9.1mm;background:{OG};clip-path:polygon(0 0,100% 0,calc(100% - 2.4mm) 100%,0 100%);display:flex;align-items:center;justify-content:center;padding-right:2.4mm;gap:2mm;color:#fff;font-size:8.6pt;font-weight:600">{glyph('mail', '#fff')}<span>info@agroteba.com</span></div>
+      <div style="position:absolute;left:0;top:1.2mm;width:{W*0.47:.2f}mm;height:9.1mm;background:{OG};clip-path:polygon(0 0,100% 0,calc(100% - 2.4mm) 100%,0 100%);display:flex;align-items:center;justify-content:center;padding-right:2.4mm;gap:2mm;color:#fff;font-size:8.6pt;font-weight:600">{glyph('mail', '#fff')}<span>info@agrotebaint.com</span></div>
       <div style="position:absolute;right:0;top:0;width:{W*0.535:.2f}mm;height:11.5mm;background:{OR};clip-path:polygon(3.1mm 0,100% 0,100% 100%,0 100%);display:flex;align-items:center;justify-content:center;padding-left:3.1mm;gap:2mm;color:#fff;font-size:9.6pt;font-weight:700;letter-spacing:.3pt">{glyph('web', '#fff', 4.2)}<span>https://agrotebaint.com</span></div></div>'''
     return 'Heritage', b
 
@@ -245,7 +245,7 @@ def d3():
       {svgbox(W, 11, f'<polygon points="0,2 {W*0.42},2 {W*0.45},0 {W},0 {W},11 0,11" fill="{OR}"/><rect y="3" width="{W}" height="8" fill="{OG}"/>', 'left:0;top:0')}
       {p_dots(W, 8, '#fff', .05, gap=3.2, r=.25, direction='lr').replace('position:absolute;', 'position:absolute;left:0;top:3mm;')}
       <div style="position:absolute;left:0;right:0;top:3mm;height:8mm;display:flex;align-items:center;justify-content:space-around;padding:0 10mm;color:#fff;font-size:8.2pt;font-weight:700;direction:ltr">
-        {pill('web', 'https://agrotebaint.com', '#fff', '#FF9F63')}{pill('mail', 'info@agroteba.com', '#fff', '#FF9F63')}{pill('wa', '+20 10 1067 1900', '#fff', '#FF9F63')}</div></div>'''
+        {pill('web', 'https://agrotebaint.com', '#fff', '#FF9F63')}{pill('mail', 'info@agrotebaint.com', '#fff', '#FF9F63')}{pill('wa', '+20 10 1067 1900', '#fff', '#FF9F63')}</div></div>'''
     return 'Bold Split', b
 
 # 4  Forest – topographic contours (fields)
@@ -297,7 +297,7 @@ def d6():
     <div class="abs" style="left:0;right:0;bottom:10mm;height:.8mm;background:{GOLD}"></div>
     <div class="abs" style="left:0;right:0;bottom:0;height:10mm;background:{DG};overflow:hidden">
       <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12mm;color:#fff;font-size:8.2pt;font-weight:600;direction:ltr">
-        {pill('web', 'https://agrotebaint.com', '#fff', GOLD)}{pill('mail', 'info@agroteba.com', '#fff', GOLD)}{pill('wa', '+20 10 1067 1900', '#fff', GOLD)}</div></div>'''
+        {pill('web', 'https://agrotebaint.com', '#fff', GOLD)}{pill('mail', 'info@agrotebaint.com', '#fff', GOLD)}{pill('wa', '+20 10 1067 1900', '#fff', GOLD)}</div></div>'''
     return 'Royal Seal', b
 
 # 7  Modern Gradient – leaves
@@ -337,7 +337,7 @@ def d8():
       {svgbox(W, 10, f"""<polygon points="0,0 {W*0.56},0 {W*0.52},10 0,10" fill="{DG}"/><polygon points="{W*0.575},0 {W},0 {W},10 {W*0.535},10" fill="{G}"/>
         <polygon points="{W*0.56},0 {W*0.575},0 {W*0.535},10 {W*0.52},10" fill="{OR}"/>""", 'left:0;top:0')}
       <div style="position:absolute;left:0;width:{W*0.535:.1f}mm;top:0;height:10mm;display:flex;align-items:center;justify-content:center;color:#fff;font-size:8.2pt;font-weight:700">{pill('web', 'https://agrotebaint.com', '#fff', '#FF9F63')}</div>
-      <div style="position:absolute;right:0;width:{W*0.445:.1f}mm;top:0;height:10mm;display:flex;align-items:center;justify-content:center;color:#fff;font-size:8.2pt;font-weight:700">{pill('mail', 'info@agroteba.com', '#fff', '#fff')}</div></div>'''
+      <div style="position:absolute;right:0;width:{W*0.445:.1f}mm;top:0;height:10mm;display:flex;align-items:center;justify-content:center;color:#fff;font-size:8.2pt;font-weight:700">{pill('mail', 'info@agrotebaint.com', '#fff', '#fff')}</div></div>'''
     return 'Hexa Diagonal', b
 
 

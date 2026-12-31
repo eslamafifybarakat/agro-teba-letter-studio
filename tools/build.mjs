@@ -69,7 +69,7 @@ async function main() {
   const list = designs.designs;
   const name = d => PLAIN_NAMES[d.code] || d.name;
   const strip = list.map((d, i) => `<button type="button" class="th${d.code === 'd11' ? ' on' : ''}" data-d="${d.code}">` +
-    `<img src="assets/thumbs/${d.code}.webp" alt="" width="265" height="375"${i > 3 ? ' loading="lazy"' : ''}><span>${i + 1}. ${esc(name(d))}</span></button>`).join('');
+    `<img src="assets/thumbs/${d.code}.webp?v=2" alt="" width="265" height="375"${i > 3 ? ' loading="lazy"' : ''}><span>${i + 1}. ${esc(name(d))}</span></button>`).join('');
   html = html.replace('<div class="strip" id="strip"></div>', `<div class="strip" id="strip">${strip}</div>`);
   html = html.replace('<select id="designSel" class="dds" aria-label="Design"></select>',
     `<select id="designSel" class="dds" aria-label="Design">${list.map((d, i) => `<option value="${d.code}"${d.code === 'd11' ? ' selected' : ''}>${i + 1}. ${esc(name(d))}</option>`).join('')}</select>`);

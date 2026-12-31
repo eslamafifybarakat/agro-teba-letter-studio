@@ -56,11 +56,11 @@
   <link rel="manifest" href="manifest.webmanifest">
 
   <!-- ===== Structured data (Google rich results) ===== -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://letter.agrotebaint.com/#app", "name": "منشئ خطابات أجرو طيبة", "alternateName": "Agro Teba Letter Studio", "url": "https://letter.agrotebaint.com/", "description": "Write Agro Teba International official letters on company letterhead, preview the pages live and download PDF or Word in A4 or Letter.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["ar", "en"], "image": "https://letter.agrotebaint.com/assets/social/og-image.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "publisher": {"@id": "https://letter.agrotebaint.com/#org"}}, {"@type": "Organization", "@id": "https://letter.agrotebaint.com/#org", "name": "Agro Teba International", "alternateName": "أجرو طيبة انترناشيونال للتنمية الزراعية والصناعية", "url": "https://agrotebaint.com/", "logo": "https://letter.agrotebaint.com/assets/logos/monogram.png", "email": "info@agroteba.com", "telephone": "+20 48 334 7040", "address": {"@type": "PostalAddress", "streetAddress": "Seventh Industrial Zone, Plot 231", "addressLocality": "Sadat City", "addressRegion": "Monufia", "addressCountry": "EG"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://letter.agrotebaint.com/#app", "name": "منشئ خطابات أجرو طيبة", "alternateName": "Agro Teba Letter Studio", "url": "https://letter.agrotebaint.com/", "description": "Write Agro Teba International official letters on company letterhead, preview the pages live and download PDF or Word in A4 or Letter.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "inLanguage": ["ar", "en"], "image": "https://letter.agrotebaint.com/assets/social/og-image.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "publisher": {"@id": "https://letter.agrotebaint.com/#org"}}, {"@type": "Organization", "@id": "https://letter.agrotebaint.com/#org", "name": "Agro Teba International", "alternateName": "أجرو طيبة انترناشيونال للتنمية الزراعية والصناعية", "url": "https://agrotebaint.com/", "logo": "https://letter.agrotebaint.com/assets/logos/monogram.png", "email": "info@agrotebaint.com", "telephone": "+20 48 334 7040", "address": {"@type": "PostalAddress", "streetAddress": "Seventh Industrial Zone, Plot 231", "addressLocality": "Sadat City", "addressRegion": "Monufia", "addressCountry": "EG"}}]}</script>
 
   <!-- ===== Performance: fonts and the first page image load first ===== -->
   <link rel="preload" href="assets/fonts/cairo-arabic-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/letterheads/d11_A4_view.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/letterheads/d11_A4_view.webp?v=2" as="image" fetchpriority="high">
 
   <!-- ===== Styles: css/main.css imports every other stylesheet ===== -->
   <link rel="stylesheet" href="css/main.css">
@@ -208,7 +208,7 @@
   <div class="pvbar"><span class="chip"><span data-t="preview">المعاينة</span> · <b id="pgCount"></b></span><span class="chip" id="dName"></span></div>
   <div class="pages" id="pages">
     <!-- Pre-rendered first page: shown before JavaScript runs (fast first paint, crawlable); replaced by the live preview -->
-    <div class="pw ssr"><img src="assets/letterheads/d11_A4_view.webp" width="992" height="1403" fetchpriority="high" decoding="async" alt="صفحة خطاب على ورق أجرو طيبة الرسمي · Agro Teba letterhead page"></div>
+    <div class="pw ssr"><img src="assets/letterheads/d11_A4_view.webp?v=2" width="992" height="1403" fetchpriority="high" decoding="async" alt="صفحة خطاب على ورق أجرو طيبة الرسمي · Agro Teba letterhead page"></div>
   </div>
 </section>
 </main>
@@ -253,7 +253,7 @@
     </div>
     <ul>
       <li><a href="https://agrotebaint.com/" rel="noopener">agrotebaint.com</a></li>
-      <li><span dir="ltr">info@agroteba.com</span></li>
+      <li><span dir="ltr">info@agrotebaint.com</span></li>
       <li><span dir="ltr">+20 48 334 7040</span></li>
     </ul>
   </div>
