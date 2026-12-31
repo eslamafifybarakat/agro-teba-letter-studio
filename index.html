@@ -81,6 +81,9 @@
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></symbol>
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="i-hist" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3.5 2"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V3m0 0L7 8m5-5 5 5M4 19h16"/></symbol>
+<symbol id="i-bin" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></symbol>
 </defs></svg>
 
 <!-- ===== Top bar: brand, paper size, interface language, download ===== -->
@@ -89,6 +92,7 @@
   <div class="tact">
     <div class="seg" id="sizeSeg" role="radiogroup" aria-label="Page size"><button type="button" data-s="A4" class="on">A4</button><button type="button" data-s="Letter">Letter</button></div>
     <button class="ghost" id="langBtn" type="button" data-ta="langA" aria-label="تغيير لغة الواجهة إلى الإنجليزية"><svg class="i"><use href="#i-globe"/></svg><span id="langTxt">English</span></button>
+    <button class="ghost hbtn" type="button" data-history data-ta="hist" aria-label="السجل"><svg class="i"><use href="#i-hist"/></svg><span data-t="hist">السجل</span></button>
     <button class="cta" id="openExport" type="button" data-ta="download" aria-label="تنزيل"><svg class="i"><use href="#i-dl"/></svg><span data-t="download">تنزيل</span></button>
   </div>
 </div></header>
@@ -96,6 +100,7 @@
 <nav class="tabs" id="tabs" aria-label="App navigation">
   <button type="button" data-v="edit" class="on" aria-current="page"><svg class="i"><use href="#i-pen"/></svg><span data-t="tabEdit">تحرير</span></button>
   <button type="button" data-v="preview"><svg class="i"><use href="#i-eye"/></svg><span data-t="tabPreview">معاينة</span><em class="pgc" id="navPages" aria-hidden="true"></em></button>
+  <button type="button" data-act="history" data-history><svg class="i"><use href="#i-hist"/></svg><span data-t="hist">السجل</span><em class="pgc" data-hcount aria-hidden="true"></em></button>
   <button type="button" data-act="download" class="navdl"><svg class="i"><use href="#i-dl"/></svg><span data-t="download">تنزيل</span></button>
 </nav>
 
@@ -108,6 +113,16 @@
     <h2 data-t="qTitle">عرض سعر من واتساب</h2>
     <p data-t="qCard">الصق رسالة العميل من واتساب، واكتب الأسعار، والعرض يطلع جاهز على ورق الشركة.</p>
     <button type="button" class="cta" id="openQuote"><svg class="i"><use href="#i-txt"/></svg><span data-t="qOpen">الصق طلب واتساب</span></button>
+  </div>
+
+  <!-- Card: reopen an earlier letter from its PDF or from the history -->
+  <div class="card">
+    <div class="ch"><span class="ic"><svg class="i"><use href="#i-hist"/></svg></span><h2 data-t="upTitle">كمّل على خطاب قديم</h2></div>
+    <p class="note" style="margin:0 0 12px" data-t="upCard">ارفع PDF نزلته من هنا، أو افتحه من السجل، والخانات تتملي لوحدها وتعدل عليها.</p>
+    <div class="hacts"><button type="button" class="hact" id="upBtn"><svg class="i"><use href="#i-up"/></svg><span data-t="upBtn">ارفع PDF</span></button>
+      <button type="button" class="hact" data-history><svg class="i"><use href="#i-hist"/></svg><span data-t="hist">السجل</span></button></div>
+    <input type="file" id="upFile" accept="application/pdf,.pdf" hidden>
+    <p class="qneed" id="upMsg" role="status"></p>
   </div>
 
   <!-- Card: letterhead picker -->
@@ -316,6 +331,31 @@
       <a class="qwa" id="qChat" target="_blank" rel="noopener" data-t="qChat" hidden>ابعت للعميل على واتساب، وبعدها ارفق الملف</a>
     </div>
   </div>
+</div>
+
+<!-- ===== Download history, delete confirmation and undo bar ===== -->
+<div class="dlg" id="hdlg" role="dialog" aria-modal="true" aria-labelledby="hT">
+  <div class="box">
+    <button class="x" type="button" id="closeHist" data-ta="close" aria-label="اقفل">×</button>
+    <h3 id="hT" data-t="hTitle">سجل التنزيلات</h3>
+    <p class="sub" data-t="hSub">كل ملف نزلته من الجهاز ده. اضغط على أي ملف عشان ترجعه وتعدل عليه.</p>
+    <p class="hempty" id="hEmpty" data-t="hEmpty">لسه مفيش ملفات. أول ما تنزل PDF أو Word هيظهر هنا.</p>
+    <ul class="hlist" id="hList"></ul>
+    <button type="button" class="hclear" id="hClear" data-t="hClear" hidden>حذف الكل</button>
+  </div>
+</div>
+<div class="dlg cdlg" id="cdlg" role="alertdialog" aria-modal="true" aria-labelledby="cT" aria-describedby="cSub">
+  <div class="box">
+    <h3 id="cT"></h3>
+    <p class="sub" id="cSub"></p>
+    <div class="hacts"><button type="button" class="hact danger" id="cYes"></button><button type="button" class="hact" id="cNo" data-t="hNo">لا، سيبه</button></div>
+  </div>
+</div>
+<div class="undo" id="undoBar" role="status" hidden>
+  <span id="undoMsg"></span>
+  <button type="button" id="undoGo" data-t="undo">تراجع</button>
+  <button type="button" class="uclose" id="undoClose" data-ta="close" aria-label="اقفل">×</button>
+  <i class="uline"></i>
 </div>
 
 <!-- ===== Site footer: static, crawlable description of the app and the company ===== -->

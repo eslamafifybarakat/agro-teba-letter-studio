@@ -54,6 +54,8 @@ export function createLetter(lang = 'ar') {
     sigOn: true, sigTitle: t.sigTitle, sigName: t.sigName,
     sig2On: false, sig2Title: '', sig2Name: '',
     sigSpace: 12, stampSpace: 0, sigLine: true, stampGuide: false,
+    // the quotation this letter was made from (domain/quote.js), so its prices can be reopened
+    quote: null,
   };
 }
 
@@ -91,5 +93,36 @@ export function normaliseLetter(raw) {
   if (raw && 'hc' in raw) l.headingCenter = !!raw.hc;
   if (!SIGNATURE_SPACES_MM.includes(+l.sigSpace)) l.sigSpace = 12;
   if (!STAMP_SPACES_MM.includes(+l.stampSpace)) l.stampSpace = 0;
+  return l;
+}
+
+/** Fields that are printed only while their switch is on. */
+const SWITCHED = {
+  refOn: ['refNo'], dateOn: ['date'], subjectOn: ['subject'], closeOn: ['closing'],
+  sigOn: ['sigTitle', 'sigName'], sig2On: ['sig2Title', 'sig2Name'],
+};
+
+/** What may travel inside a file sent to others: only what the page itself shows. */
+export function printedFields(letter) {
+  const { quote, ...fields } = letter;
+  for (const [flag, keys] of Object.entries(SWITCHED)) if (!fields[flag]) keys.forEach(key => delete fields[key]);
+  return fields;
+}
+
+/**
+ * A letter from a file: anyone can edit a file, so keep known fields of the
+ * right type and range only. The body still has to go through the sanitizer.
+ */
+export function letterFromFile(raw) {
+  const base = createLetter(raw?.lang === 'en' ? 'en' : 'ar');
+  const known = Object.fromEntries(Object.keys(base)
+    .filter(key => key !== 'quote' && Object.hasOwn(raw || {}, key) && typeof raw[key] === typeof base[key])
+    .map(key => [key, raw[key]]));
+  const l = normaliseLetter({ ...known, lang: base.lang });
+  if (!['A4', 'Letter'].includes(l.size)) l.size = base.size;
+  if (!['ar', 'en'].includes(l.digits)) l.digits = base.digits;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(l.date)) l.date = base.date;
+  if (!(l.fontSize >= 8 && l.fontSize <= 20)) l.fontSize = base.fontSize;
+  if (!(l.lineHeight >= 1 && l.lineHeight <= 3)) l.lineHeight = base.lineHeight;
   return l;
 }

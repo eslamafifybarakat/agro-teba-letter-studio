@@ -103,6 +103,14 @@ export function refreshQuoteTexts(uiText) {
   if (quote) write();
 }
 
+/** Bring back the quotation a saved letter was made from. */
+export function openQuote(saved) {
+  quote = { ...createQuote(), ...structuredClone(saved) };
+  notes = '';
+  $('#qPaste').value = ''; $('#qRead').textContent = '';
+  write();
+}
+
 /** @param {(fields: object) => void} apply  puts the finished quotation into the letter */
 export function bindQuoteForm({ apply }) {
   quote = { ...createQuote(), ...loadQuote() };
@@ -142,5 +150,5 @@ export function bindQuoteForm({ apply }) {
     const b = e.target.closest('button'); if (!b) return;
     quote.delivery = b.dataset.v; renderItems(); refresh();
   });
-  $('#qMake').addEventListener('click', () => { apply(letterFields()); close(); });
+  $('#qMake').addEventListener('click', () => { apply({ ...letterFields(), quote: structuredClone(quote) }); close(); });
 }

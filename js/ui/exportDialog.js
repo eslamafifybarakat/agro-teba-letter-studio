@@ -12,6 +12,7 @@ import { exportDocx } from '../application/exportDocx.js';
 import { store } from '../application/store.js';
 import { fetchBytes } from '../infrastructure/assets.js';
 import { saveFile, buildFileName } from '../infrastructure/downloads.js';
+import { recordDownload } from './historyDialog.js';
 import { renderPage } from './pageView.js';
 import { currentLayout } from './preview.js';
 import { closeDropdowns } from './dropdown.js';
@@ -67,7 +68,9 @@ async function run(renderPreview) {
       ext = 'docx';
     }
     progress(1);
-    const result = await saveFile(buildFileName(BRAND.filePrefix, letter.subject, letter.date, ext), blob);
+    const name = buildFileName(BRAND.filePrefix, letter.subject, letter.date, ext);
+    const result = await saveFile(name, blob);
+    if (result === 'saved') recordDownload({ letter, type: ext, name });
     say(result === 'declined' ? text.declined : text.saved);
   } catch (e) {
     say(`${text.fail} ${e.message || e}`);

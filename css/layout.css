@@ -35,8 +35,8 @@
   .tact{flex-wrap:nowrap;gap:6px}
   .seg button{min-height:34px;padding:0 10px;font-size:13px}
   .ghost{min-height:40px;padding:0 10px}
-  .top .cta{display:none}                      /* download lives in the bottom bar */
-  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;position:fixed;inset:auto 0 0 0;z-index:60;
+  .top .cta,.top .hbtn{display:none}           /* download and history live in the bottom bar */
+  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;position:fixed;inset:auto 0 0 0;z-index:60;
     padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--panel) 92%,transparent);
     backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.08)}
   .tabs button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border:0;border-radius:16px;
@@ -103,5 +103,5 @@
 .pw > img{position:absolute;inset:0;width:100%;height:100%;display:block}
 
 /* ---- Rendering performance: skip layout/paint of off-screen sections until needed ---- */
-.side > .card:nth-child(n+3),.site-foot{content-visibility:auto;contain-intrinsic-size:auto 520px}
+.side > .card:nth-child(n+4),.site-foot{content-visibility:auto;contain-intrinsic-size:auto 520px}
 @media(max-width:430px){.brand h1 small{display:none}.brand h1{font-size:15px}}

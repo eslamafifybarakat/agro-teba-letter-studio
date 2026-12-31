@@ -14,7 +14,7 @@ js/ui  ──►  js/application  ──►  js/domain
 |---|---|---|---|
 | `js/domain/` | `config/` | DOM, storage, network | The **Letter** aggregate, the **Letterhead** catalog, **page geometry** |
 | `js/application/` | `js/domain/`, `js/infrastructure/` | UI modules | Store, block composition, pagination, PDF / Word export use cases |
-| `js/infrastructure/` | `config/`, `shared/` | `js/ui/` | Browser adapters: assets, downloads, storage, HTML sanitizer |
+| `js/infrastructure/` | `config/`, `shared/`, pure rules from `domain/` | `js/ui/` | Browser adapters: assets, downloads, storage, HTML sanitizer |
 | `js/ui/` | everything above | — | Form binding, editor, picker, page view, preview, dialog, i18n |
 
 ## Ubiquitous language
@@ -34,6 +34,14 @@ js/ui  ──►  js/application  ──►  js/domain
 `js/domain/quote.js` reads a WhatsApp request (written by the company website's `whatsapp.util.ts`, or by hand),
 prices it and writes the letter's subject, heading and tables. `js/ui/quoteForm.js` is the dialog. When the
 website's message changes, run `npm test`: the tests hold a copy of the Arabic and the foreign message.
+
+## Reopening a letter
+
+- **From a PDF:** `js/infrastructure/pdfData.js` stores the printed fields in an extra PDF object and reads them back.
+  Fields that are switched off and the quotation behind a letter stay out of the file, because it is sent to others.
+- **From the history:** `js/domain/history.js` (rules), `storage.js` (localStorage, `agroteba-history-v1`, at most 200),
+  `js/ui/historyDialog.js` (list, confirmation), `js/ui/undoBar.js` (ten seconds). An entry also keeps the quotation.
+- Both go through `letterFromFile()` and the sanitizer before they reach the form.
 
 ## Data flow
 

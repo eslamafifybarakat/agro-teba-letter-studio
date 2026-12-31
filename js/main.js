@@ -10,11 +10,11 @@
  */
 import { $, $$, esc, debounce } from './shared/dom.js';
 import { PATHS } from './config/app.config.js';
-import { createLetter, normaliseLetter, switchLanguage, LETTER_TEXT } from './domain/letter.js';
+import { createLetter, letterFromFile, normaliseLetter, switchLanguage, LETTER_TEXT } from './domain/letter.js';
 import { createCatalog } from './domain/letterhead.js';
 import { store, update, replaceLetter, subscribe } from './application/store.js';
 import { fetchJson } from './infrastructure/assets.js';
-import { loadDraft, saveDraft } from './infrastructure/storage.js';
+import { loadDraft, loadQuote, saveDraft } from './infrastructure/storage.js';
 import { sanitizeHtml } from './infrastructure/sanitizer.js';
 import { UI_TEXT, applyTexts } from './ui/i18n.js';
 import { enhanceSelect, syncDropdowns } from './ui/dropdown.js';
@@ -23,7 +23,9 @@ import { bindEditor, writeEditor } from './ui/editor.js';
 import { renderDesignPicker, bindDesignPicker, markSelected } from './ui/designPicker.js';
 import { renderPreview } from './ui/preview.js';
 import { bindExportDialog, refreshExportTexts } from './ui/exportDialog.js';
-import { bindQuoteForm, refreshQuoteTexts } from './ui/quoteForm.js';
+import { bindQuoteForm, openQuote, refreshQuoteTexts } from './ui/quoteForm.js';
+import { bindHistory, refreshHistoryTexts } from './ui/historyDialog.js';
+import { bindUndoBar, showUndo } from './ui/undoBar.js';
 import { prefetchVendors } from './infrastructure/vendor.js';
 
 const ui = () => UI_TEXT[store.ui];
@@ -54,18 +56,35 @@ function loadTemplate(key) {
 }
 
 /* ---------- quotation ---------- */
-function applyQuote({ lang, subject, heading, body }) {
+function applyQuote({ lang, subject, heading, body, quote }) {
   const { design, size, refOn, refNo } = store.letter;
   replaceLetter({
     ...createLetter(lang), design, size, refOn, refNo,
     fontSize: 10.5, lineHeight: 1.5,                   // tables and terms fit one page more often
     digits: 'en',                                      // prices, quantities and the date read the same way
-    subject, heading, body: sanitizeHtml(body),
+    subject, heading, body: sanitizeHtml(body), quote,
   });
   writeAll();
   renderPreview(ui());
   if (store.pages.length > 1) { update({ fontSize: 10 }); writeForm(store.letter); }
   $('#tabs [data-v=preview]').click();                 // on a phone, show the result
+}
+
+/* ---------- a saved letter: from the history or from a PDF ---------- */
+function showLetter(letter, quote) {
+  replaceLetter(letter);
+  writeAll();
+  if (quote) openQuote(quote);
+  $('#tabs [data-v=edit]').click();                    // on a phone, show the filled form
+}
+function openSaved(raw) {
+  const before = store.letter, quoteBefore = loadQuote();
+  const letter = letterFromFile(raw);
+  letter.body = sanitizeHtml(letter.body);
+  if (!store.catalog.has(letter.design)) letter.design = 'd11';
+  letter.quote = raw.quote?.items?.length ? raw.quote : null;
+  showLetter(letter, letter.quote);
+  showUndo(ui().hOpened, () => showLetter(before, letter.quote && quoteBefore));
 }
 
 /* ---------- push state into every control ---------- */
@@ -86,6 +105,7 @@ function applyUi() {
   fillTemplateSelect();
   refreshExportTexts(t);
   refreshQuoteTexts(t);
+  refreshHistoryTexts(t);
   syncDropdowns();
 }
 
@@ -111,6 +131,8 @@ async function boot() {
   bindEditor({ debounce });
   bindDesignPicker();
   bindQuoteForm({ apply: applyQuote });
+  bindUndoBar();
+  bindHistory({ open: openSaved });
   bindExportDialog({ renderPreview: () => renderPreview(ui()) });
 
   if (!draft || (!store.letter.body && !store.letter.subject)) loadTemplate(`ar:${DEFAULT_TEMPLATE}`);
@@ -133,6 +155,7 @@ async function boot() {
   });
   $('#tabs').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.act === 'history') return;                                   // opened by historyDialog
     if (b.dataset.act === 'download') { $('#openExport').click(); return; }   // bottom-nav download
     $('#app').dataset.v = b.dataset.v;
     $$('#tabs button[data-v]').forEach(x => { x.classList.toggle('on', x === b); x.toggleAttribute('aria-current', x === b); });

@@ -6,6 +6,7 @@
  *   2. render the text layer (same DOM as the preview, at 1:1) with
  *      html2canvas on a transparent background and draw it on top,
  *   3. add the page to a jsPDF document of the exact paper size.
+ * The printed fields are stored in the file too, so it can be opened again.
  * Libraries: window.html2canvas, window.jspdf (loaded in index.html).
  *
  * @param {object} p
@@ -18,7 +19,9 @@
  * @returns {Promise<Blob>}
  */
 import { PX_PER_MM, BRAND } from '../config/app.config.js';
+import { printedFields } from '../domain/letter.js';
 import { loadImage } from '../infrastructure/assets.js';
+import { embedLetter } from '../infrastructure/pdfData.js';
 import { ensureVendors } from '../infrastructure/vendor.js';
 
 export async function exportPdf({ letter, geometry: g, pages, renderTextPage, stage, artworkUrl, dpi, onProgress }) {
@@ -30,6 +33,7 @@ export async function exportPdf({ letter, geometry: g, pages, renderTextPage, st
   const cw = Math.round(g.W / 25.4 * dpi), ch = Math.round(g.H / 25.4 * dpi);
   const pdf = new window.jspdf.jsPDF({ orientation: 'p', unit: 'mm', format: [g.W, g.H], compress: true });
   pdf.setProperties({ title: letter.subject || 'Letter', author: BRAND.author, creator: BRAND.creator });
+  embedLetter(pdf, printedFields(letter));
 
   for (let i = 0; i < pages.length; i++) {
     const sheet = renderTextPage(pages[i], i, pages.length);
