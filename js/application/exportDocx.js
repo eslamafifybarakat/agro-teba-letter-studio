@@ -100,15 +100,18 @@ export async function exportDocx({ letter, design, geometry: g, blocks, artwork 
     } else if (tag === 'TABLE') {
       const trs = [...b.querySelectorAll('tr')];
       const cols = Math.max(...trs.map(r => r.cells.length));
-      const cw = Math.floor(contentW / cols);
+      // Columns share the width by their longest text, so a "No." column doesn't take a fifth of the page.
+      const weights = Array.from({ length: cols }, (_, i) => Math.min(30, Math.max(5, ...trs.map(r => (r.cells[i]?.textContent || '').length))));
+      const weight = weights.reduce((a, b) => a + b, 0);
+      const cw = weights.map(w => Math.floor((contentW * w) / weight));
       children.push(new D.Table({
-        width: { size: cw * cols, type: D.WidthType.DXA }, columnWidths: Array(cols).fill(cw), visuallyRightToLeft: rtl,
+        width: { size: cw.reduce((a, b) => a + b, 0), type: D.WidthType.DXA }, columnWidths: cw, visuallyRightToLeft: rtl,
         rows: trs.map((r, ri) => new D.TableRow({
           tableHeader: !!r.querySelector('th'),
-          children: [...r.cells].map(c => {
+          children: [...r.cells].map((c, ci) => {
             const th = c.tagName === 'TH';
             return new D.TableCell({
-              width: { size: cw, type: D.WidthType.DXA },
+              width: { size: cw[ci], type: D.WidthType.DXA },
               shading: th ? { type: D.ShadingType.CLEAR, fill: hex(design.lc), color: 'auto' }
                           : (ri % 2 ? undefined : { type: D.ShadingType.CLEAR, fill: 'F5F8F6', color: 'auto' }),
               margins: { top: 70, bottom: 70, left: 110, right: 110 },

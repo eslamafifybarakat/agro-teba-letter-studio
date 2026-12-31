@@ -103,6 +103,13 @@
 <main class="app" id="app" data-v="edit">
 <section class="side">
 
+  <!-- Card: price quotation from a WhatsApp request -->
+  <div class="card qcard">
+    <h2 data-t="qTitle">عرض سعر من واتساب</h2>
+    <p data-t="qCard">الصق رسالة العميل من واتساب، واكتب الأسعار، والعرض يطلع جاهز على ورق الشركة.</p>
+    <button type="button" class="cta" id="openQuote"><svg class="i"><use href="#i-txt"/></svg><span data-t="qOpen">الصق طلب واتساب</span></button>
+  </div>
+
   <!-- Card: letterhead picker -->
 
   <div class="card">
@@ -239,6 +246,75 @@
     <button class="cta" type="button" id="dlGo" style="width:100%;margin-top:18px"><svg class="i"><use href="#i-dl"/></svg><span id="dlGoTxt">تنزيل PDF</span></button>
     <div class="bar" id="bar"><div></div></div>
     <div id="msg" role="status"></div>
+  </div>
+</div>
+
+<!-- ===== Quotation dialog: paste a request, prices, delivery, terms ===== -->
+<div class="dlg" id="qdlg" role="dialog" aria-modal="true" aria-labelledby="qT">
+  <div class="box qbox">
+    <button class="x" type="button" id="closeQuote" aria-label="Close">×</button>
+    <h3 id="qT" data-t="qTitle">عرض سعر من واتساب</h3>
+
+    <section class="qs">
+      <label for="qPaste" class="qh" data-t="qPaste">1. الصق طلب واتساب</label>
+      <textarea id="qPaste" class="in" rows="4" data-tp="qPastePh" placeholder="انسخ رسالة العميل من واتساب والصقها هنا"></textarea>
+      <div class="qbtns"><button type="button" class="lnk" id="qReadBtn" data-t="qReadBtn">اقرا الطلب</button><button type="button" class="lnk" id="qNew" data-t="qNew">عرض جديد فاضي</button></div>
+      <p class="qok" id="qRead" role="status"></p>
+      <p class="note" id="qNotes"></p>
+    </section>
+
+    <section class="qs">
+      <h4 class="qh" data-t="qCustomer">2. العميل</h4>
+      <label><span class="lbl" data-t="qCustName">اسم العميل أو الشركة</span><input class="in" data-q="customer" autocomplete="off"></label>
+      <label><span class="lbl" data-t="qPhone">رقم الواتساب (بكود الدولة لو بره مصر)</span><input class="in" data-q="phone" inputmode="tel" dir="ltr" autocomplete="off"></label>
+      <div class="row">
+        <label><span class="lbl" data-t="qLang">لغة العرض</span><select class="in" data-q="lang"><option value="ar">العربية</option><option value="en">English</option></select></label>
+        <label><span class="lbl" data-t="qCurrency">العملة</span><select class="in" data-q="currency"><option value="EGP" data-t="qEGP">جنيه مصري</option><option value="USD" data-t="qUSD">دولار</option><option value="EUR" data-t="qEUR">يورو</option></select></label>
+      </div>
+    </section>
+
+    <section class="qs">
+      <h4 class="qh" data-t="qItemsT">3. المنتجات والأسعار</h4>
+      <div id="qItems"></div>
+      <button type="button" class="lnk" id="qAdd" data-t="qAdd">+ منتج</button>
+    </section>
+
+    <section class="qs">
+      <h4 class="qh" id="qDelT" data-t="qDelivery">4. التسليم (اختياري)</h4>
+      <div class="qchips" id="qDelivery" role="group" aria-labelledby="qDelT">
+        <button type="button" data-v="" data-t="qNone">بدون</button>
+        <button type="button" data-v="factory" data-t="qFactory">أرض المصنع</button>
+        <button type="button" data-v="port" data-t="qPort">تصدير من ميناء</button>
+      </div>
+      <div class="qport" data-q-if="delivery=port" hidden>
+        <label><span class="lbl" data-t="qPortName">اسم الميناء</span><input class="in" data-q="port" list="qPorts" autocomplete="off"></label><datalist id="qPorts"></datalist>
+        <div class="row">
+          <label><span class="lbl" data-t="qPortCost">تكلفة الميناء</span><input class="in" data-q="portCost" inputmode="decimal" autocomplete="off"></label>
+          <label><span class="lbl" data-t="qBasis">محسوبة</span><select class="in" data-q="portBasis"><option value="ton" data-t="qPerTon">لكل طن</option><option value="total" data-t="qLump">مبلغ إجمالي</option></select></label>
+        </div>
+        <label data-q-if="portBasis=ton"><span class="lbl" data-t="qTons">إجمالي الأطنان (بيتحسب لوحده، واكتبه لو مختلف)</span><input class="in" id="qTons" data-q="tons" inputmode="decimal" autocomplete="off"></label>
+        <label><span class="lbl" data-t="qDest">بلد الوصول</span><input class="in" data-q="destination" autocomplete="off"></label>
+      </div>
+    </section>
+
+    <section class="qs">
+      <h4 class="qh" data-t="qTerms">5. الشروط (اختياري)</h4>
+      <label><span class="lbl" data-t="qTransport">مصاريف النقل</span><input class="in" data-q="transport" inputmode="decimal" autocomplete="off"></label>
+      <div class="row">
+        <label><span class="lbl" data-t="qVatT">الضريبة</span><select class="in" data-q="vat"><option value="" data-t="qVat0">ما تتذكرش</option><option value="included" data-t="qVatIn">الأسعار شاملة</option><option value="excluded" data-t="qVatEx">الأسعار غير شاملة</option><option value="add" data-t="qVatAdd">تتضاف بنسبة</option></select></label>
+        <label data-q-if="vat=add"><span class="lbl" data-t="qVatRate">النسبة %</span><input class="in" data-q="vatRate" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <label><span class="lbl" data-t="qSupply">مدة التوريد</span><input class="in" data-q="supply" list="q-supply" autocomplete="off"></label><datalist id="q-supply"></datalist>
+      <label><span class="lbl" data-t="qPayment">طريقة الدفع</span><input class="in" data-q="payment" list="q-payment" autocomplete="off"></label><datalist id="q-payment"></datalist>
+      <label><span class="lbl" data-t="qValidity">صلاحية العرض</span><input class="in" data-q="validity" list="q-validity" autocomplete="off"></label><datalist id="q-validity"></datalist>
+    </section>
+
+    <div class="qfoot">
+      <div id="qSum" class="qsum"></div>
+      <p id="qMissing" class="qneed" role="status"></p>
+      <button class="cta" type="button" id="qMake"><svg class="i"><use href="#i-ok"/></svg><span data-t="qMake">اعمل العرض على ورق الشركة</span></button>
+      <a class="qwa" id="qChat" target="_blank" rel="noopener" data-t="qChat" hidden>ابعت للعميل على واتساب، وبعدها ارفق الملف</a>
+    </div>
   </div>
 </div>
 

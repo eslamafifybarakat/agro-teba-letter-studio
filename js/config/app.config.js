@@ -29,6 +29,7 @@ export const PATHS = Object.freeze({
 
 /** localStorage key for the draft kept in this browser. Bump the suffix on breaking changes. */
 export const STORAGE_KEY = 'agroteba-letter-v2';
+export const QUOTE_KEY = 'agroteba-quote-v1';
 
 /** Branding written into exported files. */
 export const BRAND = Object.freeze({

@@ -62,6 +62,16 @@ export function renderPage({ letter, design, geometry: g, blocks, index, total, 
     const c = b.cloneNode(true);
     c.querySelectorAll?.('th').forEach(th => { th.style.background = design.lc; });
     if (c.classList?.contains('to')) c.style.color = design.lc;
+    // Real markers: html2canvas draws the browser's own on the wrong side of Arabic lists.
+    if (c.tagName === 'UL' || c.tagName === 'OL') {
+      const first = +(c.getAttribute('start') || 1);
+      [...c.children].forEach((li, i) => {
+        const mark = document.createElement('span');
+        mark.className = 'mk';
+        mark.textContent = c.tagName === 'OL' ? `${d(first + i)}.` : '•';
+        li.prepend(mark);
+      });
+    }
     body.appendChild(c);
   }
   layer.appendChild(body);

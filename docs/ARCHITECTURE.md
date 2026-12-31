@@ -29,6 +29,12 @@ js/ui  ──►  js/application  ──►  js/domain
 | **Page geometry** | All mm positions for one letter on one letterhead (`js/domain/geometry.js`). |
 | **Signature block** | Title, name, signature space, dotted line, stamp space — fixed at the bottom of the last page. |
 
+## Quotation
+
+`js/domain/quote.js` reads a WhatsApp request (written by the company website's `whatsapp.util.ts`, or by hand),
+prices it and writes the letter's subject, heading and tables. `js/ui/quoteForm.js` is the dialog. When the
+website's message changes, run `npm test`: the tests hold a copy of the Arabic and the foreign message.
+
 ## Data flow
 
 1. A control changes → `js/ui/letterForm.js` (or the editor / picker) calls `update(patch)`.

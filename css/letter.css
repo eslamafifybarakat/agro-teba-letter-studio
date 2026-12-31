@@ -14,8 +14,8 @@
 .bd .gr{font-weight:600;margin-bottom:.45em}
 .bd .cl{text-align:center;font-weight:600;margin-top:1em}
 .bd ul,.bd ol{margin:0 0 .6em;padding-inline-start:7mm}
-.bd li{margin-bottom:.15em;padding-inline-start:1mm}
-.bd li::marker{font-weight:700}
+.bd li{position:relative;margin-bottom:.15em;padding-inline-start:1mm;list-style:none}
+.bd .mk{position:absolute;inset-inline-start:-5mm;min-width:4mm;font-weight:700}
 .bd table{width:100%;border-collapse:collapse;margin:.35em 0 .9em;font-size:.92em;line-height:1.5}
 .bd th{color:#fff;font-weight:700;padding:1.6mm 2.2mm;text-align:start}
 .bd td{border-bottom:.25mm solid #DCE3DE;padding:1.4mm 2.2mm;text-align:start;vertical-align:top}

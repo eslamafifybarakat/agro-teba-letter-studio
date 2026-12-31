@@ -23,6 +23,7 @@ import { bindEditor, writeEditor } from './ui/editor.js';
 import { renderDesignPicker, bindDesignPicker, markSelected } from './ui/designPicker.js';
 import { renderPreview } from './ui/preview.js';
 import { bindExportDialog, refreshExportTexts } from './ui/exportDialog.js';
+import { bindQuoteForm, refreshQuoteTexts } from './ui/quoteForm.js';
 import { prefetchVendors } from './infrastructure/vendor.js';
 
 const ui = () => UI_TEXT[store.ui];
@@ -52,6 +53,21 @@ function loadTemplate(key) {
   writeAll();
 }
 
+/* ---------- quotation ---------- */
+function applyQuote({ lang, subject, heading, body }) {
+  const { design, size, refOn, refNo } = store.letter;
+  replaceLetter({
+    ...createLetter(lang), design, size, refOn, refNo,
+    fontSize: 10.5, lineHeight: 1.5,                   // tables and terms fit one page more often
+    digits: 'en',                                      // prices, quantities and the date read the same way
+    subject, heading, body: sanitizeHtml(body),
+  });
+  writeAll();
+  renderPreview(ui());
+  if (store.pages.length > 1) { update({ fontSize: 10 }); writeForm(store.letter); }
+  $('#tabs [data-v=preview]').click();                 // on a phone, show the result
+}
+
 /* ---------- push state into every control ---------- */
 function writeAll() {
   $('#letterLang').value = store.letter.lang;
@@ -69,6 +85,7 @@ function applyUi() {
   renderDesignPicker(t);
   fillTemplateSelect();
   refreshExportTexts(t);
+  refreshQuoteTexts(t);
   syncDropdowns();
 }
 
@@ -93,6 +110,7 @@ async function boot() {
   bindForm({ debounce });
   bindEditor({ debounce });
   bindDesignPicker();
+  bindQuoteForm({ apply: applyQuote });
   bindExportDialog({ renderPreview: () => renderPreview(ui()) });
 
   if (!draft || (!store.letter.body && !store.letter.subject)) loadTemplate(`ar:${DEFAULT_TEMPLATE}`);
