@@ -10,11 +10,11 @@
  */
 import { $, $$, esc, debounce } from './shared/dom.js';
 import { PATHS } from './config/app.config.js';
-import { createLetter, letterFromFile, normaliseLetter, switchLanguage, LETTER_TEXT } from './domain/letter.js';
+import { createLetter, letterFromFile, normaliseLetter, updateTitles, switchLanguage, LETTER_TEXT } from './domain/letter.js';
 import { createCatalog } from './domain/letterhead.js';
 import { store, update, replaceLetter, subscribe } from './application/store.js';
 import { fetchJson } from './infrastructure/assets.js';
-import { loadDraft, loadQuote, saveDraft } from './infrastructure/storage.js';
+import { loadDraft, loadEditing, loadQuote, saveDraft } from './infrastructure/storage.js';
 import { sanitizeHtml } from './infrastructure/sanitizer.js';
 import { UI_TEXT, applyTexts } from './ui/i18n.js';
 import { enhanceSelect, syncDropdowns } from './ui/dropdown.js';
@@ -129,6 +129,7 @@ async function boot() {
   store.ui = draft?.ui === 'en' ? 'en' : 'ar';
   if (draft) delete draft.ui;                              // not part of the letter
   store.letter = normaliseLetter(draft);
+  if (!loadEditing()) store.letter = updateTitles(store.letter);   // a letter from the history stays as it was sent
   if (!store.catalog.has(store.letter.design)) store.letter.design = 'd11';
 
   $$('select.dds').forEach(enhanceSelect);

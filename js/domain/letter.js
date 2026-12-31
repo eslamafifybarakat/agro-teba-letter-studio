@@ -12,8 +12,8 @@ export const LETTER_TEXT = Object.freeze({
     ref: 'رقم الصادر:', date: 'التاريخ:', subject: 'الموضوع:',
     greet: 'تحية طيبة وبعد،،،',
     close: 'وتفضلوا بقبول فائق الاحترام والتقدير،،،',
-    sigTitle: 'رئيس مجلس الإدارة', sigName: 'مهندس/ حسن عبدالعزيز بركات',
-    sig2Title: 'رئيس مجلس إدارة شركة أجرو طيبة', sig2Name: 'مهندس/ أحمد عبدالعزيز بركات',
+    sigTitle: 'رئيس مجلس إدارة شركة أجرو طيبة', sigName: 'مهندس/ حسن عبدالعزيز بركات',
+    sig2Title: 'نائب رئيس مجلس إدارة شركة أجرو طيبة', sig2Name: 'مهندس/ أحمد عبدالعزيز بركات',
     cont: 'يتبع في الصفحة التالية', contTop: 'تابع –', page: 'صفحة',
     tableHead: ['م', 'البيان', 'القيمة'],
   },
@@ -21,8 +21,8 @@ export const LETTER_TEXT = Object.freeze({
     ref: 'Ref.:', date: 'Date:', subject: 'Subject:',
     greet: 'Dear Sir / Madam,',
     close: 'Yours sincerely,',
-    sigTitle: 'Chairman of the Board', sigName: 'Eng. Hassan Abdelaziz Barakat',
-    sig2Title: 'Chairman, Agro Teba Company', sig2Name: 'Eng. Ahmed Abdelaziz Barakat',
+    sigTitle: 'Chairman, Agro Teba Company', sigName: 'Eng. Hassan Abdelaziz Barakat',
+    sig2Title: 'Vice Chairman, Agro Teba Company', sig2Name: 'Eng. Ahmed Abdelaziz Barakat',
     cont: 'Continued on next page', contTop: 'Continued –', page: 'Page',
     tableHead: ['No.', 'Item', 'Value'],
   },
@@ -80,6 +80,19 @@ export function switchLanguage(letter, lang) {
   const next = { ...letter, lang, digits: lang === 'ar' ? 'ar' : 'en' };
   const pairs = [['closing', 'close'], ['sigTitle', 'sigTitle'], ['sigName', 'sigName'], ['sig2Title', 'sig2Title'], ['sig2Name', 'sig2Name']];
   for (const [field, key] of pairs) if (letter[field] === from[key]) next[field] = to[key];
+  return next;
+}
+
+/** Default job titles before 31 December 2026, per field. */
+const OLD_TITLES = {
+  sigTitle: { ar: 'رئيس مجلس الإدارة', en: 'Chairman of the Board' },
+  sig2Title: { ar: 'رئيس مجلس إدارة شركة أجرو طيبة', en: 'Chairman, Agro Teba Company' },
+};
+
+/** A draft still carrying an old default title gets the current one; edited titles stay. */
+export function updateTitles(letter) {
+  const next = { ...letter };
+  for (const field of Object.keys(OLD_TITLES)) if (letter[field] === OLD_TITLES[field][letter.lang]) next[field] = LETTER_TEXT[letter.lang][field];
   return next;
 }
 

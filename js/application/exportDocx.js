@@ -19,7 +19,7 @@ import { LETTER_TEXT, formatDate, formatDigits } from '../domain/letter.js';
 import { signatureHeight } from '../domain/geometry.js';
 import { ensureVendors } from '../infrastructure/vendor.js';
 
-const SIG_WIDTH_MM = 66;
+const SIG_WIDTH_MM = 80;
 const twips = mm => Math.round(mm * 56.6929);     // 1 mm = 56.69 twips
 const hex = c => c.replace('#', '');
 

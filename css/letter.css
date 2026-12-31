@@ -20,7 +20,7 @@
 .bd th{color:#fff;font-weight:700;padding:1.6mm 2.2mm;text-align:start}
 .bd td{border-bottom:.25mm solid #DCE3DE;padding:1.4mm 2.2mm;text-align:start;vertical-align:top}
 .bd tr:nth-child(odd) td{background:rgba(14,59,35,.035)}
-.sig{position:absolute;left:14mm;width:66mm;text-align:center}
+.sig{position:absolute;left:14mm;width:80mm;text-align:center}
 .sig .t{font-size:11pt;font-weight:800;line-height:1.4}
 .sig .n{font-size:10.5pt;font-weight:700;margin-top:.8mm;line-height:1.4}
 .sig .sp{height:24mm;position:relative}
