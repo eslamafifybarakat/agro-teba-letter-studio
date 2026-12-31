@@ -5,7 +5,7 @@ set -Eeuo pipefail
 cd "$(dirname "$0")/../.."
 npm run -s build
 SHA=$(git rev-parse --short HEAD); OUT=$(mktemp -d); URL=$(git remote get-url origin)
-mkdir "$OUT/site"; cp -a dist/. "$OUT/site/"; cp tools/release/.htaccess "$OUT/site/.htaccess"
+mkdir "$OUT/site"; cp -a dist/. "$OUT/site/"; cp tools/release/.htaccess tools/release/translate.php "$OUT/site/"
 # Vercel must not try to build this branch.
 echo '{ "git": { "deploymentEnabled": false } }' > "$OUT/vercel.json"
 cd "$OUT"

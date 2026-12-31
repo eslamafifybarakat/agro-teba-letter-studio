@@ -1,14 +1,15 @@
 /**
- * INFRASTRUCTURE — Free machine translation (MyMemory, no key, no server)
+ * INFRASTRUCTURE — Free machine translation (MyMemory, no key)
  * ---------------------------------------------------------------
- * The text goes from the browser straight to the service. Answers are kept on
+ * Answers are kept on
  * the device in both directions: going back to the first language returns the
  * person's own words, and nothing is asked twice.
  */
 import { TRANSLATIONS_KEY } from '../config/app.config.js';
 import { LANGUAGES } from '../domain/languages.js';
 
-const URL = 'https://api.mymemory.translated.net/get';
+/** Straight from the browser, or through our server when this network's free allowance is used up. */
+const WAYS = ['https://api.mymemory.translated.net/get', 'translate.php'];
 const CONTACT = 'info@agrotebaint.com';       // raises the free daily allowance
 const KEEP = 600;
 
@@ -28,9 +29,9 @@ export function saveMemory() {
   try { localStorage.setItem(TRANSLATIONS_KEY, JSON.stringify([...open()].slice(-KEEP))); } catch { /* full or unavailable */ }
 }
 
-export async function translateText(text, from, to, signal) {
+async function ask(url, text, from, to, signal) {
   const timeout = AbortSignal.timeout ? AbortSignal.timeout(20000) : null;
-  const response = await fetch(URL, {
+  const response = await fetch(url, {
     method: 'POST',
     body: new URLSearchParams({ q: text, langpair: `${LANGUAGES[from].code}|${LANGUAGES[to].code}`, de: CONTACT }),
     signal: timeout && AbortSignal.any ? AbortSignal.any([signal, timeout]) : signal,
@@ -41,4 +42,17 @@ export async function translateText(text, from, to, signal) {
     throw new Error('translation unavailable');
   }
   return result;
+}
+
+let first = 0;                                // the way that worked last
+export async function translateText(text, from, to, signal) {
+  const order = [first, 1 - first];           // three texts are asked at once: `first` may change meanwhile
+  for (const way of order) {
+    try {
+      const result = await ask(WAYS[way], text, from, to, signal);
+      first = way;
+      return result;
+    } catch (e) { if (signal.aborted || way === order[1]) throw e; }
+  }
+  throw new Error('translation unavailable');
 }
