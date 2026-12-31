@@ -12,6 +12,7 @@ import { exportDocx } from '../application/exportDocx.js';
 import { store } from '../application/store.js';
 import { fetchBytes } from '../infrastructure/assets.js';
 import { saveFile, buildFileName } from '../infrastructure/downloads.js';
+import { isChanged, linkedEntry } from './editing.js';
 import { recordDownload } from './historyDialog.js';
 import { renderPage } from './pageView.js';
 import { currentLayout } from './preview.js';
@@ -19,6 +20,7 @@ import { closeDropdowns } from './dropdown.js';
 
 let fileType = 'pdf';
 let paper = 'A4';
+let keepAs = 'new';         // an edited history letter: 'new' entry or over the 'old' one
 let text = null;            // current UI strings
 
 const dialog = () => $('#dlg');
@@ -36,6 +38,13 @@ function setPaper(v) {
   paper = v;
   $('#sizeOpts').querySelectorAll('.opt').forEach(o => o.classList.toggle('on', o.dataset.v === v));
 }
+
+function setKeep(v) {
+  keepAs = v;
+  $('#keepOpts').querySelectorAll('.opt').forEach(o => o.classList.toggle('on', o.dataset.v === v));
+}
+/** The question matters only for a history letter that was changed. */
+const showKeep = () => { $('#keepBox').hidden = !linkedEntry() || !isChanged({ ...store.letter, size: paper }); };
 
 /** Refresh labels after an interface language change. */
 export function refreshExportTexts(uiText) {
@@ -73,7 +82,7 @@ async function run(renderPreview) {
     const result = await saveFile(name, blob);
     if (result === 'declined') { say(text.declined); return; }
     dialog().classList.remove('open');
-    recordDownload({ letter, type: ext, name });           // continues on the history
+    recordDownload({ letter, type: ext, name, mode: keepAs });   // continues on the history
   } catch (e) {
     say(`${text.fail} ${e.message || e}`);
   } finally {
@@ -84,9 +93,10 @@ async function run(renderPreview) {
 
 export function bindExportDialog({ renderPreview }) {
   $('#typeOpts').addEventListener('click', e => { const o = e.target.closest('.opt'); if (o) setType(o.dataset.v); });
-  $('#sizeOpts').addEventListener('click', e => { const o = e.target.closest('.opt'); if (o) setPaper(o.dataset.v); });
+  $('#sizeOpts').addEventListener('click', e => { const o = e.target.closest('.opt'); if (o) { setPaper(o.dataset.v); showKeep(); } });
+  $('#keepOpts').addEventListener('click', e => { const o = e.target.closest('.opt'); if (o) setKeep(o.dataset.v); });
   $('#openExport').addEventListener('click', () => {
-    setPaper(store.letter.size); say(''); $('#bar').style.display = 'none';
+    setPaper(store.letter.size); setKeep('new'); showKeep(); say(''); $('#bar').style.display = 'none';
     dialog().classList.add('open');
   });
   $('#closeDlg').addEventListener('click', () => dialog().classList.remove('open'));

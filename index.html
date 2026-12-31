@@ -105,6 +105,12 @@
 </nav>
 
 <!-- ===== Workspace: side panel (controls) + preview ===== -->
+<!-- Shown while a letter from the history is being edited (js/ui/editing.js) -->
+<div class="ebar" id="editBar" hidden>
+  <div class="ebtxt"><small data-t="ebTitle">بتعدل على ملف من السجل</small><b id="ebName"></b><span id="ebHint" data-t="ebHint">عدل براحتك، وبعدها تختار تحفظ على القديم ولا كجديد.</span></div>
+  <button type="button" class="ebx" id="ebClose" data-ta="close" aria-label="اقفل">×</button>
+  <div class="hacts" id="ebActs" hidden><button type="button" class="hact" id="ebOld" data-t="ebOld">احفظ على القديم</button><button type="button" class="hact fill" id="ebNew" data-t="ebNew">احفظ كجديد</button></div>
+</div>
 <main class="app" id="app" data-v="edit">
 <section class="side">
 
@@ -258,6 +264,11 @@
     <div class="sec" id="docOpts" hidden><label class="lbl" data-t="docBg">خلفية الورقة</label>
       <select id="docBg" aria-label="خلفية الورقة" class="dds"><option value="all" data-t="bgAll">التصميم في كل الصفحات</option><option value="none" data-t="bgNone">بدون خلفية · للطباعة على ورق مطبوع</option></select>
       <p class="note" data-t="wordNote">ملف Word بيستخدم خط Cairo المجاني من Google Fonts، ثبته على جهازك عشان الشكل يطابق المعاينة.</p></div>
+    <div class="sec" id="keepBox" hidden><div class="lbl" data-t="keepT">الحفظ في السجل</div>
+      <div class="opts sz" id="keepOpts" role="radiogroup">
+        <button type="button" class="opt on" data-v="new"><b data-t="keepNew">احفظ كجديد</b><small data-t="keepNewS">القديم يفضل زي ما هو</small></button>
+        <button type="button" class="opt" data-v="old"><b data-t="keepOld">بدل القديم</b><small data-t="keepOldS">التعديل ياخد مكانه</small></button>
+      </div></div>
     <button class="cta" type="button" id="dlGo" style="width:100%;margin-top:18px"><svg class="i"><use href="#i-dl"/></svg><span id="dlGoTxt">تنزيل PDF</span></button>
     <div class="bar" id="bar"><div></div></div>
     <div id="msg" role="status"></div>
@@ -337,7 +348,7 @@
 <div class="dlg" id="hdlg" role="dialog" aria-modal="true" aria-labelledby="hT">
   <div class="box">
     <button class="x" type="button" id="closeHist" data-ta="close" aria-label="اقفل">×</button>
-    <p class="hsaved" id="hSaved" role="status" hidden><svg class="i"><use href="#i-ok"/></svg><span data-t="hSaved">الملف نزل واتحفظ في السجل</span></p>
+    <p class="hsaved" id="hSaved" role="status" hidden><svg class="i"><use href="#i-ok"/></svg><span id="hSavedTxt"></span></p>
     <h3 id="hT" data-t="hTitle">سجل التنزيلات</h3>
     <p class="sub" data-t="hSub">كل ملف نزلته من الجهاز ده. اضغط على أي ملف عشان ترجعه وتعدل عليه.</p>
     <p class="hempty" id="hEmpty" data-t="hEmpty">لسه مفيش ملفات. أول ما تنزل PDF أو Word هيظهر هنا.</p>

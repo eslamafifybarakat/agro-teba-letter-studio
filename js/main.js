@@ -24,7 +24,8 @@ import { renderDesignPicker, bindDesignPicker, markSelected } from './ui/designP
 import { renderPreview } from './ui/preview.js';
 import { bindExportDialog, refreshExportTexts } from './ui/exportDialog.js';
 import { bindQuoteForm, openQuote, refreshQuoteTexts } from './ui/quoteForm.js';
-import { bindHistory, refreshHistoryTexts } from './ui/historyDialog.js';
+import { bindHistory, refreshHistoryTexts, saveEdited } from './ui/historyDialog.js';
+import { bindEditing, getLink, linkTo, linkedEntry, refreshEditingTexts, renderEditBar, setLink } from './ui/editing.js';
 import { bindUndoBar, showUndo } from './ui/undoBar.js';
 import { prefetchVendors } from './infrastructure/vendor.js';
 
@@ -32,7 +33,7 @@ const ui = () => UI_TEXT[store.ui];
 const DEFAULT_TEMPLATE = 3;                 // "طلب تسجيل منتج سماد جديد" — a good first impression
 
 /* ---------- rendering ---------- */
-const render = () => { renderPreview(ui()); saveDraft(store.letter, store.ui); };
+const render = () => { renderPreview(ui()); saveDraft(store.letter, store.ui); renderEditBar(); };
 const renderSoon = debounce(render, 120);
 
 /* ---------- templates ---------- */
@@ -46,6 +47,7 @@ function fillTemplateSelect() {
 function loadTemplate(key) {
   let lang = store.letter.lang, tpl = { subject: '', heading: '', body: '', greet: true, closing: true, hc: false };
   if (key !== 'blank') { const [l, i] = key.split(':'); lang = l; tpl = store.templates[l][+i]; }
+  setLink(null);
   const keep = { design: store.letter.design, size: store.letter.size, date: store.letter.date };
   replaceLetter({
     ...createLetter(lang), ...keep,
@@ -56,7 +58,8 @@ function loadTemplate(key) {
 }
 
 /* ---------- quotation ---------- */
-function applyQuote({ lang, subject, heading, body, quote }) {
+function applyQuote({ lang, subject, heading, body, quote, fresh }) {
+  if (fresh || !linkedEntry()?.letter.quote) setLink(null);   // a new quotation, not a change to the opened one
   const { design, size, refOn, refNo } = store.letter;
   replaceLetter({
     ...createLetter(lang), design, size, refOn, refNo,
@@ -77,14 +80,15 @@ function showLetter(letter, quote) {
   if (quote) openQuote(quote);
   $('#tabs [data-v=edit]').click();                    // on a phone, show the filled form
 }
-function openSaved(raw) {
-  const before = store.letter, quoteBefore = loadQuote();
+function openSaved(raw, id) {
+  const before = store.letter, quoteBefore = loadQuote(), linkBefore = getLink();
   const letter = letterFromFile(raw);
   letter.body = sanitizeHtml(letter.body);
   if (!store.catalog.has(letter.design)) letter.design = 'd11';
   letter.quote = raw.quote?.items?.length ? raw.quote : null;
   showLetter(letter, letter.quote);
-  showUndo(ui().hOpened, () => showLetter(before, letter.quote && quoteBefore));
+  if (id) linkTo(id); else setLink(null);
+  showUndo(ui().hOpened, () => { showLetter(before, letter.quote && quoteBefore); setLink(linkBefore); });
 }
 
 /* ---------- push state into every control ---------- */
@@ -105,6 +109,7 @@ function applyUi() {
   fillTemplateSelect();
   refreshExportTexts(t);
   refreshQuoteTexts(t);
+  refreshEditingTexts(t);
   refreshHistoryTexts(t);
   syncDropdowns();
 }
@@ -122,6 +127,7 @@ async function boot() {
 
   const draft = loadDraft();
   store.ui = draft?.ui === 'en' ? 'en' : 'ar';
+  if (draft) delete draft.ui;                              // not part of the letter
   store.letter = normaliseLetter(draft);
   if (!store.catalog.has(store.letter.design)) store.letter.design = 'd11';
 
@@ -132,6 +138,7 @@ async function boot() {
   bindDesignPicker();
   bindQuoteForm({ apply: applyQuote });
   bindUndoBar();
+  bindEditing({ save: saveEdited });
   bindHistory({ open: openSaved });
   bindExportDialog({ renderPreview: () => renderPreview(ui()) });
 

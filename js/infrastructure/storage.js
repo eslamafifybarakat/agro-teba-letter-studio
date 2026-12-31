@@ -5,7 +5,7 @@
  * localStorage can be missing or throw (private mode, sandboxed frames):
  * every call is wrapped and the app works without it.
  */
-import { HISTORY_KEY, QUOTE_KEY, STORAGE_KEY } from '../config/app.config.js';
+import { EDITING_KEY, HISTORY_KEY, QUOTE_KEY, STORAGE_KEY } from '../config/app.config.js';
 import { validEntries } from '../domain/history.js';
 
 export function loadDraft() {
@@ -41,4 +41,17 @@ export function saveHistory(list) {
     try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, keep))); return; }
     catch { /* full or unavailable: try a shorter list */ }
   }
+}
+
+/** Which history entry the form was opened from (ui/editing.js). */
+export function loadEditing() {
+  try {
+    const link = JSON.parse(localStorage.getItem(EDITING_KEY) || 'null');
+    return link && typeof link.id === 'string' && typeof link.base === 'string' ? link : null;
+  } catch { return null; }
+}
+
+export function saveEditing(link) {
+  try { localStorage.setItem(EDITING_KEY, JSON.stringify(link)); }
+  catch { /* storage unavailable: nothing to do */ }
 }

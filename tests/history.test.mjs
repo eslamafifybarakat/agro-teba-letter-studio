@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HISTORY_LIMIT, addEntry, removeEntry, restoreEntries, validEntries } from '../js/domain/history.js';
+import { HISTORY_LIMIT, addEntry, removeEntry, replaceEntry, restoreEntries, validEntries } from '../js/domain/history.js';
 import { createLetter, letterFromFile, printedFields } from '../js/domain/letter.js';
 import { packLetter, readLetter } from '../js/infrastructure/pdfData.js';
 
@@ -43,4 +43,10 @@ test('hidden fields and the quotation stay out of the file', () => {
 test('values edited in the file cannot break the form', () => {
   const l = letterFromFile({ lang: 'xx', size: 'A9', fontSize: 9000, date: '"><b>', sigLine: 'no', body: 5, evil: 1 });
   assert.deepEqual(l, createLetter('ar'));
+});
+
+test('replacing keeps the id, moves to the top and adds nothing', () => {
+  const list = replaceEntry([entry('b', 2), entry('a', 1)], 'a', entry('x', 3));
+  assert.deepEqual(ids(list), ['a', 'b']);
+  assert.equal(list[0].letter.subject, 'x');
 });

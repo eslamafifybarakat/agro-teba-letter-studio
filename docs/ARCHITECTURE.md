@@ -41,6 +41,8 @@ website's message changes, run `npm test`: the tests hold a copy of the Arabic a
   Fields that are switched off and the quotation behind a letter stay out of the file, because it is sent to others.
 - **From the history:** `js/domain/history.js` (rules), `storage.js` (localStorage, `agroteba-history-v1`, at most 200),
   `js/ui/historyDialog.js` (list, confirmation), `js/ui/undoBar.js` (ten seconds). An entry also keeps the quotation.
+- **Editing an entry:** `js/ui/editing.js` ties the form to the entry it came from. After a change, the bar above the form
+  and the download dialog offer to replace that entry or keep a new one. Replacing can be undone for ten seconds.
 - Both go through `letterFromFile()` and the sanitizer before they reach the form.
 
 ## Data flow

@@ -15,6 +15,7 @@ import { syncDropdowns } from './dropdown.js';
 
 let quote = null;
 let text = null;          // current UI strings
+let fresh = false;        // started from a new request, not from the letter being edited
 let notes = '';           // the customer's own words, shown to the person only
 
 const dialog = () => $('#qdlg');
@@ -84,6 +85,7 @@ function read(message) {
   notes = found.notes || '';
   delete found.notes;
   quote = { ...createQuote(found.lang), supply, payment, validity, vat, vatRate, ...found };
+  fresh = true;
   status.textContent = text.qFound(found.items?.length || 0);
   write();
 }
@@ -106,7 +108,7 @@ export function refreshQuoteTexts(uiText) {
 /** Bring back the quotation a saved letter was made from. */
 export function openQuote(saved) {
   quote = { ...createQuote(), ...structuredClone(saved) };
-  notes = '';
+  notes = ''; fresh = false;
   $('#qPaste').value = ''; $('#qRead').textContent = '';
   write();
 }
@@ -124,7 +126,7 @@ export function bindQuoteForm({ apply }) {
 
   $('#qPaste').addEventListener('paste', e => setTimeout(() => read(e.target.value)));
   $('#qReadBtn').addEventListener('click', () => read($('#qPaste').value));
-  $('#qNew').addEventListener('click', () => { quote = createQuote(quote.lang); notes = ''; $('#qPaste').value = ''; $('#qRead').textContent = ''; write(); });
+  $('#qNew').addEventListener('click', () => { fresh = true; quote = createQuote(quote.lang); notes = ''; $('#qPaste').value = ''; $('#qRead').textContent = ''; write(); });
 
   box.addEventListener('input', e => {
     const el = e.target, row = el.closest('.qi');
@@ -150,5 +152,5 @@ export function bindQuoteForm({ apply }) {
     const b = e.target.closest('button'); if (!b) return;
     quote.delivery = b.dataset.v; renderItems(); refresh();
   });
-  $('#qMake').addEventListener('click', () => { apply({ ...letterFields(), quote: structuredClone(quote) }); close(); });
+  $('#qMake').addEventListener('click', () => { apply({ ...letterFields(), quote: structuredClone(quote), fresh }); fresh = false; close(); });
 }

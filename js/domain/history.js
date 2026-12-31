@@ -3,7 +3,7 @@
  * ---------------------------------------------------------------
  * A list of entries, newest first. Each entry is one downloaded file with
  * everything needed to fill the form again:
- *   { id, at, type: 'pdf' | 'docx', name, letter }
+ *   { id, at, type: 'pdf' | 'docx' | 'save', name, letter }   ('save' = kept without a download)
  * Pure functions only: every call returns a new list.
  */
 export const HISTORY_LIMIT = 200;
@@ -14,6 +14,9 @@ const sameFile = (a, b) => a.type === b.type && JSON.stringify(a.letter) === JSO
 /** Add a download. The same letter downloaded again moves to the top instead of repeating. */
 export const addEntry = (list, entry) =>
   newestFirst([entry, ...list.filter(e => !sameFile(e, entry))]).slice(0, HISTORY_LIMIT);
+
+/** Put a new version in the place of an old entry; it keeps the id. */
+export const replaceEntry = (list, id, entry) => addEntry(list.filter(e => e.id !== id), { ...entry, id });
 
 export const removeEntry = (list, id) => list.filter(e => e.id !== id);
 

@@ -5,9 +5,11 @@
  * Deleting always asks first, then offers an undo for ten seconds.
  */
 import { $, $$, esc } from '../shared/dom.js';
-import { addEntry, removeEntry, restoreEntries } from '../domain/history.js';
+import { store } from '../application/store.js';
+import { addEntry, removeEntry, replaceEntry, restoreEntries } from '../domain/history.js';
 import { loadHistory, saveHistory } from '../infrastructure/storage.js';
 import { readLetter } from '../infrastructure/pdfData.js';
+import { getLink, isChanged, linkTo, linkedEntry, renderEditBar, setLink } from './editing.js';
 import { showUndo } from './undoBar.js';
 
 let text = null;            // current UI strings
@@ -22,13 +24,14 @@ function render() {
   const list = loadHistory();
   $('#hList').innerHTML = list.map(e => `
     <li data-id="${esc(e.id)}">
-      <button type="button" class="hopen" data-open><span class="bdg ${e.type === 'docx' ? 'word' : 'pdf'}">${e.type === 'docx' ? 'Word' : 'PDF'}</span>
+      <button type="button" class="hopen" data-open><span class="bdg ${esc(e.type)}">${{ pdf: 'PDF', docx: 'Word' }[e.type] || esc(text.hKept)}</span>
         <span class="hname"><b>${esc(nameOf(e))}</b><small>${esc(when(e.at))}</small></span></button>
       <button type="button" class="hdel" data-del aria-label="${esc(`${text.hDelete}: ${nameOf(e)}`)}"><svg class="i"><use href="#i-bin"/></svg></button>
     </li>`).join('');
   $('#hEmpty').hidden = list.length > 0;
   $('#hClear').hidden = list.length === 0;
   $$('[data-hcount]').forEach(el => { el.textContent = list.length || ''; });
+  renderEditBar();
 }
 
 function ask(target) {
@@ -56,22 +59,46 @@ function remove() {
   });
 }
 
-/** @param {boolean} saved  true right after a download: says so and marks the new file */
-function show(saved) {
+/** @param {string} saved  what was just kept (marks the new file), or '' for a normal opening */
+function show(saved = '') {
   render();
   $('#hSaved').hidden = !saved;
+  $('#hSavedTxt').textContent = saved;
   if (saved) $('#hList li')?.classList.add('new');
   dialog().classList.add('open');
   $('.box', dialog()).scrollTop = 0;
+  if (saved) $('#hHome').focus({ preventScroll: true });
 }
 
-/** Called after a file was really handed to the person: keeps it and moves on to the history. */
-export function recordDownload({ letter, type, name }) {
-  const at = Date.now();
-  saveHistory(addEntry(loadHistory(), { id: `${at}-${Math.random().toString(36).slice(2, 8)}`, at, type, name, letter }));
-  show(true);
-  $('#hHome').focus({ preventScroll: true });
+/**
+ * Keep a letter and move on to the history.
+ * @param {object} file   { letter, type, name }
+ * @param {'old'|'new'} mode  over the entry being edited, or as a new one
+ */
+function keep(file, mode, message) {
+  const list = loadHistory(), link = getLink(), old = linkedEntry(), at = Date.now();
+  const entry = { id: `${at}-${Math.random().toString(36).slice(2, 8)}`, at, ...file };
+  const over = old && mode === 'old';
+  saveHistory(over ? replaceEntry(list, old.id, entry) : addEntry(list, entry));
+  if (old) linkTo(over ? old.id : entry.id);               // go on editing the version just kept
+  show(message);
+  if (!over || old.type === 'save') return;
+  showUndo(text.hReplaced, () => {
+    saveHistory(restoreEntries(removeEntry(loadHistory(), old.id), [old]));
+    setLink(link);
+    show();
+  });
 }
+
+/** Called after a file was really handed to the person. */
+export function recordDownload({ letter, type, name, mode }) {
+  // Kept first and downloaded next without a change: one entry, not two.
+  const same = linkedEntry()?.type === 'save' && !isChanged(letter);
+  keep({ letter, type, name }, same ? 'old' : mode, text.hSaved);
+}
+
+/** Save without downloading, from the bar above the form. */
+export const saveEdited = mode => keep({ letter: store.letter, type: 'save', name: '' }, mode, mode === 'old' ? text.hSavedOld : text.hSavedNew);
 
 /** Refresh labels after an interface language change. */
 export function refreshHistoryTexts(uiText) {
@@ -80,10 +107,10 @@ export function refreshHistoryTexts(uiText) {
   render();
 }
 
-/** @param {(letter: object) => void} open  puts a saved letter into the form */
+/** @param {(letter: object, id?: string) => void} open  puts a saved letter into the form; id = its history entry */
 export function bindHistory({ open }) {
   const box = dialog(), close = () => box.classList.remove('open'), cancel = () => confirmBox().classList.remove('open');
-  $$('[data-history]').forEach(b => b.addEventListener('click', () => show(false)));
+  $$('[data-history]').forEach(b => b.addEventListener('click', () => show()));
   $('#closeHist').addEventListener('click', close);
   $('#hHome').addEventListener('click', () => { close(); $('#tabs [data-v=edit]').click(); });
   box.addEventListener('click', e => {
@@ -92,7 +119,7 @@ export function bindHistory({ open }) {
     if (!id) return undefined;
     if (e.target.closest('[data-del]')) return ask(id);
     const entry = e.target.closest('[data-open]') && loadHistory().find(x => x.id === id);
-    if (entry) { close(); open(entry.letter); }
+    if (entry) { close(); open(entry.letter, entry.id); }
     return undefined;
   });
   $('#hClear').addEventListener('click', () => ask('all'));
