@@ -18,7 +18,7 @@ const measurer = createMeasurer($('#meas'));
 
 /** Geometry + page breaks for the current letter. */
 export function currentLayout() {
-  const letter = store.letter;
+  const letter = store.view || store.letter;
   const design = store.catalog.get(letter.design);
   const geometry = pageGeometry(letter, design);
   measurer.configure(letter, geometry);

@@ -43,7 +43,7 @@ async function main() {
   await fs.mkdir(DIST, { recursive: true });
 
   /* 1) JavaScript bundle */
-  const js = await build({ entryPoints: [r('js/main.js')], bundle: true, format: 'esm', minify: true, target: 'es2020', write: false, legalComments: 'none' });
+  const js = await build({ entryPoints: [r('js/main.js')], bundle: true, format: 'esm', minify: true, charset: 'utf8', target: 'es2022', write: false, legalComments: 'none' });
   const code = js.outputFiles[0].text;
   const jsName = `app.${hash(code)}.js`;
   await fs.writeFile(path.join(DIST, jsName), code);

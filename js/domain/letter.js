@@ -6,8 +6,11 @@
  * (dates, digits). Pure functions only: no DOM, no storage, no I/O.
  */
 
+import { MORE_LETTER_TEXT } from './letter.i18n.js';
+
 /** Fixed wording printed on the letter, per letter language. */
 export const LETTER_TEXT = Object.freeze({
+  ...MORE_LETTER_TEXT,
   ar: {
     ref: 'رقم الصادر:', date: 'التاريخ:', subject: 'الموضوع:',
     greet: 'تحية طيبة وبعد،،،',
@@ -98,7 +101,7 @@ export function updateTitles(letter) {
 
 /** Bring an old/partial draft up to the current shape. */
 export function normaliseLetter(raw) {
-  const base = createLetter(raw?.lang === 'en' ? 'en' : 'ar');
+  const base = createLetter(Object.hasOwn(LETTER_TEXT, raw?.lang ?? '') ? raw.lang : 'ar');
   const l = { ...base, ...(raw || {}) };
   // migrate v1 keys
   if (raw && 'fs' in raw) l.fontSize = +raw.fs;
@@ -127,7 +130,7 @@ export function printedFields(letter) {
  * right type and range only. The body still has to go through the sanitizer.
  */
 export function letterFromFile(raw) {
-  const base = createLetter(raw?.lang === 'en' ? 'en' : 'ar');
+  const base = createLetter(Object.hasOwn(LETTER_TEXT, raw?.lang ?? '') ? raw.lang : 'ar');
   const known = Object.fromEntries(Object.keys(base)
     .filter(key => key !== 'quote' && Object.hasOwn(raw || {}, key) && typeof raw[key] === typeof base[key])
     .map(key => [key, raw[key]]));

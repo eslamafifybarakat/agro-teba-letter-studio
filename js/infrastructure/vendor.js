@@ -10,6 +10,8 @@ const SOURCES = {
   jspdf: 'assets/vendor/jspdf.umd.min.js',
   docx: 'assets/vendor/docx.umd.js',
 };
+/** Only for opening a PDF whose pages are images; never prefetched. */
+const ON_DEMAND = { Tesseract: 'assets/vendor/ocr/tesseract.min.js' };
 const pending = {};
 
 function loadScript(src) {
@@ -26,7 +28,7 @@ function loadScript(src) {
 export function ensureVendors(...names) {
   return Promise.all(names.map(name => {
     if (window[name]) return Promise.resolve();
-    return (pending[name] ||= loadScript(SOURCES[name]));
+    return (pending[name] ||= loadScript(SOURCES[name] || ON_DEMAND[name]));
   }));
 }
 

@@ -8,7 +8,7 @@ import { $, $$, esc } from '../shared/dom.js';
 import { store } from '../application/store.js';
 import { addEntry, removeEntry, replaceEntry, restoreEntries } from '../domain/history.js';
 import { loadHistory, saveHistory } from '../infrastructure/storage.js';
-import { readLetter } from '../infrastructure/pdfData.js';
+import { LANGUAGES } from '../domain/languages.js';
 import { getLink, isChanged, linkTo, linkedEntry, renderEditBar, setLink } from './editing.js';
 import { showUndo } from './undoBar.js';
 
@@ -17,7 +17,7 @@ let pending = null;         // what the confirmation is about: an entry id, or '
 
 const dialog = () => $('#hdlg'), confirmBox = () => $('#cdlg');
 const nameOf = entry => entry.letter.subject || entry.letter.heading || text.hUntitled;
-const when = at => new Intl.DateTimeFormat(document.documentElement.lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB',
+const when = at => new Intl.DateTimeFormat({ ar: 'ar-EG-u-nu-latn', en: 'en-GB' }[document.documentElement.lang] || document.documentElement.lang,
   { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }).format(at);
 
 function render() {
@@ -25,7 +25,7 @@ function render() {
   $('#hList').innerHTML = list.map(e => `
     <li data-id="${esc(e.id)}">
       <button type="button" class="hopen" data-open><span class="bdg ${esc(e.type)}">${{ pdf: 'PDF', docx: 'Word' }[e.type] || esc(text.hKept)}</span>
-        <span class="hname"><b>${esc(nameOf(e))}</b><small>${esc(when(e.at))}</small></span></button>
+        <span class="hname"><b>${esc(nameOf(e))}</b><small>${esc(when(e.at))} · ${esc(LANGUAGES[e.letter.lang]?.name || '')}</small></span></button>
       <button type="button" class="hdel" data-del aria-label="${esc(`${text.hDelete}: ${nameOf(e)}`)}"><svg class="i"><use href="#i-bin"/></svg></button>
     </li>`).join('');
   $('#hEmpty').hidden = list.length > 0;
@@ -90,11 +90,19 @@ function keep(file, mode, message) {
   });
 }
 
-/** Called after a file was really handed to the person. */
-export function recordDownload({ letter, type, name, mode }) {
+/**
+ * Called after files were really handed to the person: [{ letter, type, name }].
+ * Translations are always new entries; the choice "over the old one" is for the letter itself.
+ */
+export function recordDownloads(files, mode, warning) {
+  const own = files.find(f => f.letter.lang === store.letter.lang), at = Date.now();
+  const extra = files.filter(f => f !== own).map((f, i) => ({ id: `${at}-${i}-${Math.random().toString(36).slice(2, 8)}`, at: at - 1 - i, ...f }));
+  saveHistory(extra.reduce(addEntry, loadHistory()));
+  const message = `${text.hSavedN(files.length)}${warning ? `. ${warning}` : ''}`;
+  if (!own) return show(message);
   // Kept first and downloaded next without a change: one entry, not two.
-  const same = linkedEntry()?.type === 'save' && !isChanged(letter);
-  keep({ letter, type, name }, same ? 'old' : mode, text.hSaved);
+  const same = linkedEntry()?.type === 'save' && !isChanged(own.letter);
+  return keep(own, same ? 'old' : mode, message);
 }
 
 /** Save without downloading, from the bar above the form. */
@@ -103,16 +111,19 @@ export const saveEdited = mode => keep({ letter: store.letter, type: 'save', nam
 /** Refresh labels after an interface language change. */
 export function refreshHistoryTexts(uiText) {
   text = uiText;
-  $('#upMsg').textContent = '';
   render();
 }
 
-/** @param {(letter: object, id?: string) => void} open  puts a saved letter into the form; id = its history entry */
-export function bindHistory({ open }) {
+/**
+ * @param {(letter: object, id?: string) => void} open  puts a saved letter into the form; id = its history entry
+ * @param {(file: File) => void} openFile  reads a PDF
+ * @param {() => void} home  back to the first screen
+ */
+export function bindHistory({ open, openFile, home }) {
   const box = dialog(), close = () => box.classList.remove('open'), cancel = () => confirmBox().classList.remove('open');
   $$('[data-history]').forEach(b => b.addEventListener('click', () => show()));
   $('#closeHist').addEventListener('click', close);
-  $('#hHome').addEventListener('click', () => { close(); $('#tabs [data-v=edit]').click(); });
+  $('#hHome').addEventListener('click', () => { close(); home(); });
   box.addEventListener('click', e => {
     if (e.target === box) return close();
     const id = e.target.closest('li')?.dataset.id;
@@ -130,13 +141,9 @@ export function bindHistory({ open }) {
 
   const file = $('#upFile');
   $('#upBtn').addEventListener('click', () => file.click());
-  file.addEventListener('change', async () => {
+  file.addEventListener('change', () => {
     const picked = file.files[0];
     file.value = '';                                       // the same file can be picked again
-    if (!picked) return;
-    let fields = null;
-    try { fields = readLetter(await picked.arrayBuffer()); } catch { /* unreadable file: same message */ }
-    $('#upMsg').textContent = fields ? '' : text.upBad;
-    if (fields) open(fields);
+    if (picked) openFile(picked);
   });
 }

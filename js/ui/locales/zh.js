@@ -1,0 +1,22 @@
+/** Interface strings: Chinese. A key missing here falls back to English (ui/i18n.js). */
+export default {
+  appTitle: 'Agro Teba 信函工作室', download: '下载', tabEdit: '编辑', tabPreview: '预览', design: '信纸样式', details: '信函信息', startFrom: '从模板开始', letterLang: '信函语言', digits: '数字格式',
+  refOn: '显示编号', dateOn: '显示日期', subjectOn: '显示主题', refNo: '编号', date: '日期', subject: '主题', heading: '主标题（主题下方）', headingCenter: '主标题居中', greeting: '显示问候语',
+  body: '正文', table: '表格', addRow: '+ 行', addCol: '+ 列', delRow: '− 行', clear: '清除格式', fontSize: '字号', lineH: '行距', tip: '可从 Word 或其他地方粘贴，段落、列表和表格保持原样。Enter 新段落，Shift+Enter 换行。长信函会自动分页。',
+  closing: '结束语', reset: '恢复', showClosing: '显示结束语', signature: '签名', showSig: '显示签名', sigTitle: '职务', sigName: '姓名', sigLine: '签名虚线', stampGuide: '印章位置圈（仅预览）', sigSpace: '签名空间', sp8: '小 · 0.8 厘米', sp12: '中 · 1.2 厘米', sp16: '大 · 1.6 厘米',
+  stampSpace: '印章空间（签名下方）', st0: '无', st18: '1.8 厘米', st26: '2.6 厘米', sig2On: '第二签名（另一侧）', plain: '白纸', plainWm: '白纸 + 水印', preview: '预览',
+  dlTitle: '下载信函', dlSub: '选择语言、文件类型和纸张，然后下载。', fileType: '文件类型', pdfT: 'PDF，用于打印和发送', pdfS: '版式固定', wordT: '可编辑 Word', wordS: '文字可继续编辑', size: '纸张大小', cm: '厘米', quality: '质量', qStd: '标准 · 200 DPI · 文件较小', qHigh: '高质量打印 · 300 DPI',
+  docBg: '信纸背景', bgAll: '每页显示设计', bgNone: '无背景 · 用于已印刷纸张', wordNote: 'Word 文件使用 Google Fonts 的免费 Cairo 字体，安装后显示效果与预览一致。', dlPdf: '下载 PDF', dlDoc: '下载 Word', blank: '空白信函', pick: '选择模板…', ph: '在此输入信函内容…',
+  working: '正在准备文件…', declined: '下载已取消', fail: '出现问题：', langA: '界面语言', closingA: '结束语', prevA: '上一个设计', nextA: '下一个设计',
+  qTitle: 'WhatsApp 报价', qCard: '粘贴客户的 WhatsApp 消息，填写价格，即可在公司信纸上生成报价单。', qOpen: '粘贴 WhatsApp 请求', qPaste: '1. 粘贴 WhatsApp 请求', qPastePh: '从 WhatsApp 复制客户消息并粘贴到此处', qReadBtn: '读取请求', qNew: '新建空白报价',
+  qNothing: '无法从此消息中读取内容，请在下方填写。', qFound: n => (n ? `找到 ${n} 个产品。请检查并填写价格。` : '已读取客户信息，请添加产品。'), qNotes: '客户备注', qCustomer: '2. 客户', qCustName: '客户或公司名称', qPhone: 'WhatsApp 号码（含国家代码）', qLang: '报价语言', qCurrency: '货币', qEGP: '埃及镑', qUSD: '美元', qEUR: '欧元',
+  qItemsT: '3. 产品和价格', qName: '产品名称', qQty: '数量', qUnit: '单位', qPrice: '单价', qKg: '每单位重量（公斤，用于计算吨数）', qRemove: '删除产品', qAdd: '+ 产品', qLine: '合计', qDelivery: '4. 交货（可选）', qNone: '无', qFactory: '工厂交货', qPort: '港口出口', qPortName: '港口名称', qPortCost: '港口费用', qBasis: '计费方式', qPerTon: '每吨', qLump: '固定金额',
+  qTons: '总吨数（自动计算，可修改）', qDest: '目的国', qTerms: '5. 条款（可选）', qTransport: '运输费', qVatT: '增值税', qVat0: '不提及', qVatIn: '价格含税', qVatEx: '价格不含税', qVatAdd: '按税率添加', qVatRate: '税率 %', qVat: '增值税', qSupply: '供货时间', qPayment: '付款方式', qValidity: '报价有效期', qProducts: '产品', qFactoryTotal: '工厂交货', qTotal: '总计', qNeed: '缺少：', qComma: '、',
+  qMissing: { items: '至少一个产品', name: '产品名称', qty: '数量', price: '单价', port: '港口名称', portCost: '港口费用', tons: '单位重量或总吨数', vatRate: '税率' }, qMake: '生成公司信纸报价单', qChat: '在 WhatsApp 联系客户，然后附上文件',
+  ebTitle: '正在编辑历史文件', ebHint: '修改后，可覆盖旧文件或另存为新文件。', ebOld: '覆盖旧文件', ebNew: '另存为新文件', keepT: '保存到历史', keepNew: '另存为新文件', keepNewS: '保留旧文件', keepOld: '替换旧文件', keepOldS: '新版本取代旧版本', hKept: '已保存', hSavedOld: '已覆盖旧版本', hSavedNew: '已作为新文件保存到历史', hReplaced: '旧版本已替换',
+  hist: '历史', hHome: '返回主页', upTitle: '继续以前的信函', upCard: '上传任意 PDF 或从历史打开，内容会自动填入并可编辑。', upBtn: '上传 PDF', upBad: '无法读取此文件，请选择有效且未加密的 PDF。', hTitle: '下载历史', hSub: '在此设备上下载的所有文件。点按即可打开并编辑。', hEmpty: '还没有文件。下载 PDF 或 Word 后会显示在这里。',
+  hUntitled: '无主题信函', hDelete: '从历史中删除', hClear: '全部删除', hNo: '不，保留', hAsk: '要从历史中删除此文件吗？', hYes: '是，删除', hAskAll: '要删除全部历史吗？', hYesAll: '是，全部删除', hAskAllSub: n => `历史中的文件：${n}。已下载到设备的文件不受影响。`, hGone: '文件已从历史中删除', hGoneAll: n => `历史已删除 (${n})`, hOpened: '信函已打开，可以编辑', undo: '撤销', close: '关闭',
+  st1: '主页', st2: '信纸', st3: '信息', st4: '正文', st5: '签名', next: '下一步', back: '上一步', langT: '选择语言', outLang: '文件语言（可多选）', outNote: '信函保持原文。其他语言由免费的 MyMemory 服务翻译，文字会发送给该服务。发送前请检查。',
+  dlMany: n => `下载 ${n} 个文件`, hSavedN: n => (n > 1 ? `已下载 ${n} 个文件并保存到历史` : '文件已下载并保存到历史'), trWorking: l => `正在翻译成${l}…`, trFail: '翻译服务暂时不可用。请检查网络后重试，或稍后再试。', trNums: '请检查数字：翻译中有数字发生变化', trDone: '信函已翻译，请检查', retry: '重试', cancel: '取消', rdWorking: '正在读取 PDF…', rdDone: '已从图片读取文字。请检查姓名和数字，“؟”处需要填写', rdText: 'PDF 已打开，请检查内容',
+  pages: n => `${n} 页`,
+};

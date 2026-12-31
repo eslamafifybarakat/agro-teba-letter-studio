@@ -23,6 +23,9 @@
   <meta name="theme-color" content="#0E3B23">
   <meta name="color-scheme" content="light dark">
   <meta name="application-name" content="Agro Teba Letters">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Agro Teba Letters">
   <meta name="format-detection" content="telephone=no">
 
@@ -90,8 +93,7 @@
 <header class="top"><div class="topin">
   <div class="brand"><img src="assets/logos/monogram-white.svg" alt="Agro Teba"><h1><span data-t="appTitle">منشئ خطابات أجرو طيبة</span><small>AGRO TEBA International · Letter Studio</small></h1></div>
   <div class="tact">
-    <div class="seg" id="sizeSeg" role="radiogroup" aria-label="Page size"><button type="button" data-s="A4" class="on">A4</button><button type="button" data-s="Letter">Letter</button></div>
-    <button class="ghost" id="langBtn" type="button" data-ta="langA" aria-label="تغيير لغة الواجهة إلى الإنجليزية"><svg class="i"><use href="#i-globe"/></svg><span id="langTxt">English</span></button>
+    <button class="ghost" id="langBtn" type="button" data-ta="langA" aria-label="لغة الموقع" aria-haspopup="dialog"><svg class="i"><use href="#i-globe"/></svg><span id="langTxt">العربية</span><span id="langShort">ع</span><svg class="i chev"><use href="#i-chev"/></svg></button>
     <button class="ghost hbtn" type="button" data-history data-ta="hist" aria-label="السجل"><svg class="i"><use href="#i-hist"/></svg><span data-t="hist">السجل</span></button>
     <button class="cta" id="openExport" type="button" data-ta="download" aria-label="تنزيل"><svg class="i"><use href="#i-dl"/></svg><span data-t="download">تنزيل</span></button>
   </div>
@@ -113,27 +115,28 @@
 </div>
 <main class="app" id="app" data-v="edit">
 <section class="side">
+  <!-- Phone only: one part of the form at a time (js/ui/steps.js) -->
+  <nav class="steps" id="steps" aria-label="Steps"><button type="button" data-go="1" data-t="st1" class=on>الرئيسية</button><button type="button" data-go="2" data-t="st2">الورقة</button><button type="button" data-go="3" data-t="st3">البيانات</button><button type="button" data-go="4" data-t="st4">النص</button><button type="button" data-go="5" data-t="st5">الإمضاء</button></nav>
 
   <!-- Card: price quotation from a WhatsApp request -->
-  <div class="card qcard">
+  <div class="card qcard cur" data-step="1">
     <h2 data-t="qTitle">عرض سعر من واتساب</h2>
     <p data-t="qCard">الصق رسالة العميل من واتساب، واكتب الأسعار، والعرض يطلع جاهز على ورق الشركة.</p>
     <button type="button" class="cta" id="openQuote"><svg class="i"><use href="#i-txt"/></svg><span data-t="qOpen">الصق طلب واتساب</span></button>
   </div>
 
   <!-- Card: reopen an earlier letter from its PDF or from the history -->
-  <div class="card">
+  <div class="card cur" data-step="1">
     <div class="ch"><span class="ic"><svg class="i"><use href="#i-hist"/></svg></span><h2 data-t="upTitle">كمّل على خطاب قديم</h2></div>
-    <p class="note" style="margin:0 0 12px" data-t="upCard">ارفع PDF نزلته من هنا، أو افتحه من السجل، والخانات تتملي لوحدها وتعدل عليها.</p>
+    <p class="note" style="margin:0 0 12px" data-t="upCard">ارفع أي PDF، قديم أو جديد، أو افتحه من السجل، والخانات تتملي لوحدها وتعدل عليها.</p>
     <div class="hacts"><button type="button" class="hact" id="upBtn"><svg class="i"><use href="#i-up"/></svg><span data-t="upBtn">ارفع PDF</span></button>
       <button type="button" class="hact" data-history><svg class="i"><use href="#i-hist"/></svg><span data-t="hist">السجل</span></button></div>
     <input type="file" id="upFile" accept="application/pdf,.pdf" hidden>
-    <p class="qneed" id="upMsg" role="status"></p>
   </div>
 
   <!-- Card: letterhead picker -->
 
-  <div class="card">
+  <div class="card" data-step="2">
     <div class="ch"><span class="ic"><svg class="i"><use href="#i-lay"/></svg></span><h2 data-t="design">شكل الورقة</h2>
       <span class="nav"><button type="button" id="prevD" data-ta="prevA" aria-label="التصميم السابق"><svg class="i"><use href="#i-r"/></svg></button><button type="button" id="nextD" data-ta="nextA" aria-label="التصميم التالي"><svg class="i"><use href="#i-l"/></svg></button></span></div>
     <div class="strip" id="strip"></div>
@@ -141,12 +144,12 @@
   </div>
 
   <!-- Card: letter details (template, language, ref/date/subject, heading) -->
-  <div class="card">
+  <div class="card" data-step="3">
     <div class="ch"><span class="ic"><svg class="i"><use href="#i-info"/></svg></span><h2 data-t="details">بيانات الخطاب</h2></div>
     <label class="lbl" data-t="startFrom">ابدأ من نموذج</label>
     <select id="tplSel" aria-label="ابدأ من نموذج" class="dds"></select>
     <div class="row">
-      <div><label class="lbl" data-t="letterLang">لغة الخطاب</label><select id="letterLang" aria-label="لغة الخطاب" class="dds"><option value="ar">العربية</option><option value="en">English</option></select></div>
+      <div><label class="lbl" data-t="letterLang">لغة الخطاب</label><select id="letterLang" aria-label="لغة الخطاب" class="dds"><option value="ar">العربية</option><option value="en">English</option><option value="zh">中文</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="hi">हिन्दी</option></select></div>
       <div><label class="lbl" data-t="digits">شكل الأرقام</label><select id="digits" aria-label="شكل الأرقام" data-field="digits" class="dds"><option value="ar">١٢٣ عربية</option><option value="en">123 Latin</option></select></div>
     </div>
     <label class="sw" style="margin-top:6px"><span data-t="refOn">إظهار رقم الصادر</span><input type="checkbox" id="refOn" data-field="refOn"></label>
@@ -164,7 +167,7 @@
   </div>
 
   <!-- Card: rich-text body editor -->
-  <div class="card">
+  <div class="card" data-step="4">
     <div class="ch"><span class="ic"><svg class="i"><use href="#i-txt"/></svg></span><h2 data-t="body">نص الخطاب</h2></div>
     <div class="tb" id="tb" role="toolbar" aria-label="Formatting">
       <button type="button" data-c="bold" title="Bold"><b>B</b></button>
@@ -197,14 +200,14 @@
   </div>
 
   <!-- Card: closing line -->
-  <div class="card">
+  <div class="card" data-step="5">
     <div class="ch"><span class="ic"><svg class="i"><use href="#i-end"/></svg></span><h2 data-t="closing">الختام</h2><button type="button" class="lnk" id="resetClosing" data-t="reset">استرجاع</button></div>
     <label class="sw"><span data-t="showClosing">إظهار نص الختام</span><input type="checkbox" id="closeOn" data-field="closeOn" checked></label>
     <textarea id="closing" data-field="closing" class="in" rows="2" data-ta="closingA" aria-label="نص الختام"></textarea>
   </div>
 
   <!-- Card: signatures and stamp space -->
-  <div class="card">
+  <div class="card" data-step="5">
     <div class="ch"><span class="ic"><svg class="i"><use href="#i-sig"/></svg></span><h2 data-t="signature">الإمضاء</h2><button type="button" class="lnk" id="resetSig" data-t="reset">استرجاع</button></div>
     <label class="sw"><span data-t="showSig">إظهار الإمضاء</span><input type="checkbox" id="sigOn" data-field="sigOn" checked></label>
     <label class="lbl" for="sigTitle" data-t="sigTitle">المسمى الوظيفي</label>
@@ -229,11 +232,13 @@
       </div>
     </div>
   </div>
+  <div class="stepnav"><button type="button" class="hact" id="stepBack" data-t="back" hidden>السابق</button><button type="button" class="cta" id="stepNext" data-t="next">التالي</button></div>
 </section>
 
 <!-- Preview: pages are rendered here by src/ui/preview.js -->
 <section class="pv" aria-label="Preview">
-  <div class="pvbar"><span class="chip"><span data-t="preview">المعاينة</span> · <b id="pgCount"></b></span><span class="chip" id="dName"></span></div>
+  <div class="pvbar"><span class="chip"><span data-t="preview">المعاينة</span> · <b id="pgCount"></b></span><span class="chip" id="dName"></span><div class="seg" id="sizeSeg" role="radiogroup" aria-label="Page size"><button type="button" data-s="A4" class="on">A4</button><button type="button" data-s="Letter">Letter</button></div></div>
+  <div class="lchips" id="pvLangs" role="group" data-ta="langT" aria-label="اختار اللغة"></div>
   <div class="pages" id="pages">
     <!-- Pre-rendered first page: shown before JavaScript runs (fast first paint, crawlable); replaced by the live preview -->
     <div class="pw ssr"><img src="assets/letterheads/d11_A4_view.webp?v=2" width="992" height="1403" fetchpriority="high" decoding="async" alt="صفحة خطاب على ورق أجرو طيبة الرسمي · Agro Teba letterhead page"></div>
@@ -248,7 +253,10 @@
   <div class="box">
     <button class="x" type="button" id="closeDlg" aria-label="Close">×</button>
     <h3 id="dlgT" data-t="dlTitle">تنزيل الخطاب</h3>
-    <p class="sub" data-t="dlSub">اختار نوع الملف والمقاس، وبعدين اضغط تنزيل.</p>
+    <p class="sub" data-t="dlSub">اختار اللغة ونوع الملف والمقاس، وبعدين اضغط تنزيل.</p>
+    <div class="lbl" data-t="outLang">لغة الملف (تقدر تختار أكتر من لغة)</div>
+    <div class="lchips wrap" id="outLangs" role="group" data-ta="outLang"></div>
+    <p class="note" style="margin:8px 0 14px" data-t="outNote"></p>
     <div class="lbl" data-t="fileType">نوع الملف</div>
     <div class="opts" id="typeOpts" role="radiogroup">
       <button type="button" class="opt on" data-v="pdf"><span class="bdg" style="background:#D93025">PDF</span><span><b data-t="pdfT">PDF للطباعة والإرسال</b><small data-t="pdfS">نسخة نهائية ثابتة الشكل</small></span></button>
@@ -294,7 +302,7 @@
       <label><span class="lbl" data-t="qCustName">اسم العميل أو الشركة</span><input class="in" data-q="customer" autocomplete="off"></label>
       <label><span class="lbl" data-t="qPhone">رقم الواتساب (بكود الدولة لو بره مصر)</span><input class="in" data-q="phone" inputmode="tel" dir="ltr" autocomplete="off"></label>
       <div class="row">
-        <label><span class="lbl" data-t="qLang">لغة العرض</span><select class="in" data-q="lang"><option value="ar">العربية</option><option value="en">English</option></select></label>
+        <label><span class="lbl" data-t="qLang">لغة العرض</span><select class="in" data-q="lang"><option value="ar">العربية</option><option value="en">English</option><option value="zh">中文</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="hi">हिन्दी</option></select></label>
         <label><span class="lbl" data-t="qCurrency">العملة</span><select class="in" data-q="currency"><option value="EGP" data-t="qEGP">جنيه مصري</option><option value="USD" data-t="qUSD">دولار</option><option value="EUR" data-t="qEUR">يورو</option></select></label>
       </div>
     </section>
@@ -364,6 +372,13 @@
     <div class="hacts"><button type="button" class="hact danger" id="cYes"></button><button type="button" class="hact" id="cNo" data-t="hNo">لا، سيبه</button></div>
   </div>
 </div>
+<!-- ===== Site language, and the waiting sheet for translation and PDF reading ===== -->
+<div class="dlg" id="ldlg" role="dialog" aria-modal="true" aria-labelledby="lT"><div class="box small">
+  <button class="x" type="button" id="closeLang" data-ta="close" aria-label="اقفل">×</button>
+  <h3 id="lT" data-t="langT">اختار اللغة</h3><div class="llist" id="langList"></div></div></div>
+<div class="dlg bdlg" id="bdlg" role="alertdialog" aria-modal="true" aria-labelledby="busyT"><div class="box small">
+  <h3 id="busyT"></h3><div class="bar" style="display:block"><div id="busyBar"></div></div><p class="qneed" id="busyMsg" role="status"></p>
+  <div class="hacts"><button type="button" class="hact fill" id="busyRetry" hidden></button><button type="button" class="hact" id="busyCancel"></button></div></div></div>
 <div class="undo" id="undoBar" role="status" hidden>
   <span id="undoMsg"></span>
   <button type="button" id="undoGo" data-t="undo">تراجع</button>

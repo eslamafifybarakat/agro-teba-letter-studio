@@ -8,8 +8,9 @@
 import { $, $$, esc } from '../shared/dom.js';
 import {
   CURRENCIES, PORTS, TERM_CHOICES, UNITS, createItem, createQuote, formatAmount, formatMoney,
-  parseRequest, priceQuote, quoteMessage, quoteToLetter, switchQuoteLanguage, whatsappNumber,
+  parseRequest, priceQuote, quoteMessage, switchQuoteLanguage, whatsappNumber,
 } from '../domain/quote.js';
+import { quoteFields } from '../application/quoteLetter.js';
 import { loadQuote, saveQuote } from '../infrastructure/storage.js';
 import { syncDropdowns } from './dropdown.js';
 
@@ -67,6 +68,7 @@ function refresh() {
 /** Push the quote into every control. */
 function write() {
   $$('[data-q]', dialog()).forEach(el => { el.value = quote[el.dataset.q]; });
+  $('[data-q=lang]', dialog()).dataset.was = quote.lang;
   const options = (id, list) => { $(id).innerHTML = list.map(v => `<option value="${esc(v)}"></option>`).join(''); };
   options('#qPorts', PORTS[quote.lang]);
   for (const key of Object.keys(TERM_CHOICES)) options(`#q-${key}`, TERM_CHOICES[key][quote.lang]);
@@ -88,15 +90,6 @@ function read(message) {
   fresh = true;
   status.textContent = text.qFound(found.items?.length || 0);
   write();
-}
-
-/** Letter fields for the store; the body is escaped text inside the tags the editor allows. */
-function letterFields() {
-  const l = quoteToLetter(quote);
-  const cells = (tag, row, strong) => `<tr>${row.map(c => `<${tag}>${strong ? `<b>${esc(c)}</b>` : esc(c)}</${tag}>`).join('')}</tr>`;
-  const table = t => `<table>${cells('th', t.head)}${t.rows.map((r, i) => cells('td', r, t.bold.includes(i))).join('')}</table>`;
-  const terms = l.terms.map(([label, value]) => `<li>${value ? `<b>${esc(label)}:</b> ${esc(value)}` : esc(label)}</li>`).join('');
-  return { lang: quote.lang, subject: l.subject, heading: l.heading, body: `<p>${esc(l.intro)}</p>${l.tables.map(table).join('')}${terms && `<ul>${terms}</ul>`}` };
 }
 
 /** Refresh labels after an interface language change. */
@@ -137,7 +130,7 @@ export function bindQuoteForm({ apply }) {
   });
   box.addEventListener('change', e => {
     const key = e.target.dataset.q;
-    if (key === 'lang') { quote = switchQuoteLanguage({ ...quote, lang: e.target.value === 'ar' ? 'en' : 'ar' }, e.target.value); write(); }
+    if (key === 'lang') { quote = switchQuoteLanguage({ ...quote, lang: e.target.dataset.was }, e.target.value); write(); }
     else if (key === 'portBasis' || e.target.dataset.k === 'unit') { if (key) quote[key] = e.target.value; renderItems(); refresh(); }
     else if (key) { quote[key] = e.target.value; refresh(); }
   });
@@ -152,5 +145,5 @@ export function bindQuoteForm({ apply }) {
     const b = e.target.closest('button'); if (!b) return;
     quote.delivery = b.dataset.v; renderItems(); refresh();
   });
-  $('#qMake').addEventListener('click', () => { apply({ ...letterFields(), quote: structuredClone(quote), fresh }); fresh = false; close(); });
+  $('#qMake').addEventListener('click', () => { apply({ ...quoteFields(quote), quote: structuredClone(quote), fresh }); fresh = false; close(); });
 }

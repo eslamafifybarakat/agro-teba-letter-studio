@@ -19,7 +19,7 @@ export function createMeasurer(el) {
     configure(letter, g) {
       el.className = 'bd';
       el.style.cssText = `width:${g.W - 2 * g.side}mm;font-size:${letter.fontSize}pt;line-height:${letter.lineHeight};` +
-        `font-weight:${bodyWeight(letter)};direction:${letter.lang === 'ar' ? 'rtl' : 'ltr'};font-family:Cairo,sans-serif`;
+        `font-weight:${bodyWeight(letter)};direction:${letter.lang === 'ar' ? 'rtl' : 'ltr'};font-family:var(--letter-font)`;
     },
     /** Height in px of these blocks stacked together. */
     height(nodes) {
@@ -67,7 +67,7 @@ function splitBlock(el, fits) {
   const cuts = [];
   const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
-    const n = walker.currentNode, re = /\s+/g; let m;
+    const n = walker.currentNode, re = /\s+|[\u3001-\u30ff\u3400-\u9fff\uff00-\uffef](?=[\u3040-\u30ff\u3400-\u9fff])/g; let m;   // Chinese and Japanese have no spaces
     while ((m = re.exec(n.data))) cuts.push([n, m.index + m[0].length]);
   }
   if (cuts.length < 2) return null;

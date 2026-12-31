@@ -12,3 +12,5 @@
 The SIL Open Font License 1.1 text: https://openfontlicense.org/open-font-license-official-text/
 
 The Agro Teba name, logos, letterhead artwork and code are © Agro Teba International.
+
+- **Tesseract.js**, its core and the Arabic / English models, and **PDF.js**: Apache License 2.0 (`assets/vendor/LICENSE-tesseract.txt`, `LICENSE-pdfjs.txt`).

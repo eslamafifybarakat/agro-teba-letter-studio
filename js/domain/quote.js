@@ -9,13 +9,17 @@
  * Pure functions only: no DOM, no storage, no I/O.
  */
 
-export const UNITS = Object.freeze({
+import { MORE_CURRENCIES, MORE_PORTS, MORE_TERMS, MORE_UNITS, MORE_WORDS } from './quote.i18n.js';
+
+const withMore = (base, more) => Object.freeze(Object.fromEntries(Object.entries(base).map(([k, v]) => [k, { ...more[k], ...v }])));
+
+export const UNITS = withMore({
   ton:   { ar: 'طن',     en: 'ton' },
   bag:   { ar: 'شيكارة', en: 'bag' },
   kg:    { ar: 'كجم',    en: 'kg' },
   litre: { ar: 'لتر',    en: 'litre' },
   pack:  { ar: 'عبوة',   en: 'pack' },
-});
+}, MORE_UNITS);
 /** How people write each unit, longest first where one contains another. */
 const UNIT_WORDS = [
   ['ton', /^(طن|أطنان|اطنان|tonnes?|tons?|т|тонн[аы]?|吨)$/i],
@@ -26,16 +30,16 @@ const UNIT_WORDS = [
 ];
 const unitOf = word => UNIT_WORDS.find(([, re]) => re.test(word))?.[0];
 
-export const CURRENCIES = Object.freeze({
+export const CURRENCIES = withMore({
   EGP: { ar: 'جنيه مصري', en: 'EGP' },
   USD: { ar: 'دولار أمريكي', en: 'USD' },
   EUR: { ar: 'يورو', en: 'EUR' },
-});
+}, MORE_CURRENCIES);
 
 const SHORT = { EGP: { ar: 'جنيه', en: 'EGP' }, USD: { ar: 'دولار', en: 'USD' }, EUR: { ar: 'يورو', en: 'EUR' } };
 
 /** Ready wording; index N in Arabic is the same choice as index N in English. */
-export const TERM_CHOICES = Object.freeze({
+export const TERM_CHOICES = withMore({
   supply: {
     ar: ['فوري من المخزن', 'خلال 7 أيام من تأكيد الطلب', 'خلال 15 يومًا من تأكيد الطلب', 'خلال 30 يومًا من تأكيد الطلب'],
     en: ['Immediate, from stock', 'Within 7 days of order confirmation', 'Within 15 days of order confirmation', 'Within 30 days of order confirmation'],
@@ -48,8 +52,9 @@ export const TERM_CHOICES = Object.freeze({
     ar: ['3 أيام من تاريخه', '7 أيام من تاريخه', '15 يومًا من تاريخه', '30 يومًا من تاريخه'],
     en: ['3 days from its date', '7 days from its date', '15 days from its date', '30 days from its date'],
   },
-});
+}, MORE_TERMS);
 export const PORTS = Object.freeze({
+  ...MORE_PORTS,
   ar: ['الإسكندرية', 'الدخيلة', 'دمياط', 'شرق بورسعيد', 'غرب بورسعيد', 'العين السخنة', 'سفاجا'],
   en: ['Alexandria', 'El Dekheila', 'Damietta', 'East Port Said', 'West Port Said', 'Ain Sokhna', 'Safaga'],
 });
@@ -230,6 +235,7 @@ export function priceQuote(quote) {
 
 /* ---------- the letter ---------- */
 const WORDS = {
+  ...MORE_WORDS,
   ar: {
     subject: 'عرض سعر', to: name => `السادة / ${name}`,
     intro: 'بالإشارة إلى طلبكم، يسر شركة أجرو طيبة انترناشيونال للتنمية الزراعية والصناعية أن تتقدم إليكم بعرض السعر التالي:',
@@ -280,7 +286,7 @@ export function quoteToLetter(quote) {
   add(sum.port ? t.totalPort(portName) : quote.delivery === 'factory' && !extras ? t.factory : t.total, '', sum.total, true);
 
   // Written in the headings, where nobody can read a price without its currency.
-  const withCurrency = (head, from) => head.map((h, i) => (i < from ? h : `${h} (${SHORT[quote.currency][lang]})`));
+  const withCurrency = (head, from) => head.map((h, i) => (i < from ? h : `${h} (${SHORT[quote.currency][lang] || quote.currency})`));
 
   const terms = [
     quote.delivery === 'factory' && [t.delivery, t.atFactory],
@@ -306,8 +312,9 @@ export function whatsappNumber(phone) {
 
 /** The short message sent with the PDF. */
 export function quoteMessage(quote) {
-  const sum = priceQuote(quote), currency = CURRENCIES[quote.currency][quote.lang];
-  const names = sum.lines.map(l => `▫️ ${l.name.trim()}: ${formatAmount(l.qty)} ${unitLabel(l.unit, l.qty, quote.lang)}`);
+  const lang = quote.lang === 'ar' ? 'ar' : 'en';          // the message itself is Arabic or English
+  const sum = priceQuote(quote), currency = CURRENCIES[quote.currency][lang];
+  const names = sum.lines.map(l => `▫️ ${l.name.trim()}: ${formatAmount(l.qty)} ${unitLabel(l.unit, l.qty, lang)}`);
   return (quote.lang === 'ar' ? [
     '🌱 *أجرو طيبة الدولية*', '📄 *عرض سعر*', '',
     `السلام عليكم${quote.customer.trim() ? ` أ/ ${quote.customer.trim()}` : ''}، مرفق عرض السعر المطلوب:`, '', ...names, '',

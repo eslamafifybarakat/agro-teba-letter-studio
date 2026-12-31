@@ -10,7 +10,7 @@
  */
 import { $, $$, esc, debounce } from './shared/dom.js';
 import { PATHS } from './config/app.config.js';
-import { createLetter, letterFromFile, normaliseLetter, updateTitles, switchLanguage, LETTER_TEXT } from './domain/letter.js';
+import { createLetter, letterFromFile, normaliseLetter, updateTitles, LETTER_TEXT } from './domain/letter.js';
 import { createCatalog } from './domain/letterhead.js';
 import { store, update, replaceLetter, subscribe } from './application/store.js';
 import { fetchJson } from './infrastructure/assets.js';
@@ -27,13 +27,20 @@ import { bindQuoteForm, openQuote, refreshQuoteTexts } from './ui/quoteForm.js';
 import { bindHistory, refreshHistoryTexts, saveEdited } from './ui/historyDialog.js';
 import { bindEditing, getLink, linkTo, linkedEntry, refreshEditingTexts, renderEditBar, setLink } from './ui/editing.js';
 import { bindUndoBar, showUndo } from './ui/undoBar.js';
+import { linesToLetter } from './domain/pdfText.js';
+import { isLanguage } from './domain/languages.js';
+import { readLetter } from './infrastructure/pdfData.js';
+import { readPdf } from './infrastructure/pdfReader.js';
+import { refreshBusyTexts, runBusy } from './ui/busy.js';
+import { bindLanguages, markPreviewLanguage, refreshLanguageTexts, translated } from './ui/languages.js';
+import { bindSteps, goToStep } from './ui/steps.js';
 import { prefetchVendors } from './infrastructure/vendor.js';
 
 const ui = () => UI_TEXT[store.ui];
 const DEFAULT_TEMPLATE = 3;                 // "طلب تسجيل منتج سماد جديد" — a good first impression
 
 /* ---------- rendering ---------- */
-const render = () => { renderPreview(ui()); saveDraft(store.letter, store.ui); renderEditBar(); };
+const render = () => { renderPreview(ui()); markPreviewLanguage(); saveDraft(store.letter, store.ui); renderEditBar(); };
 const renderSoon = debounce(render, 120);
 
 /* ---------- templates ---------- */
@@ -79,8 +86,32 @@ function showLetter(letter, quote) {
   writeAll();
   if (quote) openQuote(quote);
   $('#tabs [data-v=edit]').click();                    // on a phone, show the filled form
+  goToStep(3);
 }
-function openSaved(raw, id) {
+/** Any PDF: its own stored data first, then its text, then text recognition. */
+async function openFile(file) {
+  const t = ui();
+  const result = await runBusy(t.rdWorking, t.upBad, async ({ onProgress }) => {
+    const buffer = await file.arrayBuffer();
+    const stored = readLetter(buffer);
+    if (stored) return { fields: stored };
+    const { pages, design, scanned } = await readPdf(buffer, { designs: store.catalog.list, onProgress });
+    const fields = linesToLetter(pages);
+    if (!fields) throw new Error('no text in the file');
+    return { fields: { ...fields, design: design?.code || store.letter.design }, message: scanned ? t.rdDone : t.rdText };
+  });
+  if (result) openSaved(result.fields, undefined, result.message);
+}
+/** The letter itself moves to another language, so the translation can be edited. */
+async function changeLetterLanguage(lang) {
+  const before = store.letter, result = await translated(before, lang);
+  if (!result) { $('#letterLang').value = before.lang; syncDropdowns(); return; }
+  replaceLetter(result.letter);
+  writeAll();
+  if (result.letter.quote) openQuote(result.letter.quote);
+  showUndo(result.numbersOk ? ui().trDone : ui().trNums, () => { replaceLetter(before); writeAll(); if (before.quote) openQuote(before.quote); });
+}
+function openSaved(raw, id, message = ui().hOpened) {
   const before = store.letter, quoteBefore = loadQuote(), linkBefore = getLink();
   const letter = letterFromFile(raw);
   letter.body = sanitizeHtml(letter.body);
@@ -88,7 +119,7 @@ function openSaved(raw, id) {
   letter.quote = raw.quote?.items?.length ? raw.quote : null;
   showLetter(letter, letter.quote);
   if (id) linkTo(id); else setLink(null);
-  showUndo(ui().hOpened, () => { showLetter(before, letter.quote && quoteBefore); setLink(linkBefore); });
+  showUndo(message, () => { showLetter(before, letter.quote && quoteBefore); setLink(linkBefore); });
 }
 
 /* ---------- push state into every control ---------- */
@@ -103,7 +134,8 @@ function writeAll() {
 /* ---------- interface language ---------- */
 function applyUi() {
   const t = applyTexts(store.ui);
-  $('#langTxt').textContent = t.lang;
+  refreshBusyTexts(t);
+  refreshLanguageTexts(t);
   $('#ed').dataset.ph = t.ph;
   renderDesignPicker(t);
   fillTemplateSelect();
@@ -126,21 +158,26 @@ async function boot() {
   store.templates = templates;
 
   const draft = loadDraft();
-  store.ui = draft?.ui === 'en' ? 'en' : 'ar';
+  store.ui = isLanguage(draft?.ui) ? draft.ui : 'ar';
   if (draft) delete draft.ui;                              // not part of the letter
   store.letter = normaliseLetter(draft);
   if (!loadEditing()) store.letter = updateTitles(store.letter);   // a letter from the history stays as it was sent
   if (!store.catalog.has(store.letter.design)) store.letter.design = 'd11';
 
   $$('select.dds').forEach(enhanceSelect);
+  bindLanguages({
+    setUi: lang => { store.ui = lang; applyUi(); render(); },
+    render: warning => { render(); if (warning) showUndo(warning, () => { store.view = null; render(); }); },
+  });
   applyUi();
+  bindSteps();
   bindForm({ debounce });
   bindEditor({ debounce });
   bindDesignPicker();
   bindQuoteForm({ apply: applyQuote });
   bindUndoBar();
   bindEditing({ save: saveEdited });
-  bindHistory({ open: openSaved });
+  bindHistory({ open: openSaved, openFile, home: () => { $('#tabs [data-v=edit]').click(); goToStep(1); } });
   bindExportDialog({ renderPreview: () => renderPreview(ui()) });
 
   if (!draft || (!store.letter.body && !store.letter.subject)) loadTemplate(`ar:${DEFAULT_TEMPLATE}`);
@@ -153,8 +190,7 @@ async function boot() {
     $$('#sizeSeg button').forEach(x => x.classList.toggle('on', x === b));
     update({ size: b.dataset.s });
   });
-  $('#langBtn').addEventListener('click', () => { store.ui = store.ui === 'ar' ? 'en' : 'ar'; applyUi(); render(); });
-  $('#letterLang').addEventListener('change', e => { replaceLetter(switchLanguage(store.letter, e.target.value)); writeAll(); });
+  $('#letterLang').addEventListener('change', e => changeLetterLanguage(e.target.value));
   $('#resetClosing').addEventListener('click', () => { update({ closing: LETTER_TEXT[store.letter.lang].close, closeOn: true }); writeForm(store.letter); });
   $('#resetSig').addEventListener('click', () => {
     const t = LETTER_TEXT[store.letter.lang];

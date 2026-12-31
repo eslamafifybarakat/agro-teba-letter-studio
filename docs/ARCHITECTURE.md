@@ -45,6 +45,18 @@ website's message changes, run `npm test`: the tests hold a copy of the Arabic a
   and the download dialog offer to replace that entry or keep a new one. Replacing can be undone for ten seconds.
 - Both go through `letterFromFile()` and the sanitizer before they reach the form.
 
+## Languages and translation
+
+- Six languages (`js/domain/languages.js`): interface in `js/ui/i18n.js` + `js/ui/locales/`, printed wording in `letter.i18n.js`
+  and `quote.i18n.js`. A new language needs an entry in each.
+- The form keeps the person's own words. The preview chips and the download dialog use `js/application/translateLetter.js`,
+  which shows a translated copy through `store.view`. Only the "letter language" list changes the form itself.
+- `js/infrastructure/translator.js` calls MyMemory (free, no key) from the browser. Company and product names are fixed in
+  `languages.js`, an untouched quotation is rewritten from its own data, and changed numbers raise a warning.
+- **Old PDFs:** `js/infrastructure/pdfReader.js` reads the file's text, or recognises it on the device (Tesseract), then
+  `js/domain/pdfText.js` turns the lines into fields. A number that is not certain becomes "؟", never a guess.
+- **Phone:** `js/ui/steps.js` shows one part of the form at a time.
+
 ## Data flow
 
 1. A control changes → `js/ui/letterForm.js` (or the editor / picker) calls `update(patch)`.

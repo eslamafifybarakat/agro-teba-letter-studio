@@ -15,6 +15,8 @@
 /* ---- Colour tokens (light / dark) ---- */
 :root{
   color-scheme:light dark;
+  /* Cairo covers Arabic and Latin; the device's own fonts cover the other languages */
+  --letter-font:Cairo,"Noto Sans",Roboto,"Segoe UI","PingFang SC","Hiragino Sans","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei","Kohinoor Devanagari","Noto Sans Devanagari","Nirmala UI",sans-serif;
   --bg:light-dark(#EDF1EE,#0B110E);      /* page background        */
   --desk:light-dark(#DFE6E1,#111A15);    /* preview "desk"         */
   --panel:light-dark(#FFFFFF,#141E19);   /* cards & dialogs        */

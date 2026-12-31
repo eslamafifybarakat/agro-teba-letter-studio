@@ -17,17 +17,21 @@ export const store = {
   catalog: null,
   templates: { ar: [], en: [] },
   pages: [],
+  /** The letter translated for the preview only; null = the letter itself. Any change drops it. */
+  view: null,
 };
 
 /** Merge a patch into the letter and notify subscribers. */
 export function update(patch) {
   store.letter = { ...store.letter, ...patch };
+  store.view = null;
   listeners.forEach(fn => fn(store));
 }
 
 /** Replace the whole letter (e.g. after loading a template). */
 export function replaceLetter(letter) {
   store.letter = letter;
+  store.view = null;
   listeners.forEach(fn => fn(store));
 }
 

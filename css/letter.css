@@ -3,7 +3,7 @@
    The same DOM is used for the on-screen preview (scaled with CSS
    transform) and for PDF export (rendered at 1:1 by html2canvas).
    ===================================================================== */
-.tl{position:absolute;inset:0;font-family:Cairo,sans-serif;color:#1C2620;font-kerning:normal}
+.tl{position:absolute;inset:0;font-family:var(--letter-font);color:#1C2620;font-kerning:normal}
 .tl .f{position:absolute;width:112mm}
 .tl .f .r{display:flex;align-items:baseline;gap:2.2mm;margin-bottom:2.4mm}
 .tl .f b{font-size:10.5pt;font-weight:700;white-space:nowrap}

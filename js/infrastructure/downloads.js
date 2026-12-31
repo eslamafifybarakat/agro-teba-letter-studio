@@ -40,6 +40,24 @@ export async function saveFile(filename, blob) {
   return 'saved';
 }
 
+/** Hand over several files in one go. Returns how many the person took. */
+export async function saveFiles(files) {
+  if (files.length > 1 && isInAppBrowser() && navigator.canShare) {
+    const list = files.map(f => new File([f.blob], f.filename, { type: f.blob.type || mimeOf(f.filename) }));
+    if (navigator.canShare({ files: list })) {
+      try { await navigator.share({ files: list }); return files.length; }
+      catch (e) { if (e?.name === 'AbortError') return 0; /* else one by one */ }
+    }
+  }
+  let saved = 0;
+  for (const f of files) {
+    if (saved) await new Promise(done => setTimeout(done, 900));   // phones drop downloads that start together
+    if (await saveFile(f.filename, f.blob) === 'declined') break;
+    saved++;
+  }
+  return saved;
+}
+
 function isInAppBrowser() {
   return /FBAN|FBAV|Instagram|WhatsApp|Line\/|TikTok|Snapchat|; wv\)/i.test(navigator.userAgent);
 }

@@ -37,6 +37,7 @@ export function renderPage({ letter, design, geometry: g, blocks, index, total, 
 
   const layer = document.createElement('div');
   layer.className = 'tl';
+  layer.lang = letter.lang;
   layer.style.direction = rtl ? 'rtl' : 'ltr';
   sheet.appendChild(layer);
 
